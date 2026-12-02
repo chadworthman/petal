@@ -824,9 +824,9 @@
 <script>
 { const h = document.documentElement, touch = navigator.maxTouchPoints > 0 && matchMedia("(hover:none)").matches;
   if (touch) h.classList.add("touch"); if (!navigator.requestMIDIAccess) h.classList.add("nomidi");
-  if (localStorage.getItem("petal.phoneok") === "1") h.classList.add("phoneok");
+  if (localStorage.getItem("petal.full") === "1") h.classList.add("phoneok");
   if (!window.MediaRecorder) h.classList.add("norec");
-  // phones: pocket petal (same test as before: small and coarse-pointer); "full version" sets petal.phoneok
+  // phones: pocket petal (same test as before: small and coarse-pointer); "full version" sets petal.full (v8's petal.phoneok is ignored)
   self.LITEQ = matchMedia("(max-width:600px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)");
   if (LITEQ.matches && !h.classList.contains("phoneok")) h.classList.add("lite"); }
 </script>
@@ -5154,8 +5154,8 @@ function liteSync() {
   const mo = new MutationObserver(() => { if (!q) { q = true; queueMicrotask(() => { q = false; liteSync(); }); } });   // follow render(): key, lock, drums, beat, samples, demo
   const watch = on => { mo.disconnect(); if (on) for (const id of ["keystate", "lockbtn", "dplay", "dname", "smpbtn", "demobtn"]) if ($(id)) mo.observe($(id), {subtree:true, childList:true, characterData:true, attributeFilter:["class"]}); };
   LITEQ.addEventListener("change", () => { apply(); watch(liteOn()); });
-  $("phoneok").onclick = e => { e.preventDefault(); localStorage.setItem("petal.phoneok", "1"); H.classList.add("phoneok"); apply(); watch(false); scrollTo(0, 0); };
-  $("liteback").onclick = () => { localStorage.removeItem("petal.phoneok"); H.classList.remove("phoneok"); apply(); watch(true); };
+  $("phoneok").onclick = e => { e.preventDefault(); localStorage.setItem("petal.full", "1"); H.classList.add("phoneok"); apply(); watch(false); scrollTo(0, 0); };
+  $("liteback").onclick = () => { localStorage.removeItem("petal.full"); H.classList.remove("phoneok"); apply(); watch(true); };
   apply(); watch(liteOn()); }
 Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]).then(() => requestAnimationFrame(() => document.documentElement.classList.add("ready")));
 </script>
