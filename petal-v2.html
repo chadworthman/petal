@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>petal · chord machine</title>
+<style>
+  :root{
+    --bg:#2b2f37; --panel:#353a44; --line:#4b5260; --text:#e1e5ec; --dim:#98a1af;
+    --accent:#ff9d4a; --bass:#5cc8ff; --on:#7bd88f;
+    --font: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+  header{max-width:1100px;margin:0 auto;padding:12px 16px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{font-weight:700;font-size:18px;color:var(--accent)}
+  .logo small{color:var(--dim);font-weight:400;font-size:12px;margin-left:6px}
+  .midi{font-size:12px;color:var(--dim);display:flex;gap:12px;flex:1;min-width:0}
+  .midi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .midi b{color:var(--text);font-weight:500}
+  .midi .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-right:5px;vertical-align:1px}
+  .midi .dot.live{background:var(--on)}
+  .hbtns{display:flex;gap:6px}
+  main{max-width:1100px;margin:0 auto;padding:16px;display:grid;gap:14px 12px;
+       grid-template-columns:1.4fr 1fr;grid-template-areas:"chord key" "pads knobs" "keys keys"}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;position:relative}
+  .box>h2{position:absolute;top:-9px;left:10px;margin:0;padding:0 6px;background:var(--bg);font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;border-radius:3px}
+  button{font:12px var(--font);background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer}
+  button:hover{border-color:var(--dim)}
+  button.on{border-color:var(--on);color:var(--on)}
+  #msg{color:var(--accent);font-size:12px;min-height:1.4em;max-width:1100px;margin:4px auto 0;padding:0 16px}
+
+  /* chord */
+  #chord{grid-area:chord;display:flex;flex-direction:column;justify-content:center;min-height:170px}
+  .nameline{display:flex;align-items:baseline;gap:16px}
+  #name{font-size:64px;font-weight:700;line-height:1;color:var(--accent);letter-spacing:-.02em}
+  #name.idle{color:var(--line)}
+  #roman{font-size:26px;color:var(--dim);font-weight:600}
+  #notes{margin-top:10px;color:var(--dim)}
+  #notes b{color:var(--text);font-weight:600}
+  #notes .bs{color:var(--bass)}
+  #history{margin-top:10px;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;display:flex;gap:10px;mask-image:linear-gradient(90deg,transparent,#000 40px)}
+  #history span:last-child{color:var(--text)}
+
+  /* key */
+  #key{grid-area:key;display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .keyrow{display:flex;gap:6px;align-items:center}
+  #keystate{font-size:22px;font-weight:700;flex:1}
+  #keystate.off{color:var(--line)}
+  #tonics{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+  #tonics button{padding:6px 0;font-size:11px}
+  #tonics button.sel{background:var(--accent);color:#2b2f37;border-color:var(--accent)}
+  .keyhint{font-size:11px;color:var(--dim)}
+
+  /* pads */
+  #pads{grid-area:pads}
+  .padgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .pad{aspect-ratio:2.2;border:1px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:var(--dim);background:var(--bg);user-select:none;cursor:pointer;transition:background .08s,color .08s}
+  .pad.held{background:var(--accent);color:#2b2f37;border-color:var(--accent)}
+  .pad.cur{border-color:var(--accent);color:var(--accent)}
+  .pad.held.cur{color:#2b2f37}
+  .banklabel{font-size:11px;color:var(--dim);margin:10px 0 6px}
+  .fn{border:1px solid var(--line);border-radius:5px;padding:6px 4px;text-align:center;font-size:11px;color:var(--dim);background:var(--bg);user-select:none;cursor:pointer;line-height:1.25}
+  .fn b{display:block;font-size:12px;color:var(--text);font-weight:600}
+  .fn.on{border-color:var(--on)} .fn.on b{color:var(--on)}
+  .fn.held{background:var(--line)}
+
+  /* knobs */
+  #knobs{grid-area:knobs}
+  #knobgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .knob{border:1px solid var(--line);border-radius:5px;padding:7px 8px;background:var(--bg);cursor:ns-resize;user-select:none;touch-action:none}
+  .knob .kn{font-size:11px;color:var(--dim)}
+  .knob .kv{font-size:15px;font-weight:600;white-space:nowrap}
+  .knob .bar{height:4px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden;position:relative}
+  .knob .bar i{display:block;height:100%;background:var(--accent)}
+  .knob.bi .bar i{position:absolute;top:0}
+  .knob.bi .bar::after{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--dim)}
+
+  /* keyboard */
+  #keys{grid-area:keys}
+  #kb{position:relative;height:110px}
+  .wk,.bk{position:absolute;top:0;border-radius:0 0 3px 3px}
+  .wk{height:100%;background:#d9dde4;border:1px solid #8f96a3}
+  .bk{height:62%;background:#23262c;z-index:2;border:1px solid #15171b}
+  .wk.sc{background:#e9e2d6}
+  .bk.sc{background:#3d3a36}
+  .wk.ch,.bk.ch{background:var(--accent)}
+  .wk.bs,.bk.bs{background:var(--bass)}
+  .wk.rt::after,.bk.rt::after{content:"";position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2b2f37}
+  .bk.rt::after{background:#e1e5ec}
+  #help{margin-top:8px;font-size:12px;color:var(--dim)}
+  #help kbd{font:inherit;color:var(--text);border:1px solid var(--line);border-radius:3px;padding:0 4px}
+
+  #start{position:fixed;inset:0;background:rgba(43,47,55,.92);display:flex;align-items:center;justify-content:center;z-index:9;cursor:pointer;font-size:18px}
+  #start span{border:1px solid var(--accent);color:var(--accent);padding:14px 22px;border-radius:6px}
+
+  #tut{position:fixed;right:16px;bottom:16px;width:340px;background:var(--panel);border:1px solid var(--accent);border-radius:6px;padding:12px 14px;z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  #tut[hidden]{display:none}
+  #tut .tn{font-size:11px;color:var(--dim);display:flex;justify-content:space-between}
+  #tut .tt{font-size:15px;margin:6px 0 4px}
+  #tut .tx{font-size:12px;color:var(--dim);min-height:1.4em}
+  #tut .tx.ok{color:var(--on)}
+  #tut .tb{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+  .hint{outline:2px solid var(--accent);outline-offset:2px;animation:hint 1.6s ease-in-out infinite}
+  @keyframes hint{50%{outline-color:transparent}}
+  @media (prefers-reduced-motion:reduce){.hint{animation:none}.pad{transition:none}}
+  @media (max-width:760px){
+    main{grid-template-columns:1fr;grid-template-areas:"chord" "key" "pads" "knobs" "keys"}
+    #name{font-size:48px}
+    .midi{order:3;flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+<div id="start"><span>click or press any key to start audio</span></div>
+<div id="tut" hidden>
+  <div class="tn"><span>tutorial</span><span id="tutstep"></span></div>
+  <div class="tt" id="tuttitle"></div>
+  <div class="tx" id="tuttext"></div>
+  <div class="tb"><button id="tutskip">skip</button><button id="tutexit">exit</button></div>
+</div>
+
+<header>
+  <div class="logo">petal<small>chord machine</small></div>
+  <div class="midi">
+    <span><i class="dot" id="mididot"></i><b id="midiname">…</b></span>
+    <span id="lastmsg">—</span>
+  </div>
+  <div class="hbtns">
+    <button id="demobtn">▶ demo</button>
+    <button id="tutbtn">? tutorial</button>
+    <button id="learnbtn">learn</button>
+  </div>
+</header>
+<div id="msg"></div>
+
+<main>
+  <section class="box" id="chord"><h2>chord</h2>
+    <div class="nameline"><div id="name" class="idle">—</div><div id="roman"></div></div>
+    <div id="notes">hold a pad + press a key</div>
+    <div id="history"></div>
+  </section>
+
+  <section class="box" id="key"><h2>key</h2>
+    <div class="keyrow">
+      <div id="keystate" class="off">C major</div>
+      <button id="lockbtn">lock</button>
+      <button id="modebtn">maj / min</button>
+    </div>
+    <div id="tonics"></div>
+    <div class="keyhint">lock on: every key plays the chord that fits · pads override</div>
+  </section>
+
+  <section class="box" id="pads"><h2>pads</h2>
+    <div class="padgrid" id="padgrid"></div>
+    <div class="banklabel">bank B</div>
+    <div class="padgrid" id="fngrid"></div>
+  </section>
+
+  <section class="box" id="knobs"><h2>knobs</h2>
+    <div id="knobgrid"></div>
+  </section>
+
+  <section class="box" id="keys"><h2>keys · root</h2>
+    <div id="kb"></div>
+    <div id="help">
+      computer — chord <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd> <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
+      · root <kbd>G</kbd>–<kbd>'</kbd> + <kbd>Y</kbd><kbd>U</kbd><kbd>O</kbd><kbd>P</kbd><kbd>[</kbd>
+      · lock <kbd>Z</kbd> (hold + key = set key) · maj/min <kbd>X</kbd> · voicing <kbd>,</kbd><kbd>.</kbd>
+      · spread <kbd>V</kbd> · bass <kbd>B</kbd> sound <kbd>N</kbd> · latch <kbd>space</kbd>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* ───────────── music theory ───────────── */
+const NN = ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+const noteName = n => NN[n % 12] + (Math.floor(n / 12) - 1);
+const mtof = n => 440 * Math.pow(2, (n - 69) / 12);
+
+// bank A pads: index 0..7 = MPK pad 1..8 (1-4 bottom row, 5-8 top row)
+const PADS = [
+  {id:"6",  kind:"ext", iv:9,  label:"6"},
+  {id:"m7", kind:"ext", iv:10, label:"m7"},
+  {id:"M7", kind:"ext", iv:11, label:"M7"},
+  {id:"9",  kind:"ext", iv:14, label:"9"},
+  {id:"dim",kind:"q", ivs:[0,3,6], label:"dim"},
+  {id:"min",kind:"q", ivs:[0,3,7], label:"min"},
+  {id:"maj",kind:"q", ivs:[0,4,7], label:"maj"},
+  {id:"sus",kind:"q", ivs:[0,5,7], label:"sus"},
+];
+const DISPLAY_ORDER = [4,5,6,7,0,1,2,3]; // top row first
+const padIdx = id => PADS.findIndex(p => p.id === id);
+
+const SCALES = {maj:[0,2,4,5,7,9,11], min:[0,2,3,5,7,8,10]};
+const DIATONIC = {maj:["maj","min","min","maj","maj","min","dim"], min:["min","dim","maj","min","min","maj","maj"]};
+const ROMAN = ["I","II","III","IV","V","VI","VII"];
+
+function chordIntervals(q, ext) {
+  const ivs = [...PADS[padIdx(q)].ivs];
+  for (const e of ["6","m7","M7","9"]) if (ext.has(e)) ivs.push(PADS[padIdx(e)].iv);
+  return ivs;
+}
+function chordSuffix(q, ext) {
+  const h = e => ext.has(e), n9 = h("9"), six = h("6");
+  const sev = h("M7") ? "M7" : h("m7") ? "m7" : null;
+  let s = "";
+  if (q === "maj") {
+    if (sev === "M7") s = n9 ? "maj9" : "maj7";
+    else if (sev === "m7") s = n9 ? "9" : "7";
+    else if (six) s = n9 ? "6/9" : "6";
+    else s = n9 ? "add9" : "";
+  } else if (q === "min") {
+    if (sev === "M7") s = n9 ? "m(maj9)" : "m(maj7)";
+    else if (sev === "m7") s = n9 ? "m9" : "m7";
+    else if (six) s = n9 ? "m6/9" : "m6";
+    else s = n9 ? "m(add9)" : "m";
+  } else if (q === "dim") {
+    if (sev === "m7") s = "m7♭5";
+    else if (six) s = "dim7";
+    else if (sev === "M7") s = "dim(maj7)";
+    else s = "dim";
+    if (n9) s += "(add9)";
+  } else if (q === "sus") {
+    if (sev === "m7") s = n9 ? "9sus4" : "7sus4";
+    else if (sev === "M7") s = "maj7sus4";
+    else if (six) s = "6sus4";
+    else s = "sus4";
+    if (n9 && !sev) s += "(add9)";
+  }
+  if (six && sev) s += "(add6)";
+  return s;
+}
+const chordName = (root, q, ext) => NN[root] + chordSuffix(q, ext);
+
+function romanFor(root, q, ext, tonic, mode) {
+  const sc = SCALES[mode], iv = (root - tonic + 12) % 12;
+  let deg = sc.indexOf(iv), acc = "";
+  if (deg < 0) { deg = sc.indexOf((iv + 1) % 12); acc = "♭"; if (deg < 0) { deg = sc.indexOf((iv + 11) % 12); acc = "♯"; } }
+  let r = ROMAN[deg];
+  if (q === "min" || q === "dim") r = r.toLowerCase();
+  let s = "";
+  if (q === "dim") s = ext.has("m7") ? "ø7" : ext.has("6") ? "°7" : "°";
+  else if (ext.has("M7")) s = "maj7";
+  else if (ext.has("m7")) s = ext.has("9") ? "9" : "7";
+  else if (ext.has("6")) s = "6";
+  if (q === "sus") s += "sus";
+  return acc + r + s;
+}
+// key lock: snap down to the nearest scale note, return root + diatonic quality
+function snapToKey(pc, tonic, mode) {
+  let iv = (pc - tonic + 12) % 12;
+  while (!SCALES[mode].includes(iv)) iv = (iv + 11) % 12;
+  const deg = SCALES[mode].indexOf(iv);
+  return {root:(tonic + iv) % 12, q:DIATONIC[mode][deg]};
+}
+
+// voice leading: try every inversion at a few octaves, pick the one closest to the previous voicing
+const CENTER = 62, LOW = 45, HIGH = 86;
+function buildStack(pcs, start) {
+  const out = [start];
+  for (let i = 1; i < pcs.length; i++) { let n = out[i - 1] + 1; while (n % 12 !== pcs[i]) n++; out.push(n); }
+  return out;
+}
+function applySpread(v, spread) {
+  v = [...v].sort((a, b) => a - b);
+  if (spread >= 1 && v.length >= 3) v[v.length - 2] -= 12;           // drop-2
+  if (spread >= 2) { v.sort((a, b) => a - b); v[v.length - 1] += 12; } // lift top
+  return v.sort((a, b) => a - b);
+}
+function voiceCost(cand, prev) {
+  const mean = cand.reduce((a, b) => a + b, 0) / cand.length;
+  let c = Math.abs(mean - CENTER) * (prev ? 0.35 : 1);
+  if (prev && prev.length) {
+    for (const n of cand) c += Math.min(...prev.map(p => Math.abs(p - n)));
+    for (const p of prev) c += Math.min(...cand.map(n => Math.abs(p - n))) * 0.5;
+  }
+  const lo = Math.min(...cand), hi = Math.max(...cand);
+  if (lo < LOW) c += (LOW - lo) * 4;
+  if (hi > HIGH) c += (hi - HIGH) * 4;
+  return c;
+}
+function voice(root, ivs, prev, spread) {
+  const pcs = [...new Set(ivs.map(i => (root + i) % 12))];
+  let best = null, bestCost = Infinity;
+  for (let r = 0; r < pcs.length; r++) {
+    const order = pcs.slice(r).concat(pcs.slice(0, r));
+    for (let oct = 3; oct <= 5; oct++) {
+      const cand = applySpread(buildStack(order, oct * 12 + order[0]), spread);
+      const cost = voiceCost(cand, prev);
+      if (cost < bestCost) { bestCost = cost; best = cand; }
+    }
+  }
+  return best;
+}
+// voicing dial: each step up moves the lowest note up an octave (next inversion), down moves the top note down
+function shiftVoicing(v, steps) {
+  v = [...v];
+  for (let i = 0; i < Math.abs(steps); i++) {
+    v.sort((a, b) => a - b);
+    if (steps > 0) { if (v[0] + 12 > 88) break; v[0] += 12; }
+    else { if (v[v.length - 1] - 12 < 40) break; v[v.length - 1] -= 12; }
+  }
+  return v.sort((a, b) => a - b);
+}
+const bassNote = root => 40 + ((root - 4 + 12) % 12); // E2..D♯3
+
+/* ───────────── knobs ───────────── */
+const SOUNDS = ["pad","strings","choir","glass","keys","reed","bell","pluck","poly","organ"];
+const BASSES = ["pick","sub","round","moog","acid","fuzz","fm","fifth"];
+const soundValue = name => zoneCenter(SOUNDS.indexOf(name), SOUNDS.length);
+const ARPS = ["off","up","down","up-down","random"];
+const VSTEPS = 5;
+const KNOBS = [
+  {name:"sound",   v:56, fmt:v => SOUNDS[zone(v, SOUNDS.length)]},
+  {name:"strum",   v:20, fmt:v => v === 0 ? "block" : Math.round(strumMs(v)) + "ms"},
+  {name:"arp",     v:0,  fmt:v => ARPS[zone(v, 5)]},
+  {name:"arp rate",v:64, fmt:v => arpRate(v).toFixed(1) + "/s"},
+  {name:"voicing", v:64, bi:true, fmt:v => { const s = vSteps(v); return s === 0 ? "auto" : (s > 0 ? "+" : "−") + Math.abs(s); }},
+  {name:"bright",  v:80, fmt:v => Math.round(cutoff(v)) + "Hz"},
+  {name:"release", v:50, fmt:v => relMul(v).toFixed(2) + "×"},
+  {name:"reverb",  v:50, fmt:v => Math.round(v / 1.27) + "%"},
+];
+const zone = (v, n) => Math.min(n - 1, Math.floor(v / 128 * n));
+const zoneCenter = (z, n) => Math.round((z + .5) * 128 / n);
+const strumMs = v => Math.pow(v / 127, 1.5) * 150;
+const arpRate = v => 2 * Math.pow(8, v / 127);
+const cutoff = v => 300 * Math.pow(2, v / 127 * 4.6);
+const relMul = v => 0.15 * Math.pow(20, v / 127);
+const vSteps = v => Math.max(-VSTEPS, Math.min(VSTEPS, Math.round((v - 64) / (64 / VSTEPS))));
+const vValue = s => Math.max(0, Math.min(127, Math.round(64 + s * 64 / VSTEPS)));
+const KI = name => KNOBS.findIndex(k => k.name === name);
+const K = name => KNOBS[KI(name)].v;
+
+/* ───────────── audio ───────────── */
+let A = null;
+function initAudio() {
+  if (A) { A.ctx.resume(); return; }
+  const ctx = new AudioContext({latencyHint:"interactive"});
+  const bus = ctx.createGain();
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+  const master = ctx.createGain(); master.gain.value = 0.8;
+  const dry = ctx.createGain(), wet = ctx.createGain();
+  const rev = ctx.createConvolver(); rev.buffer = makeIR(ctx, 2.6);
+  bus.connect(dry); bus.connect(rev); rev.connect(wet);
+  dry.connect(comp); wet.connect(comp); comp.connect(master); master.connect(ctx.destination);
+  const lfo = ctx.createOscillator(); lfo.frequency.value = 5.5;
+  const vib = ctx.createGain(); vib.gain.value = 0; lfo.connect(vib); lfo.start();
+  A = {ctx, bus, dry, wet, vib};
+  applyReverb();
+}
+function makeIR(ctx, secs) {
+  const len = ctx.sampleRate * secs, b = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+  return b;
+}
+function applyReverb() {
+  if (!A) return;
+  const w = K("reverb") / 127, t = A.ctx.currentTime;
+  A.wet.gain.setTargetAtTime(w * 0.7, t, 0.05);
+  A.dry.gain.setTargetAtTime(1 - w * 0.35, t, 0.05);
+}
+
+let bendCents = 0;
+const BR = () => cutoff(K("bright"));
+const PRESETS = {
+  /* ── chord sounds ── */
+  pad:    {a:.35, d:.6,  s:.85, r:1.2, lvl:0.111, build(ctx, f, dst, v){
+            const fl = lp(ctx, BR(), .8, dst); v.filter = fl;
+            for (const dt of [-9, 0, 9]) v.oscs.push(osc(ctx, "sawtooth", f, dt, fl)); }},
+  strings:{a:.45, d:1,   s:.9,  r:1.5, lvl:0.091, build(ctx, f, dst, v){
+            const fl = lp(ctx, BR() * .7, .6, dst); v.filter = fl;
+            for (const dt of [-15, -6, 6, 15]) v.oscs.push(osc(ctx, "sawtooth", f, dt, fl)); }},
+  choir:  {a:.4,  d:1,   s:.9,  r:1.2, lvl:0.37, build(ctx, f, dst, v){
+            const bus = ctx.createGain();
+            for (const [fr, q, g] of [[800, 5, 1], [1150, 6, .6], [2900, 8, .25]]) {
+              const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = fr; bp.Q.value = q;
+              const bg = ctx.createGain(); bg.gain.value = g; bus.connect(bp); bp.connect(bg); bg.connect(dst);
+            }
+            for (const dt of [-8, 8]) v.oscs.push(osc(ctx, "sawtooth", f, dt, bus)); }},
+  glass:  {a:.25, d:1.2, s:.7,  r:1.6, lvl:0.126, build(ctx, f, dst, v){
+            const fl = lp(ctx, BR() * 2, .5, dst); v.filter = fl;
+            v.oscs.push(osc(ctx, "sine", f, 0, fl), osc(ctx, "sine", f * 2, 3, fl, .3), osc(ctx, "triangle", f * 3, -3, fl, .06)); }},
+  keys:   {a:.004,d:1.6, s:.22, r:.5,  lvl:0.156, build(ctx, f, dst, v, t){
+            const fl = lp(ctx, BR() * 1.5, .5, dst); v.filter = fl;
+            const car = osc(ctx, "sine", f, 0, fl);
+            fm(ctx, car, 1, f, t, 2.2, .25, .35, v);
+            const tine = osc(ctx, "sine", f * 4, 0, fl, 0); tine.g.gain.setValueAtTime(.25, t); tine.g.gain.setTargetAtTime(0, t, .06);
+            v.oscs.push(car, tine); }},
+  reed:   {a:.003,d:1.2, s:.3,  r:.35, lvl:0.129, build(ctx, f, dst, v, t){
+            const fl = lp(ctx, BR() * 1.2, .7, dst); v.filter = fl;
+            const car = osc(ctx, "sine", f, 0, shaper(ctx, 2.5, fl));
+            fm(ctx, car, 1, f, t, 3, 1, .25, v);
+            v.oscs.push(car); }},
+  bell:   {a:.002,d:2.5, s:0,   r:1.2, lvl:0.152, build(ctx, f, dst, v, t){
+            const fl = lp(ctx, BR() * 3, .5, dst); v.filter = fl;
+            const car = osc(ctx, "sine", f, 0, fl);
+            fm(ctx, car, 3.5, f, t, 4, .2, .6, v);
+            v.oscs.push(car, osc(ctx, "sine", f * 2, 2, fl, .15)); }},
+  pluck:  {a:.002,d:.45, s:0,   r:.25, lvl:0.236, build(ctx, f, dst, v, t){
+            const top = BR() * 1.8, fl = lp(ctx, top, 2, dst);
+            fl.frequency.setValueAtTime(top, t); fl.frequency.setTargetAtTime(Math.min(top, 350 + f), t, .09);
+            v.oscs.push(osc(ctx, "sawtooth", f, -4, fl), osc(ctx, "square", f, 5, fl, .5)); }},
+  poly:   {a:.02, d:.8,  s:.6,  r:.5,  lvl:0.13, build(ctx, f, dst, v, t){
+            const b = BR(), fl = lp(ctx, b, 5, dst);
+            fl.frequency.setValueAtTime(b * .25, t); fl.frequency.linearRampToValueAtTime(Math.min(b * 1.3, 16000), t + .08); fl.frequency.setTargetAtTime(b * .6, t + .08, .4);
+            v.oscs.push(osc(ctx, "square", f, -7, fl, .6), osc(ctx, "square", f, 7, fl, .6), osc(ctx, "sawtooth", f / 2, 0, fl, .4)); }},
+  organ:  {a:.012,d:.1,  s:1,   r:.12, lvl:0.072, build(ctx, f, dst, v){
+            const fl = lp(ctx, BR() * 1.3, .4, dst); v.filter = fl;
+            [[1,1],[2,.7],[3,.4],[4,.25],[6,.12]].forEach(([m, g]) => v.oscs.push(osc(ctx, "sine", f * m, 0, fl, g))); }},
+  /* ── bass sounds ── */
+  "b:pick": {a:.005,d:.9, s:.3, r:.25, lvl:0.247, build(ctx, f, dst, v, t){
+            const fl = lp(ctx, 1200, 1.5, dst);
+            fl.frequency.setValueAtTime(400 + BR() * .25, t); fl.frequency.setTargetAtTime(260, t, .15);
+            v.oscs.push(osc(ctx, "sawtooth", f, 0, fl, .7), osc(ctx, "sine", f, 0, fl, .6)); }},
+  "b:sub":  {a:.01, d:.5, s:.8, r:.3,  lvl:0.183, build(ctx, f, dst, v){
+            const fl = lp(ctx, 400, .7, dst);
+            v.oscs.push(osc(ctx, "sine", f, 0, fl), osc(ctx, "sine", f * 2, 0, fl, .15)); }},
+  "b:round":{a:.01, d:.6, s:.6, r:.3,  lvl:0.254, build(ctx, f, dst, v){
+            v.oscs.push(osc(ctx, "triangle", f, 0, lp(ctx, 900, .7, dst))); }},
+  "b:moog": {a:.005,d:.8, s:.5, r:.3,  lvl:0.186, build(ctx, f, dst, v, t){
+            const fl = lp(ctx, 1500, 6, dst);
+            fl.frequency.setValueAtTime(600 + BR() * .3, t); fl.frequency.setTargetAtTime(320, t, .2);
+            v.oscs.push(osc(ctx, "sawtooth", f, 0, fl), osc(ctx, "sawtooth", f, 7, fl)); }},
+  "b:acid": {a:.003,d:.4, s:.4, r:.2,  lvl:0.224, build(ctx, f, dst, v, t){
+            const fl = lp(ctx, 2000, 14, dst);
+            fl.frequency.setValueAtTime(300 + BR() * .6, t); fl.frequency.setTargetAtTime(220, t, .12);
+            v.oscs.push(osc(ctx, "sawtooth", f, 0, fl)); }},
+  "b:fuzz": {a:.005,d:.6, s:.7, r:.25, lvl:0.125, build(ctx, f, dst, v){
+            const sh = shaper(ctx, 6, lp(ctx, 1800, .8, dst));
+            v.oscs.push(osc(ctx, "square", f, 0, sh, .6), osc(ctx, "sawtooth", f, 5, sh, .6)); }},
+  "b:fm":   {a:.003,d:.7, s:.4, r:.25, lvl:0.263, build(ctx, f, dst, v, t){
+            const car = osc(ctx, "sine", f, 0, dst);
+            fm(ctx, car, 1, f, t, 2.5, .5, .15, v);
+            v.oscs.push(car); }},
+  "b:fifth":{a:.01, d:.1, s:1,  r:.15, lvl:0.124, build(ctx, f, dst, v){
+            const fl = lp(ctx, 1500, .5, dst);
+            [[1,1],[1.5,.5],[2,.35]].forEach(([m, g]) => v.oscs.push(osc(ctx, "sine", f * m, 0, fl, g))); }},
+};
+function fm(ctx, car, ratio, f, t, i0, i1, tau, v) {
+  const m = ctx.createOscillator(); m.frequency.value = f * ratio; m.base = 0;
+  const g = ctx.createGain(); g.gain.setValueAtTime(f * i0, t); g.gain.setTargetAtTime(f * i1, t, tau);
+  m.connect(g); g.connect(car.frequency); v.oscs.push(m);
+}
+const curves = {};
+function shaper(ctx, amt, dst) {
+  if (!curves[amt]) { const n = 1024, c = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = Math.tanh(x * amt) / Math.tanh(amt); } curves[amt] = c; }
+  const ws = ctx.createWaveShaper(); ws.curve = curves[amt]; ws.oversample = "2x"; ws.connect(dst); return ws;
+}
+function lp(ctx, freq, q, dst) { const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = Math.min(freq, 18000); f.Q.value = q; f.connect(dst); return f; }
+function osc(ctx, type, f, detune, dst, gain = 1) {
+  const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = detune; o.base = detune;
+  const g = ctx.createGain(); g.gain.value = gain; o.connect(g); g.connect(dst); o.g = g; return o;
+}
+function startVoice(note, when, vel = .8, presetName = SOUNDS[zone(K("sound"), SOUNDS.length)]) {
+  const ctx = A.ctx, P = PRESETS[presetName];
+  const out = ctx.createGain(); out.gain.value = 0; out.connect(A.bus);
+  const v = {note, out, oscs:[], P, filter:null};
+  P.build(ctx, mtof(note), out, v, when);
+  const lvl = P.lvl * (.55 + .45 * vel);
+  out.gain.setValueAtTime(0, when);
+  out.gain.linearRampToValueAtTime(lvl, when + P.a);
+  out.gain.setTargetAtTime(lvl * P.s, when + P.a, P.d / 3);
+  for (const o of v.oscs) { o.base ??= 0; o.detune.value = o.base + bendCents; A.vib.connect(o.detune); o.start(when); }
+  return v;
+}
+function stopVoice(v, when = A.ctx.currentTime, rel) {
+  if (!v || v.dead) return; v.dead = true;
+  const r = rel ?? v.P.r * relMul(K("release"));
+  v.out.gain.cancelAndHoldAtTime(when);
+  v.out.gain.setTargetAtTime(0, when, r / 4);
+  for (const o of v.oscs) o.stop(when + r * 1.6 + .05);
+  setTimeout(() => { try { v.out.disconnect(); } catch {} }, (when - A.ctx.currentTime + r * 1.6 + .2) * 1000);
+}
+
+/* ───────────── engine ───────────── */
+const S = {
+  keys: [], vel: .8,
+  pads: new Set(), qOrder: [],
+  latch: false, latched: false,
+  bass: true, bassSound: 0, spread: 0,
+  lock: false, tonic: 0, mode: "maj",
+  auto: null,            // last auto (voice-led) voicing, before the voicing dial
+  voicing: null, root: null, q: "maj", ext: new Set(),
+  playing: new Map(), bassVoice: null,
+  arp: {i:0, next:0, notes:[]},
+  active: false,
+  history: [],
+};
+function heldQuality() {
+  for (let i = S.qOrder.length - 1; i >= 0; i--) if (S.pads.has(S.qOrder[i])) return PADS[S.qOrder[i]].id;
+  return null;
+}
+const heldExt = () => new Set([...S.pads].filter(i => PADS[i].kind === "ext").map(i => PADS[i].id));
+function resolveChord(pc) {
+  let root = pc, q = heldQuality();
+  if (S.lock) { const s = snapToKey(pc, S.tonic, S.mode); root = s.root; q = q || s.q; }
+  return {root, q: q || "maj", ext: heldExt()};
+}
+
+function refresh(retrigger) {
+  const sounding = S.keys.length > 0 || (S.latch && S.latched);
+  if (!sounding) { silence(); render(); return; }
+  const pc = S.keys.length ? S.keys[S.keys.length - 1] % 12 : S.lastPc;
+  S.lastPc = pc;
+  const c = resolveChord(pc);
+  S.root = c.root; S.q = c.q; S.ext = c.ext;
+  const auto = voice(S.root, chordIntervals(S.q, S.ext), S.auto, S.spread);
+  S.auto = auto;
+  const nv = shiftVoicing(auto, vSteps(K("voicing")));
+  const changed = !S.voicing || nv.join() !== S.voicing.join();
+  S.voicing = nv; S.active = true;
+  const name = chordName(S.root, S.q, S.ext);
+  if (retrigger || S.history[S.history.length - 1] !== name) { S.history.push(name); if (S.history.length > 16) S.history.shift(); }
+  if (!A) { render(); return; }
+  const t = A.ctx.currentTime + .005;
+
+  const bn = bassNote(S.root);
+  if (S.bass && (retrigger || !S.bassVoice || S.bassVoice.note !== bn)) {
+    stopVoice(S.bassVoice, t, .06); S.bassVoice = startVoice(bn, t, S.vel, "b:" + BASSES[S.bassSound]);
+  } else if (!S.bass && S.bassVoice) { stopVoice(S.bassVoice, t); S.bassVoice = null; }
+
+  if (ARPS[zone(K("arp"), 5)] !== "off") {
+    for (const v of S.playing.values()) stopVoice(v, t);
+    S.playing.clear();
+    S.arp.notes = [...nv, nv[0] + 12];
+    if (retrigger) { S.arp.i = 0; S.arp.next = t; }
+  } else if (retrigger || changed) {
+    const step = strumMs(K("strum")) / 1000;
+    const keep = retrigger ? new Set() : new Set(nv);
+    for (const [n, v] of S.playing) if (!keep.has(n)) { stopVoice(v, t); S.playing.delete(n); }
+    let k = 0;
+    for (const n of nv) if (!S.playing.has(n)) S.playing.set(n, startVoice(n, t + step * k++, S.vel));
+  }
+  render();
+}
+function silence() {
+  if (A) { const t = A.ctx.currentTime; for (const v of S.playing.values()) stopVoice(v, t); stopVoice(S.bassVoice, t); }
+  S.playing.clear(); S.bassVoice = null; S.active = false;
+}
+
+// arp scheduler (lookahead)
+setInterval(() => {
+  if (!A || !S.active || ARPS[zone(K("arp"), 5)] === "off" || !S.arp.notes.length) return;
+  const mode = ARPS[zone(K("arp"), 5)], ns = S.arp.notes, step = 1 / arpRate(K("arp rate"));
+  const now = A.ctx.currentTime;
+  if (S.arp.next < now) S.arp.next = now + .01;
+  while (S.arp.next < now + .1) {
+    let idx;
+    if (mode === "up") idx = S.arp.i % ns.length;
+    else if (mode === "down") idx = ns.length - 1 - (S.arp.i % ns.length);
+    else if (mode === "random") idx = Math.floor(Math.random() * ns.length);
+    else { const p = Math.max(1, ns.length * 2 - 2), m = S.arp.i % p; idx = m < ns.length ? m : p - m; }
+    const v = startVoice(ns[idx], S.arp.next, S.vel);
+    stopVoice(v, S.arp.next + step * .85);
+    S.arp.i++; S.arp.next += step;
+  }
+}, 25);
+
+/* ───────────── actions ───────────── */
+let lockHeld = null; // {used:false} while the lock control is held
+function keyOn(n, vel = .8) {
+  if (lockHeld) { lockHeld.used = true; setTonic(n % 12); S.lock = true; render(); flash(`key: ${keyLabel()}`); tutEvent("tonic"); return; }
+  S.keys = S.keys.filter(k => k !== n); S.keys.push(n); S.vel = vel;
+  if (S.latch) S.latched = true;
+  refresh(true);
+  tutEvent("key", n);
+}
+function keyOff(n) {
+  if (!S.keys.includes(n)) return;
+  const wasTop = S.keys[S.keys.length - 1] === n;
+  S.keys = S.keys.filter(k => k !== n);
+  if (!S.keys.length) { if (!S.latch) refresh(false); }
+  else if (wasTop) refresh(true);
+}
+function padOn(i) {
+  S.pads.add(i);
+  if (PADS[i].kind === "q") { S.qOrder = S.qOrder.filter(x => x !== i); S.qOrder.push(i); }
+  if (S.active) refresh(false); else render();
+  tutEvent("pad", i);
+}
+function padOff(i) { if (!S.pads.delete(i)) return; if (S.active && !S.latch) refresh(false); else render(); }
+function setLatch(on) {
+  S.latch = on;
+  if (!on) { S.latched = false; if (!S.keys.length) refresh(false); }
+  else if (S.keys.length) S.latched = true;
+  render(); tutEvent("latch", on);
+}
+function setKnob(i, v) {
+  if (i === 0 && bassHeld) { bassHeld.used = true; const z = zone(Math.max(0, Math.min(127, v)), BASSES.length); if (z !== S.bassSound || !S.bass) setBassSound(z); return; }
+  KNOBS[i].v = Math.max(0, Math.min(127, Math.round(v)));
+  const name = KNOBS[i].name;
+  if (name === "reverb") applyReverb();
+  if (name === "bright" && A) for (const vc of S.playing.values()) if (vc.filter && !vc.dead)
+    vc.filter.frequency.setTargetAtTime(cutoff(KNOBS[i].v), A.ctx.currentTime, .03);
+  if (name === "voicing" && S.active) refresh(false);
+  if (name === "arp" && S.active) refresh(true);
+  renderKnob(i);
+  tutEvent("knob", i);
+}
+function nudgeVoicing(d) { setKnob(KI("voicing"), vValue(vSteps(K("voicing")) + d)); }
+function cycleArp() { const z = (zone(K("arp"), 5) + 1) % 5; setKnob(KI("arp"), zoneCenter(z, 5)); }
+function cycleSpread() { S.spread = (S.spread + 1) % 3; S.auto = null; if (S.active) refresh(false); else render(); }
+function toggleBass() { S.bass = !S.bass; if (S.active) refresh(false); else render(); }
+let bassHeld = null;
+function bassDown() { bassHeld = {used:false}; }
+function bassUp() { if (!bassHeld) return; const used = bassHeld.used; bassHeld = null; if (!used) toggleBass(); }
+function setBassSound(i) {
+  S.bassSound = (i + BASSES.length) % BASSES.length; S.bass = true;
+  if (S.active && S.bassVoice) { stopVoice(S.bassVoice, A.ctx.currentTime, .05); S.bassVoice = null; refresh(false); }
+  flash("bass: " + BASSES[S.bassSound]); render(); tutEvent("basssound");
+}
+function setTonic(pc) { S.tonic = pc; if (S.active) refresh(false); render(); }
+function toggleLock() { S.lock = !S.lock; if (S.active) refresh(false); render(); tutEvent("lock", S.lock); }
+function toggleMode() { S.mode = S.mode === "maj" ? "min" : "maj"; if (S.active) refresh(false); render(); }
+function lockDown() { lockHeld = {used:false}; render(); }
+function lockUp() { if (!lockHeld) return; const used = lockHeld.used; lockHeld = null; if (!used) toggleLock(); else render(); }
+function setBend(cents) {
+  bendCents = cents;
+  if (Math.abs(cents) > 60) tutEvent("bend");
+  if (!A) return;
+  const t = A.ctx.currentTime;
+  for (const v of [...S.playing.values(), S.bassVoice]) if (v && !v.dead) for (const o of v.oscs) o.detune.setTargetAtTime(o.base + cents, t, .01);
+}
+const keyLabel = () => NN[S.tonic] + (S.mode === "maj" ? " major" : " minor");
+let flashT;
+function flash(txt) { $("msg").textContent = txt; clearTimeout(flashT); flashT = setTimeout(() => { if (!learn && !demo) $("msg").textContent = ""; }, 1800); }
+
+// bank B: index 0..7 = pad 1..8 (1-4 bottom row, 5-8 top row)
+const FNS = [
+  {id:"lock",  label:"key lock", down:lockDown, up:lockUp, state:() => S.lock ? "on" : "off", on:() => S.lock},
+  {id:"mode",  label:"maj/min",  down:toggleMode, state:() => S.mode},
+  {id:"vdn",   label:"voicing",  down:() => nudgeVoicing(-1), state:() => "−"},
+  {id:"vup",   label:"voicing",  down:() => nudgeVoicing(1),  state:() => "+"},
+  {id:"spread",label:"spread",   down:cycleSpread, state:() => ["close","open","wide"][S.spread], on:() => S.spread > 0},
+  {id:"bass",  label:"bass",     down:bassDown, up:bassUp, state:() => S.bass ? BASSES[S.bassSound] : "off", on:() => S.bass},
+  {id:"latch", label:"latch",    down:() => setLatch(!S.latch), state:() => S.latch ? "on" : "off", on:() => S.latch},
+  {id:"arp",   label:"arp",      down:cycleArp, state:() => ARPS[zone(K("arp"), 5)], on:() => zone(K("arp"), 5) > 0},
+];
+const fnHeld = new Set();
+function fnDown(i) { fnHeld.add(i); FNS[i].down(); renderFns(); }
+function fnUp(i) { if (!fnHeld.delete(i)) return; FNS[i].up?.(); renderFns(); }
+
+/* ───────────── MIDI ───────────── */
+// pad targets: 0-7 = bank A chord pads, 8-15 = bank B functions
+const DEFAULT_MAP = () => {
+  const m = {pads:{}, knobs:{}};
+  for (let i = 0; i < 16; i++) {
+    m.pads["9:n" + (36 + i)] = i;   // note mode
+    m.pads["9:c" + (20 + i)] = i;   // CC mode (MPK mini 3 sends CC 20-35 on ch10)
+  }
+  for (let c = 0; c < 8; c++) m.knobs["*:" + (70 + c)] = c; // knobs CC70-77
+  return m;
+};
+let MAP = JSON.parse(localStorage.getItem("petal.map2") || "null") || DEFAULT_MAP();
+let learn = null;
+const learnTargets = [
+  ...PADS.map((p, i) => ({kind:"pad", i, label:`bank A pad ${i + 1} → ${p.label}`})),
+  ...KNOBS.map((k, i) => ({kind:"knob", i, label:`knob ${i + 1} → ${k.name}`})),
+  ...FNS.map((f, i) => ({kind:"pad", i: 8 + i, label:`bank B pad ${i + 1} → ${f.label} ${f.id.startsWith("v") ? f.state() : ""}`})),
+];
+function padTarget(i, on) {
+  if (i < 8) on ? padOn(i) : padOff(i);
+  else on ? fnDown(i - 8) : fnUp(i - 8);
+}
+function onMidi(e) {
+  const [st, d1, d2] = e.data, type = st & 0xF0, ch = st & 0x0F;
+  if (type === 0xA0 || type === 0xD0 || type === 0xF0) return; // aftertouch / system
+  $("lastmsg").textContent = `ch${ch + 1} ${({0x90:"note",0x80:"off",0xB0:"cc",0xC0:"prog",0xE0:"bend"})[type] || type.toString(16)} ${d1 ?? ""} ${d2 ?? ""}`;
+  const on = type === 0x90 && d2 > 0, off = type === 0x80 || (type === 0x90 && d2 === 0);
+
+  if (learn) {
+    const tgt = learnTargets[learn.step];
+    if (tgt.kind === "pad" && (on || (type === 0xB0 && d2 > 0))) { MAP.pads[ch + (on ? ":n" : ":c") + d1] = tgt.i; learnNext(); }
+    else if (tgt.kind === "knob" && type === 0xB0 && learn.lastCC !== ch + ":" + d1) { learn.lastCC = ch + ":" + d1; MAP.knobs[ch + ":" + d1] = tgt.i; learnNext(); }
+    return;
+  }
+  if (on || off) {
+    const pad = MAP.pads[ch + ":n" + d1];
+    if (pad !== undefined) return padTarget(pad, on);
+    if (ch === 9) return;
+    on ? keyOn(d1, d2 / 127) : keyOff(d1);
+  } else if (type === 0xB0) {
+    const pad = MAP.pads[ch + ":c" + d1];
+    if (pad !== undefined) return padTarget(pad, d2 > 0);
+    const k = MAP.knobs[ch + ":" + d1] ?? MAP.knobs["*:" + d1];
+    if (k !== undefined) setKnob(k, d2);
+    else if (d1 === 1 && A) A.vib.gain.setTargetAtTime(d2 / 127 * 40, A.ctx.currentTime, .05);
+    else if (d1 === 64) setLatch(d2 >= 64);
+  } else if (type === 0xE0) {
+    setBend(((d2 << 7 | d1) - 8192) / 8192 * 200);
+  }
+}
+function learnNext() {
+  learn.step++;
+  if (learn.step >= learnTargets.length) return learnEnd("mapping saved");
+  $("msg").textContent = `learn ${learn.step + 1}/${learnTargets.length}: ${learnTargets[learn.step].label}   (esc = save & stop)`;
+}
+function learnEnd(txt) {
+  localStorage.setItem("petal.map2", JSON.stringify(MAP));
+  learn = null; $("learnbtn").classList.remove("on"); flash(txt);
+}
+async function initMidi() {
+  if (!navigator.requestMIDIAccess) { $("midiname").textContent = "Web MIDI needs Chrome or Edge"; return; }
+  try {
+    const acc = await navigator.requestMIDIAccess();
+    const bind = () => {
+      const names = [];
+      for (const inp of acc.inputs.values()) { inp.onmidimessage = onMidi; names.push(inp.name); }
+      const mpk = names.filter(n => /mpk|akai/i.test(n));
+      $("midiname").textContent = (mpk.length ? mpk : names).join(", ") || "no device — plug in the MPK";
+      $("mididot").classList.toggle("live", names.length > 0);
+    };
+    acc.onstatechange = bind; bind();
+  } catch (err) { $("midiname").textContent = "MIDI blocked: " + err.message; }
+}
+
+/* ───────────── UI ───────────── */
+const KB_LO = 36, KB_HI = 84, keyEls = {};
+function holdable(el, down, up) {
+  el.onpointerdown = e => { e.preventDefault(); ensureStart(); el.setPointerCapture(e.pointerId); down(); };
+  el.onpointerup = el.onpointercancel = () => up();
+}
+function buildUI() {
+  for (const i of DISPLAY_ORDER) {
+    const d = document.createElement("div"); d.className = "pad"; d.textContent = PADS[i].label; d.id = "pad" + i;
+    holdable(d, () => padOn(i), () => padOff(i));
+    $("padgrid").appendChild(d);
+  }
+  for (const i of DISPLAY_ORDER) {
+    const d = document.createElement("div"); d.className = "fn"; d.id = "fn" + i;
+    holdable(d, () => fnDown(i), () => fnUp(i));
+    $("fngrid").appendChild(d);
+  }
+  KNOBS.forEach((k, i) => {
+    const d = document.createElement("div"); d.className = "knob" + (k.bi ? " bi" : ""); d.id = "knob" + i;
+    d.innerHTML = `<div class="kn">${i + 1} ${k.name}</div><div class="kv"></div><div class="bar"><i></i></div>`;
+    d.onwheel = e => { e.preventDefault(); setKnob(i, KNOBS[i].v - Math.sign(e.deltaY) * 4); };
+    d.ondblclick = () => k.name === "voicing" && setKnob(i, 64);
+    d.onpointerdown = e => {
+      d.setPointerCapture(e.pointerId); const y0 = e.clientY, v0 = KNOBS[i].v;
+      d.onpointermove = m => setKnob(i, v0 + (y0 - m.clientY) * .8);
+      d.onpointerup = () => { d.onpointermove = null; };
+    };
+    $("knobgrid").appendChild(d); renderKnob(i);
+  });
+  NN.forEach((n, pc) => {
+    const b = document.createElement("button"); b.textContent = n; b.onclick = () => { setTonic(pc); tutEvent("tonic"); };
+    $("tonics").appendChild(b);
+  });
+  const whites = [];
+  for (let n = KB_LO; n <= KB_HI; n++) if (![1,3,6,8,10].includes(n % 12)) whites.push(n);
+  const w = 100 / whites.length; let wi = 0;
+  for (let n = KB_LO; n <= KB_HI; n++) {
+    const black = [1,3,6,8,10].includes(n % 12), el = document.createElement("div");
+    el.className = black ? "bk" : "wk";
+    if (black) { el.style.left = (wi * w - w * .32) + "%"; el.style.width = (w * .64) + "%"; }
+    else { el.style.left = (wi * w) + "%"; el.style.width = w + "%"; wi++; }
+    holdable(el, () => keyOn(n), () => keyOff(n));
+    keyEls[n] = el; $("kb").appendChild(el);
+  }
+  $("lockbtn").onclick = toggleLock;
+  $("modebtn").onclick = toggleMode;
+  $("learnbtn").onclick = () => {
+    if (learn) return learnEnd("mapping saved");
+    if (demo) stopDemo();
+    learn = {step:-1}; $("learnbtn").classList.add("on"); learnNext();
+  };
+  $("learnbtn").oncontextmenu = e => { e.preventDefault(); localStorage.removeItem("petal.map2"); MAP = DEFAULT_MAP(); flash("mapping reset to MPK mini 3 defaults"); };
+  $("learnbtn").title = "walk through pads & knobs · right-click to reset";
+}
+function renderKnob(i) {
+  const d = $("knob" + i), k = KNOBS[i], bar = d.querySelector(".bar i");
+  d.querySelector(".kv").textContent = k.fmt(k.v);
+  if (k.bi) { const p = (k.v - 64) / 64 * 50; bar.style.left = (p < 0 ? 50 + p : 50) + "%"; bar.style.width = Math.abs(p) + "%"; }
+  else bar.style.width = (k.v / 1.27) + "%";
+}
+function renderFns() {
+  FNS.forEach((f, i) => {
+    const el = $("fn" + i);
+    el.innerHTML = `${f.label}<b>${f.state()}</b>`;
+    el.classList.toggle("on", !!f.on?.());
+    el.classList.toggle("held", fnHeld.has(i));
+  });
+}
+function render() {
+  const hq = heldQuality();
+  PADS.forEach((p, i) => {
+    const el = $("pad" + i);
+    el.classList.toggle("held", S.pads.has(i));
+    el.classList.toggle("cur", p.kind === "q" && p.id === (S.active ? S.q : hq || "maj"));
+  });
+  const nm = $("name"), notes = $("notes"), rm = $("roman");
+  if (S.active && S.voicing) {
+    nm.textContent = chordName(S.root, S.q, S.ext); nm.classList.remove("idle");
+    rm.textContent = S.lock ? romanFor(S.root, S.q, S.ext, S.tonic, S.mode) : "";
+    const vs = vSteps(K("voicing"));
+    notes.innerHTML = S.voicing.map(n => `<b>${noteName(n)}</b>`).join(" ")
+      + (S.bass ? `  ·  <span class="bs">bass ${noteName(bassNote(S.root))} · ${BASSES[S.bassSound]}</span>` : "");
+  } else {
+    nm.textContent = (S.lock && !hq ? "key" : chordSuffix(hq || "maj", heldExt()) || "maj"); nm.classList.add("idle");
+    rm.textContent = "";
+    notes.textContent = lockHeld ? "press a key to set the key" : S.lock ? `locked to ${keyLabel()} — press any key` : "hold a pad + press a key";
+  }
+  $("history").innerHTML = S.history.map(h => `<span>${h}</span>`).join("");
+  const ch = new Set(S.active && S.voicing ? S.voicing : []), bs = S.active && S.bass ? bassNote(S.root) : -1;
+  const sc = S.lock ? new Set(SCALES[S.mode].map(i => (S.tonic + i) % 12)) : null;
+  for (const n in keyEls) {
+    const el = keyEls[n], nn = +n;
+    el.classList.toggle("ch", ch.has(nn));
+    el.classList.toggle("bs", nn === bs);
+    el.classList.toggle("rt", S.keys.includes(nn));
+    el.classList.toggle("sc", !!sc && sc.has(nn % 12));
+  }
+  const ks = $("keystate"); ks.textContent = keyLabel(); ks.classList.toggle("off", !S.lock);
+  $("lockbtn").classList.toggle("on", S.lock); $("lockbtn").textContent = S.lock ? "lock on" : "lock";
+  $("modebtn").textContent = S.mode === "maj" ? "→ minor" : "→ major";
+  [...$("tonics").children].forEach((b, pc) => b.classList.toggle("sel", pc === S.tonic));
+  renderFns();
+}
+
+/* computer keyboard */
+const PC_PADS = {q:4, w:5, e:6, r:7, a:0, s:1, d:2, f:3};
+const PC_KEYS = {g:60, y:61, h:62, u:63, j:64, k:65, o:66, l:67, p:68, ";":69, "[":70, "'":71};
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  ensureStart();
+  if (e.key === "Escape") { if (learn) learnEnd("mapping saved"); else if (tut) tutEnd(); else if (demo) stopDemo(); return; }
+  if (e.repeat) { if (e.key === " ") e.preventDefault(); return; }
+  const k = e.key.toLowerCase();
+  if (k in PC_PADS) padOn(PC_PADS[k]);
+  else if (k in PC_KEYS) keyOn(PC_KEYS[k]);
+  else if (k === " ") { e.preventDefault(); setLatch(!S.latch); }
+  else if (k === "b") toggleBass();
+  else if (k === "n") setBassSound(S.bassSound + 1);
+  else if (k === "z") lockDown();
+  else if (k === "x") toggleMode();
+  else if (k === "v") cycleSpread();
+  else if (k === ",") nudgeVoicing(-1);
+  else if (k === ".") nudgeVoicing(1);
+});
+addEventListener("keyup", e => {
+  const k = e.key.toLowerCase();
+  if (k in PC_PADS) padOff(PC_PADS[k]);
+  else if (k in PC_KEYS) keyOff(PC_KEYS[k]);
+  else if (k === "z") lockUp();
+});
+function ensureStart() { initAudio(); const s = $("start"); if (s) s.remove(); }
+$("start").onclick = ensureStart;
+
+/* ───────────── demo ───────────── */
+// seq: [chord, seconds]; chord = "root quality ext..." (no quality + lock = diatonic); "@cmd" entries take no time
+const DEMO = [
+  {cap:"keys · voice leading", knobs:{sound:"keys", strum:18, arp:0, voicing:64, bright:80, release:50, reverb:45}, spread:0,
+   seq:[["D min m7 9",2],["G maj m7",2],["C maj M7 9",2],["A min m7",2],["D min m7",1],["G maj m7 9",1],["C maj 6 9",3]]},
+  {cap:"key lock · white keys only, chords pick themselves", knobs:{sound:"strings", strum:0, bright:65, release:80, reverb:80}, spread:1,
+   seq:[["@lock C maj",0],["C",2],["A",2],["F",2],["G",2],["E m7",2],["A m7",2],["D m7",2],["G m7",2],["C M7",3],["@unlock",0]]},
+  {cap:"voicing knob · same chord, walking up and down", knobs:{sound:"glass", strum:0, bright:70, release:45, reverb:50}, spread:0,
+   seq:[["F maj M7 9",.6],["@v 1",0],["F maj M7 9",.6],["@v 2",0],["F maj M7 9",.6],["@v 3",0],["F maj M7 9",.6],["@v 4",0],["F maj M7 9",.6],
+        ["@v 2",0],["F maj M7 9",.6],["@v 0",0],["F maj M7 9",.6],["@v -2",0],["F maj M7 9",.6],["@v -3",0],["F maj M7 9",1.2],["@v 0",0]]},
+  {cap:"pluck · strum", knobs:{sound:"pluck", strum:85, bright:85, release:55, reverb:40}, spread:0,
+   seq:[["A min",1],["A min",.5],["A min",.5],["F maj",1],["F maj",.5],["F maj",.5],["C maj",1],["C maj",.5],["C maj",.5],["G maj",1],["G sus",.5],["G maj",.5]]},
+  {cap:"arp · up-down", knobs:{sound:"bell", strum:0, arp:80, "arp rate":75, bright:90, release:40, reverb:60}, spread:1,
+   seq:[["C maj M7",2.4],["A min m7 9",2.4],["F maj M7 9",2.4],["G sus m7 9",2.4]]},
+  {cap:"reed · half-diminished turnaround", knobs:{sound:"reed", arp:0, strum:10, bright:70, release:45, reverb:50}, spread:1,
+   seq:[["B dim m7",2],["E maj m7",2],["A min m7 9",2],["F maj M7",1],["F# dim 6",1],["G maj m7",2],["C maj M7 9",4]]},
+];
+DEMO.splice(4, 0,
+  {cap:"sound tour · knob 1", knobs:{strum:12, arp:0, bright:80, release:50, reverb:50, voicing:64}, spread:0,
+   seq:["pad","strings","choir","glass","keys","reed","bell","pluck","poly","organ"].flatMap((snd, i) =>
+     [["@sound " + snd, 0], [["C maj M7 9","A min m7 9","F maj M7","G sus m7"][i % 4], 1.6]])},
+  {cap:"bass sounds · hold bass pad + knob 1", knobs:{sound:"poly", strum:0, bright:70, release:40, reverb:35}, spread:0,
+   seq:BASSES.flatMap((b, i) => [["@bass " + i, 0], [["A min m7","D maj m7","G maj M7","C maj M7"][i % 4], 1.2]])});
+const PCN = {C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
+let demo = null;
+function demoStep(spec) {
+  const [r, ...ids] = spec.split(" ");
+  if (r === "@lock") { S.lock = true; S.tonic = PCN[ids[0]]; S.mode = ids[1]; render(); return; }
+  if (r === "@unlock") { S.lock = false; render(); return; }
+  if (r === "@v") { setKnob(KI("voicing"), vValue(+ids[0])); return; }
+  if (r === "@sound") { setKnob(0, soundValue(ids[0])); $("msg").textContent = "demo · sound: " + ids[0]; return; }
+  if (r === "@bass") { S.bassSound = +ids[0]; S.bass = true; $("msg").textContent = "demo · bass: " + BASSES[S.bassSound]; render(); return; }
+  S.pads = new Set(ids.map(padIdx));
+  S.qOrder = [...S.pads].filter(i => PADS[i].kind === "q");
+  S.keys = [];
+  keyOn(60 + PCN[r], .8);
+}
+function startDemo() {
+  ensureStart();
+  if (tut) tutEnd();
+  demo = {timers:[], saved:KNOBS.map(k => k.v), st:{latch:S.latch, lock:S.lock, tonic:S.tonic, mode:S.mode, spread:S.spread, bass:S.bass, bassSound:S.bassSound}};
+  S.latch = false; S.auto = null; S.bass = true;
+  $("demobtn").textContent = "■ stop"; $("demobtn").classList.add("on");
+  let t = 0;
+  const at = (sec, fn) => demo.timers.push(setTimeout(fn, sec * 1000));
+  for (const sec of DEMO) {
+    at(t, () => {
+      for (const [n, v] of Object.entries(sec.knobs)) setKnob(KI(n), typeof v === "string" ? soundValue(v) : v);
+      S.spread = sec.spread; S.auto = null;
+      $("msg").textContent = "demo · " + sec.cap;
+    });
+    for (const [spec, dur] of sec.seq) { at(t, () => demoStep(spec)); t += dur; }
+    at(t - .08, () => { S.keys = []; S.pads.clear(); refresh(false); });
+    t += .6;
+  }
+  at(t, stopDemo);
+}
+function stopDemo() {
+  if (!demo) return;
+  demo.timers.forEach(clearTimeout);
+  S.keys = []; S.pads.clear(); S.qOrder = []; refresh(false);
+  const d = demo; demo = null;
+  d.saved.forEach((v, i) => setKnob(i, v)); Object.assign(S, d.st); S.auto = null;
+  $("msg").textContent = "";
+  $("demobtn").textContent = "▶ demo"; $("demobtn").classList.remove("on"); render();
+}
+$("demobtn").onclick = () => demo ? stopDemo() : startDemo();
+
+/* ───────────── tutorial ───────────── */
+const held = (...ids) => ids.every(id => S.pads.has(padIdx(id)));
+const TUT = [
+  {t:"Press any key.", x:"Keys pick the root. No pad = major.", hl:["kb"],
+   ok:"Major chord. Octave doesn't matter — petal picks the voicing.", done:e => e === "key"},
+  {t:"Hold the min pad, then press a key.", hl:["pad5"],
+   ok:"Minor. Top row = chord type.", done:e => e === "key" && S.q === "min"},
+  {t:"Hold min + m7, press a key.", x:"Bottom row stacks extensions.", hl:["pad5","pad1"],
+   ok:"Minor seventh.", done:e => e === "key" && S.q === "min" && S.ext.has("m7")},
+  {t:"Go big: maj + M7 + 9.", hl:["pad6","pad2","pad3"],
+   ok:"Major ninth. Five notes, one finger.", done:e => e === "key" && S.q === "maj" && S.ext.has("M7") && S.ext.has("9")},
+  {t:"Hold min + m7 and play A, D, G.", x:"Watch the keyboard: each chord moves to the nearest notes.", hl:["pad5","pad1","kb"],
+   ok:"That's voice leading — no jumping around.", done:e => { if (e !== "key" || !held("min","m7")) return false; (TUT.seen ||= new Set()).add(S.root); return TUT.seen.size >= 3; }},
+  {t:"Hold a key, then change pads while it rings.", x:"Shared notes keep sounding.", hl:["padgrid"],
+   ok:"Chords can morph without re-striking.", done:e => e === "pad" && S.keys.length > 0},
+  {t:"Hold a chord and turn knob 5.", x:"Voicing: walks the inversion up and down.", hl:["knob4"],
+   ok:"Same chord, different colour. Double-click the knob to reset.", done:(e, i) => e === "knob" && i === KI("voicing") && S.active && vSteps(K("voicing")) !== 0},
+  {t:"Switch to pad bank B and tap key lock.", x:"Or press Z / the lock button.", hl:["fn0","lockbtn"],
+   ok:"Locked to a key.", done:e => e === "lock" && S.lock},
+  {t:"Play white keys with no pads held.", x:"Each key plays the chord that fits the key.", hl:["kb"],
+   ok:"No theory required. Pads still override.", done:e => { if (e !== "key" || !S.lock || S.pads.size) return false; (TUT.lk ||= new Set()).add(S.root); return TUT.lk.size >= 3; }},
+  {t:"Hold key lock and press a key to change the key.", x:"Or click a note in the key panel.", hl:["fn0","tonics"],
+   ok:"New key.", done:e => e === "tonic"},
+  {t:"Hold a chord and turn knob 1.", x:"10 chord sounds.", hl:["knob0"],
+   ok:"Pad, strings, choir, glass, keys, reed, bell, pluck, poly, organ.", done:(e, i) => e === "knob" && i === 0 && S.active},
+  {t:"Hold the bass pad (bank B) and turn knob 1.", x:"Tap bass to switch it off. N also cycles.", hl:["fn5","knob0"],
+   ok:"8 bass sounds, chord sound untouched.", done:e => e === "basssound"},
+  {t:"Turn knob 2 past halfway, then play a chord.", hl:["knob1"],
+   ok:"Strummed.", done:e => e === "key" && K("strum") > 64},
+  {t:"Tap arp in bank B, then hold a key.", x:"Knob 3 does the same; knob 4 sets the rate.", hl:["fn7","knob2"],
+   ok:"Arpeggiator. Tap arp until it says off when you're done.", done:e => e === "key" && zone(K("arp"), 5) > 0},
+  {t:"Hold a chord and push the joystick sideways.", x:"Up or down adds vibrato.", hl:[],
+   ok:"Pitch bend.", done:e => e === "bend"},
+  {t:"That's the whole instrument.", x:"Hit ▶ demo to hear it show off.", hl:["demobtn"], end:true},
+];
+let tut = null;
+function tutShow() {
+  document.querySelectorAll(".hint").forEach(el => el.classList.remove("hint"));
+  if (!tut) { $("tut").hidden = true; $("tutbtn").classList.remove("on"); return; }
+  const st = TUT[tut.i];
+  $("tut").hidden = false; $("tutbtn").classList.add("on");
+  $("tutstep").textContent = `${tut.i + 1}/${TUT.length}`;
+  $("tuttitle").textContent = st.t;
+  const tx = $("tuttext"); tx.textContent = st.x || ""; tx.classList.remove("ok");
+  $("tutskip").textContent = st.end ? "done" : "skip";
+  $("tutexit").hidden = !!st.end;
+  for (const id of st.hl) $(id)?.classList.add("hint");
+}
+function tutEvent(e, d) {
+  if (!tut || tut.wait || demo) return;
+  const st = TUT[tut.i];
+  if (st.end || !st.done(e, d)) return;
+  tut.wait = true;
+  const tx = $("tuttext"); tx.textContent = "✓ " + st.ok; tx.classList.add("ok");
+  setTimeout(() => { if (!tut) return; tut.wait = false; tut.i++; tutShow(); }, 2200);
+}
+function tutNext() { if (!tut) return; if (TUT[tut.i].end) return tutEnd(); tut.wait = false; tut.i++; tutShow(); }
+function tutEnd() { tut = null; tutShow(); }
+$("tutbtn").onclick = () => { if (tut) return tutEnd(); if (demo) stopDemo(); ensureStart(); TUT.seen = TUT.lk = null; tut = {i:0}; tutShow(); };
+$("tutskip").onclick = tutNext;
+$("tutexit").onclick = tutEnd;
+
+buildUI(); render(); initMidi();
+</script>
+</body>
+</html>

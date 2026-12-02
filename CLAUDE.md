@@ -1,0 +1,44 @@
+# petal: notes for Claude
+
+A browser chord machine (Web MIDI + Web Audio), played from Chad's AKAI MPK mini 3. Plain HTML/CSS/JS, with no build step and no dependencies.
+
+## Layout
+
+- `site/index.html` is the entire app (about 280 KB, one file). Edit it in place.
+- `site/guide.html` is the user guide. Update it whenever a feature changes.
+- `site/drums/*.mp3` are drum samples. Cymbals and percussion come from VCSL (CC0); the kick, 808 and scratches are synthesised in code.
+- `petal-mpk-map.pdf` is the printable MPK map. It's generated from the page's print view, so regenerate it when the pads, knobs or modes change.
+- `petal-v1…v4.html` are old snapshots, kept for reference. Don't edit them.
+
+## Workflow
+
+- Test locally: `python3 -m http.server 8791 --bind 127.0.0.1 -d site`, then open http://127.0.0.1:8791/. Port 8765 is used by another project.
+- Test headless with Playwright. Launch Chrome with `--autoplay-policy=no-user-gesture-required`, call `ensureStart()`, and drive the page with `onMidi({data:[status, d1, d2]})`.
+- Run a quick targeted check per batch of changes. Run the full regression set only before a deploy.
+- Deploy only when asked: `sf publish site --prebuilt --space petal -T chad-team` publishes to https://petal.space.fast.
+- Commit and push only when asked.
+
+## Things that are easy to get wrong
+
+- **MPK mini 3 factory MIDI:**
+  - Pads in note mode send ch 10, notes 36–51. In CC mode they send CC 16–31, bottom row first, like the notes.
+  - PROG CHANGE sends program 0–15. In petal it plays the drum kit.
+  - Knobs send CC 70–77.
+  - Joystick X is pitch bend; Y sends CC1 in both directions.
+  - The PAD BANK, CC and PROG buttons send nothing themselves, so petal works out the pad layer from the first pad hit.
+- **Saved state:**
+  - Settings persist in `localStorage` through `SAVE_KEYS`. Add new state there.
+  - Demos snapshot the user's state and restore it afterwards (`S0`, `DEMO_FRESH`, `stopDemo`).
+- **Beats:** saved by index (`S.beat`). User beats (`S.myBeats`) are appended after the built-in beats.
+- **Docs that must stay in sync:**
+  - `MODE_HELP` (shown in the page when a mode is picked)
+  - the tutorial steps (`TUT`, `SONG_TUT`)
+  - the MPK map pages (`mapPads`, `printMap`)
+  - `guide.html`
+- **Demo songs:** use chord progressions and grooves "after" an artist, never their melodies. Don't use the Orchid name or branding.
+
+## Owner's preferences
+
+- Terse UI copy. Mid-tone dark/retro theme. Motion should be smooth, with no layout jumps.
+- Show mockups or screenshots before big layout changes, and keep the old layout until he decides.
+- His messages are short and often dictated, so read them for intent.
