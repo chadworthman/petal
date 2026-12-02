@@ -23,7 +23,7 @@ Inspired by chord machines like the Telepathic Instruments Orchid. petal is an i
 - **Looper:** record and overdub, with export to file.
 - **Mixer:** mute and solo per channel, plus a 7-band master EQ graph. The mixer can be dragged around.
 - **Effects:** chorus, delay, drift, vinyl crackle, and a Leslie rotating speaker controlled by the joystick.
-- **Demos:** 17 songs, including two mixtapes, each with a "show me" tutorial. There's also a feature tour and a first-song walkthrough.
+- **Demos:** 16 songs, including two mixtapes, each with a "show me" tutorial. There's also a feature tour and a first-song walkthrough.
 - **MIDI out to a DAW:**
   - Channels: chords on ch 1, bass on ch 2, lead on ch 3, drums on ch 10.
   - A menu sets which parts are sent.

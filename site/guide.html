@@ -73,7 +73,7 @@
     <tr><td>midi out</td><td>send chords (ch 1), bass (ch 2) and drums (ch 10) to a DAW or synth. <b>local</b> appears next to it: turn petal's own sound off.</td></tr>
     <tr><td>samples</td><td>swap in a sampled Rhodes (keys, vintage) and grand piano.</td></tr>
     <tr><td>stick</td><td>joystick: <b>bend</b> (pitch bend + vibrato) or <b>arp</b> (see <a href="#play">play</a>).</td></tr>
-    <tr><td>demo</td><td>a feature tour, or 17 songs in different genres: two mixtapes (80s &amp; 90s, and a producers' mixtape of psych-pop, lo-fi, neo-soul, city pop and house), a dubstep wobble (sub drop), arena rock with cymbals (ride out) and a playable winter medley. The demo button opens the list even while one plays: pick another to switch. <b>show me</b> next to a song builds it with you step by step; each playing step has <b>do it for me</b>. Demos play on factory settings and put all of yours back when they stop.</td></tr>
+    <tr><td>demo</td><td>a feature tour, or 16 songs in different genres: two mixtapes (80s &amp; 90s, and a producers' mixtape of psych-pop, lo-fi, neo-soul, city pop and house), a dubstep wobble (sub drop), arena rock with cymbals (ride out) and a playable winter medley. The demo button opens the list even while one plays: pick another to switch. <b>show me</b> next to a song builds it with you step by step; each playing step has <b>do it for me</b>. Demos play on factory settings and put all of yours back when they stop.</td></tr>
     <tr><td>■ hush</td><td>stop everything now: drums, loop, demo, held notes. Esc does the same when nothing else is open.</td></tr>
     <tr><td>tutorial</td><td>an interactive walk-through on your own controller.</td></tr>
     <tr><td>learn</td><td>teach petal a different controller, or a re-programmed MPK. It asks for each control in turn: hit each pad, turn each knob, push the joystick up then down. Esc saves and stops early.</td></tr>
@@ -158,7 +158,7 @@
     <tr><td>arp ↑ ↓ ↕ ? ↑↑</td><td>arpeggios: up, down, up-down, random, two octaves</td></tr>
     <tr><td>ping-pong</td><td>bounces between the lowest and highest notes, working inward, alternating left and right speakers</td></tr>
   </table>
-  <p><b>Knob 4 · rate</b> sets the speed for patterns and arps: 1/4 to 1/32, with triplets. When the drums run, patterns start on their grid and swing with them.</p>
+  <p><b>Knob 4 · rate</b> sets the speed for patterns and arps: 1/4 to 1/32, with triplets. When the drums run, patterns start on their grid and swing with them. Arps start over on every downbeat, so each bar plays the same phrase.</p>
   <h3>joystick</h3>
   <table>
     <tr><td>stick: bend</td><td>← → pitch bend · ↑ ↓ vibrato</td></tr>
@@ -226,9 +226,9 @@
   <h3>modes</h3>
   <p>The <b>bass</b> pad (bank B) cycles <b>auto</b> (follows the chord root) → <b>✋ manual</b> (play it yourself on the keys below C4) → <b>off</b>. <kbd>B</kbd> does the same.</p>
   <h3>movement</h3>
-  <p>The <b>bass movement</b> menu (pads card) sets how the auto bass plays each chord. Patterns follow the chord's own third, fifth and seventh, and lock to the drums when they run.</p>
+  <p>The <b>bass movement</b> menu (pads card) sets how the auto bass plays each chord. Patterns follow the chord's own third, fifth and seventh, and lock to the drums when they run. Some demos switch patterns by section: bossa in ipanema blue, motown in the glass houses choruses, dotted 8th for U2 in the mixtape.</p>
   <table>
-    <tr><td>root</td><td>one long note per chord (default)</td></tr>
+    <tr><td>root</td><td>one long note per chord</td></tr>
     <tr><td>8ths</td><td>straight eighths on the root: punk, new wave</td></tr>
     <tr><td>pump</td><td>dotted quarters on the root (3 + 3 + 2 eighths): rock, pop</td></tr>
     <tr><td>dotted 8th</td><td>root on dotted eighths, 3 + 3 + 3 + 3 + 2 + 2 sixteenths: driving delay-guitar rock</td></tr>
@@ -240,7 +240,7 @@
     <tr><td>arp</td><td>root, third, fifth, third</td></tr>
     <tr><td>walk</td><td>root, third, fifth, then a half step into the next chord. It learns your progression as you play: after one pass it knows where each chord goes (and how many bars it lasts), and walks there on beat 4. Until then it walks back to the root.</td></tr>
     <tr><td>boogie</td><td>root, 3rd, 5th, 6th, ♭7th and back down: boogie-woogie, rock'n'roll</td></tr>
-    <tr><td>motown</td><td>root, fifth and octave pickups: Motown, soul</td></tr>
+    <tr><td>motown</td><td>root, fifth and octave pickups: Motown, soul (default)</td></tr>
     <tr><td>reggae</td><td>skips the one and lands on beat 2: one drop</td></tr>
     <tr><td>groove</td><td>syncopated root, octave and seventh: funk</td></tr>
   </table>
@@ -290,7 +290,7 @@
     <tr><td>save as… · delete</td><td>keep your version as a beat of your own (it joins the list); delete removes one of yours</td></tr>
   </table>
   <h3>cymbals</h3>
-  <p>Crash, splash and ride are real recordings. On <b>ride rock</b> a crash lands on the first beat after a fill, build or section change, and the chorus moves the hats onto the ride. Other beats only get cymbals if you add a lane.</p>
+  <p>Crash, splash, ride and ride bell are real recordings. <b>ride rock</b> plays the bell on the beat and the ride on the ands, and a crash lands on the first beat after a fill, build or section change. Other beats only get cymbals if you add a lane.</p>
   <h3>drum pads</h3>
   <p><b>pads: drums</b> (<kbd>/</kbd>) turns the 16 pads into a kit. The <b>kit</b> menu picks one for both banks: standard, trap 808, rock, dance, boom bap, 80s, latin, world. Kick and snare sit under the left hand, hats under the right, cymbals top right. <b>Right-click</b> (or long-press) a pad to choose its drum; your picks are saved per kit.</p>
   <h3>fills</h3>
