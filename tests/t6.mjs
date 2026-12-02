@@ -1,0 +1,33 @@
+import { chromium } from 'playwright';
+import { U, OUT } from './lib.mjs';
+import { readFileSync } from 'fs';
+const b = await chromium.launch({ channel: 'chrome', args:['--autoplay-policy=no-user-gesture-required'] });
+const ctx = await b.newContext({viewport:{width:1280,height:1000}, acceptDownloads:true});
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', e => errs.push(e.stack));
+await p.goto(U); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(()=>ensureStart());
+const m = (...d) => p.evaluate(d => onMidi({data:d}), d);
+console.log('kb between pads and drums', await p.evaluate(() => { const k = $("keys").getBoundingClientRect().top; return k > $("pads").getBoundingClientRect().bottom && k < $("drums").getBoundingClientRect().top; }));
+// stick Y
+await p.click('#stickbtn'); await m(0x99,37,100); await m(0x90,62,100); await p.waitForTimeout(200);
+await m(0xB0,1,110); await p.waitForTimeout(300); console.log('CC1 up', await p.evaluate(() => [perf(), S.jarp?.div]));
+await m(0xB0,1,0); await p.waitForTimeout(200); console.log('centre', await p.evaluate(() => [perf(), S.playing.size]));
+await m(0xB0,2,60); await p.waitForTimeout(300); console.log('CC2 down', await p.evaluate(() => [perf(), S.jarp?.div]));
+await m(0xB0,2,0); await m(0x89,37,0); await m(0x80,62,0);
+await p.keyboard.down('ArrowUp'); await p.waitForTimeout(50); console.log('arrow up', await p.evaluate(() => perf())); await p.keyboard.up('ArrowUp');
+// presets
+await p.evaluate(() => { setKnob(0, soundValue("bell")); S.bpm = 133; S.beat = 4; });
+await p.click('#presetbtn'); await p.fill('#prname', 'my bells'); await p.click('#prsavebtn');
+console.log('rows', await p.evaluate(() => [...document.querySelectorAll('.prrow b')].map(x => x.textContent)));
+const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#prexport')]);
+const file = await dl.path(); const j = JSON.parse(readFileSync(file, 'utf8')); console.log('export', Object.keys(j.presets), j.presets['my bells'].bpm);
+await p.evaluate(() => { localStorage.removeItem("petal.presets"); });
+await p.setInputFiles('#primport', {name:'x.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(j))});
+await p.waitForTimeout(200); console.log('after import', await p.evaluate(() => Object.keys(userPresets())));
+await p.locator('.prrow', {hasText:'lagos night'}).locator('button', {hasText:'load'}).click();
+console.log('starter loaded', await p.evaluate(() => [currentSound(), S.bpm, BEATS[S.beat].name, keyLabel(), S.lock]));
+await p.click('#presetbtn'); await p.locator('.prrow', {hasText:'my bells'}).locator('button', {hasText:'load'}).click();
+console.log('mine loaded', await p.evaluate(() => [currentSound(), S.bpm, BEATS[S.beat].name]));
+await p.click('#presetbtn'); await p.waitForTimeout(100); await p.screenshot({path:OUT + 'presets.png'});
+console.log('errors', errs);
+await b.close();

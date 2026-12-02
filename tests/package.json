@@ -1,0 +1,12 @@
+{
+  "name": "petal-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node run.mjs smoke",
+    "full": "node run.mjs smoke full"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+import { U, OUT } from './lib.mjs';
+const b = await chromium.launch({ channel: 'chrome', args:['--autoplay-policy=no-user-gesture-required'] });
+const p = await b.newPage({viewport:{width:1280,height:900}});
+const errs = []; p.on('pageerror', e => errs.push(e.stack));
+await p.goto(U); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(()=>ensureStart());
+await p.evaluate(() => { selectBeat(4); toggleFav(); }); await p.fill('#vol', '40'); await p.dispatchEvent('#vol', 'input');
+console.log('vol', await p.evaluate(() => [S.vol, A.master.gain.value.toFixed(2)]));
+await p.reload(); await p.evaluate(()=>ensureStart()); console.log('persisted', await p.evaluate(() => [S.favBeats, S.vol, $("vol").value, A.master.gain.value.toFixed(2)]));
+await p.evaluate(() => setVol(1));
+await p.screenshot({path:OUT + 'header.png', clip:{x:0,y:0,width:1280,height:130}});
+console.log('errors', errs); await b.close();

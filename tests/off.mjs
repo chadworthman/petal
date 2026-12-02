@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+import { U, OUT } from './lib.mjs';
+const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
+const c=await b.newContext({viewport:{width:1440,height:900}});const p=await c.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));
+await p.goto(U);await p.waitForFunction(()=>navigator.serviceWorker.controller||navigator.serviceWorker.ready,null,{timeout:10000});
+await p.reload();await p.waitForTimeout(800);
+console.log('controlled', await p.evaluate(()=>!!navigator.serviceWorker.controller));
+const t=Date.now();await p.evaluate(()=>saveOffline());console.log('saved in',Date.now()-t,'ms', await p.evaluate(async()=>({assets:(await (await caches.open('petal-assets')).keys()).length,smp:(await (await caches.open('petal-samples')).keys()).length,flag:localStorage.getItem('petal.offline')})));
+await c.setOffline(true);await p.reload();await p.waitForTimeout(1500);
+console.log('offline load', await p.evaluate(async()=>{ensureStart();await loadDrums();toggleDrums(true);await new Promise(r=>setTimeout(r,600));return {ready:document.documentElement.classList.contains('ready'),drums:Object.keys(D.buf||{}).length}}));
+console.log('errors', e);
+await b.close();

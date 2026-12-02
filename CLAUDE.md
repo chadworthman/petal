@@ -14,8 +14,12 @@ A browser chord machine (Web MIDI + Web Audio), played from Chad's AKAI MPK mini
 
 - Test locally: `python3 -m http.server 8791 --bind 127.0.0.1 -d site`, then open http://127.0.0.1:8791/. Port 8765 is used by another project.
 - Test headless with Playwright. Launch Chrome with `--autoplay-policy=no-user-gesture-required`, call `ensureStart()`, and drive the page with `onMidi({data:[status, d1, d2]})`.
-- Run a quick targeted check per batch of changes. Run the full regression set only before a deploy.
-- Deploy only when asked: `sf publish site --prebuilt --space petal -T chad-team` publishes to https://petal.space.fast.
+- Tests live in `tests/` (`cd tests && npm install` once). `node tests/run.mjs smoke` is the quick check; `node tests/run.mjs full` is the regression set. They hit `PETAL_URL` (default http://127.0.0.1:8791/) and write screenshots to `tests/out/`.
+- Run a quick targeted check per batch of changes. Run the full regression set only before a deploy. Keep new reusable checks in `tests/` (print `errors [...]`, and a `FAIL` line on a failed assertion).
+- Deploy only when asked, with `publish.sh`. It freezes `site/`, tests the copy on a temporary port, then publishes to https://petal.space.fast, commits just `site/`, and pushes:
+  - `./publish.sh quick "message"`: demo songs, copy, small tweaks (smoke test, ~1 min).
+  - `./publish.sh full "message"`: anything touching the audio engine, scheduler, layout or saved state (smoke + full set, ~3 min).
+  - Add `--dry-run` to do everything except publish, commit and push.
 - Commit and push only when asked.
 
 ## Things that are easy to get wrong
