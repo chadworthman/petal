@@ -1,7 +1,7 @@
 {
   "name": "petal · chord machine",
   "short_name": "petal",
-  "description": "A chord machine for MIDI keyboards: voice-led chords with one finger, 13 sounds, arps, bass lines, 28 drum beats, a looper and 16 demo songs.",
+  "description": "A chord machine for MIDI keyboards and iPad: voice-led chords with one finger, 41 sounds, 16 scales, arps, bass lines, 37 drum beats in 7 meters, a song arranger, a looper and demo songs. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

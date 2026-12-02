@@ -5,7 +5,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="petal">
 <meta property="og:title" content="petal · guide">
-<meta property="og:description" content="How to play petal: chords, sounds, bass lines, bass lines, drums, looper, lead, mixer and the AKAI MPK mini 3 mapping.">
+<meta property="og:description" content="How to play petal: chords, scales, 41 sounds, bass lines, 37 drum beats in 7 meters, song arranger, looper, lead, MIDI out and the AKAI MPK mini 3 mapping.">
 <meta property="og:url" content="https://petal.space.fast/guide.html">
 <meta property="og:image" content="https://petal.space.fast/og.png">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>petal · guide</title>
-<meta name="description" content="How to play petal, the browser chord machine: chords, sounds, bass lines, drums, looper, lead, mixer and the AKAI MPK mini 3 mapping.">
+<meta name="description" content="How to play petal, the browser chord machine: chords, scales, 41 sounds, bass lines, 37 drum beats in 7 meters, song arranger, looper, lead, MIDI out and the AKAI MPK mini 3 mapping.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/spacemono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/spacemono-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,9 +72,11 @@
   <h2>start</h2>
   <p class="lead">petal is a chord machine. Hold a chord shape on the pads, press any key, and petal plays a voice-led chord with bass, drums and effects.</p>
   <ol>
-    <li>Use <b>Chrome or Edge</b> (Web MIDI). Plug in the MPK mini 3 (any MIDI keyboard works) and click <b>start</b>.</li>
-    <li><b>iPad:</b> play on screen. iPad browsers have no Web MIDI, so the piano and pads are touch: hold a pad with one finger and play keys with another. In landscape the piano stays docked at the bottom; in portrait it shows two octaves with ‹ oct › to shift. Phones are too small: petal asks for a bigger screen.</li>
-    <li><b>samples</b> loads a real Rhodes and grand piano (cached after the first time). petal reminds you until they're on; it sounds much better with them.</li>
+    <li>Use <b>Chrome or Edge</b> (Web MIDI). Plug in the MPK mini 3 (any MIDI keyboard works) and click <b>start</b>. On a laptop it all fits on one screen.</li>
+    <li><b>iPad:</b> play on screen. iPad browsers have no Web MIDI, so the piano and pads are touch: hold a pad with one finger and play keys with another. In landscape the piano stays docked at the bottom; in portrait it shows two octaves with ‹ oct › to shift. The MIDI-only controls (map, learn, controller, knob mode, joystick, MIDI out) and the computer-key hints are hidden.</li>
+    <li><b>Phone:</b> <b>pocket petal</b>, a one-screen taste: the 8 chord pads, one octave of keys (key lock on, numbered), a key picker, a demo song, drums with ‹ › to change beat, and samples. Hold a pad and tap a key. <b>full version</b> at the bottom opens the whole thing anyway; <b>← pocket</b> comes back.</li>
+    <li><b>samples</b> loads a real Rhodes and grand piano. petal sounds much better with them.</li>
+    <li><b>offline:</b> petal keeps itself and every sound it has played. <b>⋯ → save offline</b> downloads the rest (samples, drums, fonts), and then it works with no connection, on a plane or a gig with bad wifi.</li>
     <li>Hold <b class="a">min</b> on the pads and press <kbd>D</kbd> on the keys: D minor. Add <b class="c">m7</b> + <b class="c">9</b>: Dm9.</li>
     <li>No keyboard? Your computer keys play too: see <a href="#keys">keys</a>.</li>
     <li>Press <b>▶ demo</b> and pick a song to hear what it can do. <b>bristol rain</b> is the default.</li>
@@ -83,21 +85,25 @@
   <table>
     <tr><td>meter · out · mix</td><td>output level, master volume, and the <b>mixer</b> (chords, bass, drums, loop, vinyl, master), each with a meter and <b>M</b>ute / <b>S</b>olo (⇧-click S to solo just that one), plus a 7-band master <b>EQ</b> over a live spectrum: drag a dot left/right for frequency, up/down to boost or cut. Drag the mixer by its title; it stays open until × or Esc. Double-click a fader or EQ dot to reset it.</td></tr>
     <tr><td>♩ bpm</td><td>tempo: click-hold and drag up/down (also on the tap pad), scroll on it, or tap it in with <kbd>T</kbd>, the <b>tap</b> pad (bank B), or F♯3 with low keys → drums.</td></tr>
-    <tr><td>midi out</td><td>send chords (ch 1), bass (ch 2) and drums (ch 10) to a DAW or synth. <b>local</b> appears next to it: turn petal's own sound off.</td></tr>
-    <tr><td>samples</td><td>swap in a sampled Rhodes (keys, vintage) and grand piano.</td></tr>
-    <tr><td>stick</td><td>joystick: <b>bend</b> (pitch bend + vibrato) or <b>arp</b> (see <a href="#play">play</a>).</td></tr>
-    <tr><td>demo</td><td>a feature tour, or 16 songs in different genres: two mixtapes (80s &amp; 90s, and a producers' mixtape of psych-pop, lo-fi, neo-soul, city pop and house), a dubstep wobble (sub drop), arena rock with cymbals (ride out) and a playable winter medley. The demo button opens the list even while one plays: pick another to switch. <b>show me</b> next to a song builds it with you step by step; each playing step has <b>do it for me</b>. Demos play on factory settings and put all of yours back when they stop. While one plays: ⏮ back to the start, ❚❚ pause (<kbd>space</kbd>), ■ stop (<kbd>Esc</kbd>).</td></tr>
+    <tr><td>midi out</td><td>send chords (ch 1), bass (ch 2), lead (ch 3) and drums (ch 10) to a DAW or synth. <b>send ▾</b> sets each part's channel or turns it off, adds a <b>block chord</b> part and MIDI clock (see <a href="#daw">DAW</a>). <b>local</b> appears next to it: turn petal's own sound off.</td></tr>
+    <tr><td>samples</td><td>swap in a sampled Rhodes (keys, vintage) and grand piano (~2 MB, once). A bar under the header nudges you until they're on; × hides it for the visit.</td></tr>
+    <tr><td>stick</td><td>joystick: <b>bend</b> (pitch bend + vibrato), <b>arp</b> or <b>leslie</b> (see <a href="#play">play</a>).</td></tr>
+    <tr><td>demo</td><td>a feature tour, or 18 songs in different genres: two mixtapes (80s &amp; 90s, and a producers' mixtape of psych-pop, lo-fi, neo-soul, city pop and house), a dubstep wobble (sub drop), soul-chop hip hop (chop shop), <b>odd times</b> (the meter changes every section: 4/4, 7/8, 5/4, 6/8, 3/4, then home) and a playable winter medley. The demo button opens the list even while one plays: pick another to switch. <b>show me</b> next to a song builds it with you step by step; each playing step has <b>do it for me</b>. Demos play on factory settings and put all of yours back when they stop. Each song runs on its own <a href="#song">arrangement</a> (intro, verse, verse B, chorus, break, fill, build, end), shown in the song arranger as it plays; your own song comes back afterwards. <b>copy song</b> in the list (or <b>copy to my songs</b> in the arranger's pop-out while it plays) saves it to your songs as a starting point. While one plays: ⏮ back to the start, ❚❚ pause (<kbd>space</kbd>), ■ stop (<kbd>Esc</kbd>).</td></tr>
     <tr><td>■ hush</td><td>stop everything now: drums, loop, demo, held notes. Esc does the same when nothing else is open.</td></tr>
-    <tr><td>tutorial</td><td>an interactive walk-through on your own controller.</td></tr>
+    <tr><td>? help</td><td><b>tutorial</b> (an interactive walk-through on your own controller), <b>first song</b>, this guide, and the MPK map.</td></tr>
     <tr><td>learn</td><td>teach petal a different controller, or a re-programmed MPK. It asks for each control in turn: hit each pad, turn each knob, push the joystick up then down. Esc saves and stops early.</td></tr>
     <tr><td>presets</td><td>save, load, export and import whole setups. Starters included.</td></tr>
     <tr><td>map</td><td>a live map of the MPK mini (it lights up as you play), with <b>print / PDF</b>.</td></tr>
-    <tr><td>set start · reset</td><td><b>set start</b> saves your setup as the starting point. <b>reset</b> goes back to it; double-click <b>reset</b> for factory settings.</td></tr>
+    <tr><td>⋯</td><td>the rest:
+      <br><b>save offline</b>: download every sound (see above).
+      <br><b>set start · reset</b>: save your setup as the starting point; <b>reset</b> goes back to it, double-click for factory settings.
+      <br><b>theme</b> (or <kbd>I</kbd>): <b>retro</b> (wood and cream), <b>mpk</b> (graphite and red, like the controller) or <b>studio</b> (light, with an OLED display).
+      <br><b>knobs</b> and <b>controller</b>: see <a href="#mpk">MPK mini</a>.</td></tr>
   </table>
   <div class="tip">Everything saves in your browser as you go: sound, beat, mixer, favourites, presets, keyboard position.</div>
 </section>
 
-<section id="song" data-t="first song">
+<section id="first" data-t="first song">
   <h2>your first song</h2>
   <p class="lead">This is how the <b>bristol rain</b> demo is built, and how to build it yourself. About ten minutes. <a href="./#firstsong">Open petal and run it as a tutorial ↗</a> (or <b>? help → first song</b>).</p>
   <h3>1 · the bed</h3>
@@ -105,7 +111,7 @@
     <tr><td>beat</td><td><b>trip hop</b>: slow kick, lazy snare, the odd scratch. Pick it from the beat list.</td></tr>
     <tr><td>tempo</td><td><b>70 bpm</b>: drag the ♩ button or tap it in on the tap pad or <kbd>T</kbd>.</td></tr>
     <tr><td>drums</td><td>start them now and leave them running. Patterns, the looper and sections all lock to them.</td></tr>
-    <tr><td>vinyl</td><td><b>mix → vinyl</b> about halfway, for crackle and pops.</td></tr>
+    <tr><td>vinyl</td><td><b>mix → vinyl</b> about halfway, for dust and crackle.</td></tr>
   </table>
   <h3>2 · the sound</h3>
   <table>
@@ -152,7 +158,15 @@
   <h3>voice leading</h3>
   <p>Each chord moves to the nearest notes of the last one, so changes sound smooth. <b>Knob 5 · voicing</b> walks the same chord up or down; the <b>voicing − / +</b> pads nudge it a step. <b>spread</b> opens the voicing: close, open, wide.</p>
   <h3>key lock</h3>
-  <p>Turn on <b>key lock</b> and every key plays the chord that fits the key, with no theory needed. Pick the key on the KEY card, or hold the <b>key lock</b> pad and press a key. <b>maj/min</b> flips major and minor. Pads still override.</p>
+  <p>Turn on <b>key lock</b> and every key plays the chord that fits the key, with no theory needed. Pick the key on the KEY card, or hold the <b>key lock</b> pad and press a key. Pads still override.</p>
+  <h3>scales</h3>
+  <p>16 of them, in the menu on the KEY card:</p>
+  <table>
+    <tr><td>basic</td><td>major · minor</td></tr>
+    <tr><td>modes</td><td>dorian · phrygian · lydian · mixolydian · locrian · harmonic minor · melodic minor</td></tr>
+    <tr><td>exotic</td><td>dorian ♯4 · phrygian dominant · lydian augmented · lydian dominant · super locrian · bhairav · hungarian minor</td></tr>
+  </table>
+  <p>Key lock builds each degree's chord from the scale's own notes. Where that isn't a plain major, minor or diminished triad (an augmented degree, say), it plays the closest one that mostly fits, sometimes a sus. The <b>maj/min</b> pad flips major ↔ minor (from any other scale it goes to major). Cheat numbers and tinted keys follow the scale.</p>
   <h3>cheat</h3>
   <p><b>cheat</b> (keys card) writes each key's chord number in the current key on the keys (I ii iii IV V vi vii°) and tints the home key. It follows the key as you change it. Common moves: I–V–vi–IV, ii–V–I, vi–IV–I–V.</p>
   <h3>latch</h3>
@@ -186,7 +200,7 @@
   <h3>knobs</h3>
   <div class="grid">
     <table>
-      <tr><td>1 sound</td><td>pad, strings, choir, glass, keys, vintage, grand, reed, bell, pluck, poly, organ, brass (a hit that gets brighter the harder you play)</td></tr>
+      <tr><td>1 sound</td><td>41 sounds in 7 families (below). Tap the name under the knob (▾) to pick from the family menu.</td></tr>
       <tr><td>2 strum</td><td>block to a slow strum</td></tr>
       <tr><td>3 perform</td><td>see <a href="#play">play</a></td></tr>
       <tr><td>4 rate</td><td>pattern / arp speed</td></tr>
@@ -198,17 +212,28 @@
       <tr><td>8 space</td><td>reverb + delay</td></tr>
     </table>
   </div>
-  <h3>fx</h3>
+  <h3>chord sounds</h3>
+  <p>Knob 1 sweeps them in this order.</p>
+  <table>
+    <tr><td>keys</td><td>keys (FM Rhodes), vintage (suitcase), reed (Wurli), grand, tine (80s DX piano), clav, harpsi</td></tr>
+    <tr><td>mallets</td><td>bell, celesta, music box, vibes, marimba, kalimba, steel pan</td></tr>
+    <tr><td>plucks</td><td>pluck, harp, strum (an Omnichord-style strumplate; try perform: harp), 12-string, koto</td></tr>
+    <tr><td>strings</td><td>strings, ensemble (70s string machine), cello (bowed, with vibrato), pizz</td></tr>
+    <tr><td>pads</td><td>pad, glass, choir, juno (PWM), digital (glassy FM), breath</td></tr>
+    <tr><td>organ · wind</td><td>organ (drawbars, try the leslie), combo (Farfisa-ish), pipe, accordion (beating reeds), flute</td></tr>
+    <tr><td>synths</td><td>poly, brass (brightens the harder you play), synbrass (slow swell), supersaw, <b>huge</b> (a wide wall of saws with a sub under it), sync, chip</td></tr>
+  </table>
+  <p><b>vibes</b>, <b>pizz</b> and <b>flute</b> are recordings that load the first time you pick them. A synth stand-in plays until they arrive.</p>
   <h3>fx sliders</h3>
   <p>Under the knobs. <b>fx · name</b> shows which sound they belong to: chorus and delay are kept <b>per sound</b>, so grand and pad can each have their own.</p>
   <table>
     <tr><td>chorus</td><td>a doubled, slowly detuned copy of the chords for width and shimmer. Low = a touch of stereo, high = lush and seasick.</td></tr>
     <tr><td>delay</td><td>echoes timed to the tempo (a dotted eighth, bouncing left ↔ right). Follows ♩ when you change speed.</td></tr>
     <tr><td>drift</td><td>analogue wobble: each synth note starts a little out of tune and wanders slowly. 100% = a tired old poly, 200% = a warped tape. One setting for all sounds. <b>No effect on recordings</b> (keys and grand with samples on): the slider greys out then.</td></tr>
-    <tr><td>↺</td><td>this sound's own chorus and delay back to its defaults</td></tr>
+    <tr><td>fx menu + slider</td><td>chord effects, for every chord sound (keys and grand too): pick one, set its amount. Several can be on at once; the menu shows each one's amount. All off by default, and an effect at 0 is unplugged, so it costs nothing.<br><b>phaser</b>: a slow swirl · <b>flanger</b>: a swept jet · <b>drive</b>: warm crunch to fuzz · <b>filter</b>: resonant low-pass that closes as you turn it up · <b>human</b>: not a sound but a feel: chords, strums, patterns and arps land a few ms loose and unevenly hit (the first note and the downbeats stay put)</td></tr>
+    <tr><td>↺</td><td>this sound's own chorus and delay back to its defaults, and the chord effects off</td></tr>
   </table>
-  <h3>mix</h3>
-  <p>The <b>mix</b> button in the header: faders for chords, bass, drums, loop, <b>vinyl</b> (crackle and pops) and master.</p>
+  <p>Levels, vinyl and the master EQ live in the <b>mix</b>er: see <a href="#start">start</a>.</p>
 </section>
 
 <section id="lead" data-t="lead">
@@ -230,6 +255,8 @@
     <tr><td>flute · whistle</td><td>soft and breathy, for slow melodies (bristol rain uses flute)</td></tr>
     <tr><td>brass · acid</td><td>a filter that snaps open on each note; acid squelches</td></tr>
     <tr><td>nylon · electric</td><td>plucked guitars: every note is a fresh pluck that rings out; electric has amp grit and sustains</td></tr>
+    <tr><td>cello</td><td>bowed, slow to speak, vibrato blooms</td></tr>
+    <tr><td>sync · chip</td><td>hard-sync bite; 8-bit pulse</td></tr>
   </table>
   <p>Velocity matters: softer notes are quieter and, for plucked and brass sounds, darker. The lead goes through the leslie when <b>stick: leslie</b> is on, and out on MIDI channel 3.</p>
 </section>
@@ -239,7 +266,7 @@
   <h3>modes</h3>
   <p>The <b>bass</b> pad (bank B) cycles <b>auto</b> (follows the chord root) → <b>✋ manual</b> (play it yourself on the keys below C4) → <b>off</b>. <kbd>B</kbd> does the same.</p>
   <h3>movement</h3>
-  <p>The <b>bass movement</b> menu (pads card) sets how the auto bass plays each chord. Patterns follow the chord's own third, fifth and seventh, and lock to the drums when they run. Some demos switch patterns by section: bossa in ipanema blue, motown in the glass houses choruses, dotted 8th for U2 in the mixtape.</p>
+  <p>The <b>bass movement:</b> menu (pads card, next to bass tone) sets how the auto bass plays each chord. Patterns follow the chord's own third, fifth and seventh, and lock to the drums when they run. Some demos switch patterns by section: bossa in ipanema blue, motown in the glass houses choruses, dotted 8th for U2 in the mixtape.</p>
   <table>
     <tr><td>root</td><td>one long note per chord</td></tr>
     <tr><td>8ths</td><td>straight eighths on the root: punk, new wave</td></tr>
@@ -257,14 +284,17 @@
     <tr><td>reggae</td><td>skips the one and lands on beat 2: one drop</td></tr>
     <tr><td>groove</td><td>syncopated root, octave and seventh: funk</td></tr>
   </table>
-  <h3>sounds</h3>
-  <p>The <b>bass:</b> menu on the pads card plays a short line in each sound as you pick it, the quickest way to audition. Also: scroll on the bass pad, <kbd>N</kbd>, or on the MPK hold <b>bass</b> + turn <b>knob 1</b>.</p>
+  <h3>tones</h3>
+  <p>18 of them. The <b>bass tone:</b> menu on the pads card plays a short line in each as you pick it, the quickest way to audition. Also: scroll on the bass pad, <kbd>N</kbd>, or on the MPK hold <b>bass</b> + turn <b>knob 1</b>.</p>
   <table>
     <tr><td>pick · round · sub</td><td>picked electric, warm round, pure deep sub</td></tr>
     <tr><td>moog · acid · fuzz</td><td>fat analogue, squelchy 303-style, distorted</td></tr>
     <tr><td>fm · fifth · buzz</td><td>bell-ish 80s, root + fifth, buzzy square</td></tr>
     <tr><td>reese · 808</td><td>two phasing saws (drum &amp; bass), long boom with a pitch drop (trap)</td></tr>
     <tr><td>wobble</td><td>a filter wobbling in time with the tempo, over a deep sub (hear it in <b>sub drop</b>)</td></tr>
+    <tr><td>pluck · house</td><td>snappy filter pluck, 90s organ bass</td></tr>
+    <tr><td>upright · finger · fretless</td><td>plucked strings: jazz upright, fingered electric, fretless that slides in with a "mwah"</td></tr>
+    <tr><td>bowed</td><td>arco upright: slow, with a touch of bow</td></tr>
   </table>
   <h3>level</h3>
   <p>The <b>bass</b> fader in the mixer goes to 300%. On the MPK: hold <b>bass</b> + <b>knob 2</b>.</p>
@@ -276,11 +306,20 @@
   <h3>Logic on a Mac</h3>
   <ol>
     <li>Open <b>Audio MIDI Setup</b> → Window → <b>Show MIDI Studio</b> → double-click <b>IAC Driver</b> → tick <b>Device is online</b>.</li>
-    <li>In petal, pick <b>midi out: IAC Driver Bus 1</b> in the header. <b>send ▾</b> next to it chooses which parts go out.</li>
+    <li>In petal, pick <b>midi out: IAC Driver Bus 1</b> in the header. <b>send ▾</b> next to it chooses which parts go out, and on which channel (1–16).</li>
     <li>In Logic, make a software instrument track per part and set each track's MIDI input channel (1 chords, 2 bass, 3 lead, 10 drums, e.g. a Drum Kit Designer on 10). Record-arm them all to capture a performance.</li>
     <li>Turn <b>local</b> off in petal to hear only Logic, or leave it on to layer both.</li>
   </ol>
   <p>Your MPK still plays petal; petal does the chord, pattern and arp work and Logic gets the notes, already voiced and in time.</p>
+  <h3>send ▾</h3>
+  <table>
+    <tr><td>chords</td><td>the notes as played: strums, harp, patterns and arps (ch 1)</td></tr>
+    <tr><td>block chord</td><td>off by default. The held chord as one plain block: note-ons when it starts, note-offs when it ends, whatever the perform mode. Handy for a pad track under an arp (ch 4)</td></tr>
+    <tr><td>bass · lead · drums</td><td>ch 2 · ch 3 · ch 10 (General MIDI kit)</td></tr>
+    <tr><td>clock out</td><td>on by default: 24 ticks a beat while the drums play, with start on a bar line and stop when they stop, so a DAW or drum machine can follow petal</td></tr>
+    <tr><td>follow clock in</td><td>off by default: petal's tempo follows clock from any MIDI input, and start / stop run the drums. Tempo moves in whole bpm, at most twice a second</td></tr>
+  </table>
+  <div class="tip">The Orchid sends performance on ch 1, bass on ch 2 and block chord on ch 3. To match it, set lead to another channel (or off) and block chord to ch 3.</div>
   <h3>the other way</h3>
   <p>petal listens to every MIDI input, so a DAW track sent to the IAC bus plays petal like a controller.</p>
   <h3>audio instead of MIDI</h3>
@@ -289,11 +328,21 @@
 
 <section id="drums" data-t="drums">
   <h2>drums</h2>
-  <p class="lead">28 beats, world meets modern. <b>World:</b> rainmaker, highlife, sunrise, bossa, tumbao, maqsum, afrobeats, amapiano, dembow, cajón. <b>Down tempo:</b> trip hop, lo-fi, dub, half-time. <b>Rock &amp; 80s:</b> rock, ride rock, art rock, motorik, stomp, new wave, big 80s (gated snare), baggy (Madchester shuffle). <b>High energy:</b> house, drum &amp; bass, baile funk, jersey club, trap, boom bap. Each beat's tag suggests a tempo.</p>
+  <p class="lead">37 beats, world meets modern, in 7 meters. Each beat's tag suggests a tempo.</p>
+  <table>
+    <tr><td>world</td><td>rainmaker, highlife, bossa, tumbao, maqsum, afrobeats, amapiano, dembow, cajón</td></tr>
+    <tr><td>down tempo</td><td>trip hop, lo-fi, dub, half-time</td></tr>
+    <tr><td>rock · 80s</td><td>rock, ride rock, art rock, motorik, stomp, new wave, big 80s (gated snare), baggy (Madchester shuffle)</td></tr>
+    <tr><td>high energy</td><td>house, drum &amp; bass, baile funk, jersey club, trap, boom bap</td></tr>
+    <tr><td>3/4 · 2/4 · 5/4</td><td>waltz, jazz waltz · samba · five (cool jazz, 3 + 2)</td></tr>
+    <tr><td>6/8 · 7/8 · 12/8</td><td>ballad · balkan, odd rock · sunrise, doo-wop, shuffle</td></tr>
+  </table>
+  <h3>controls</h3>
   <table>
     <tr><td>▶ / ■</td><td>start / stop (<kbd>enter</kbd>, or hold the <b>tap</b> pad)</td></tr>
     <tr><td>♩ tempo</td><td>tap for tap tempo (<kbd>T</kbd>), drag up / down or scroll to set it. One tempo for everything: drums, arps, delay, looper.</td></tr>
-    <tr><td>‹ name ›</td><td>change beat (<kbd>M</kbd>); click the name for a list</td></tr>
+    <tr><td>‹ name ›</td><td>change beat (<kbd>M</kbd>); click the name for a list. Both stay in the current meter.</td></tr>
+    <tr><td>4/4 · meter</td><td>(next to room) 4/4, 3/4, 2/4, 5/4, 6/8, 7/8 or 12/8. Every beat is written in its own meter; picking one jumps to its first beat (a ★ favourite first). The bar follows: arps start over and bass movements land on every downbeat, and fills, intro, verse B, the song arranger, looper bars and MIDI clock all count the new bar.</td></tr>
     <tr><td>☆ · ★ only</td><td>favourite beats; <b>★ only</b> makes ‹ › and the list show just those</td></tr>
     <tr><td>room · phase</td><td>drum reverb (low = tight room, high = big hall) and a swept phaser</td></tr>
     <tr><td>swing · human</td><td>(the knobs next to room) swing pushes the off-beat 16ths late, on top of the beat's own feel. Human adds small drifts in timing and loudness; downbeats stay put. Double-click to reset.</td></tr>
@@ -302,42 +351,72 @@
     <tr><td>clear</td><td>empty the grid down to kick, snare, hats and crash, to build a beat from scratch. An empty grid stays silent in every section.</td></tr>
     <tr><td>save as… · delete</td><td>keep your version as a beat of your own (it joins the list); delete removes one of yours</td></tr>
   </table>
+  <h3>meters</h3>
+  <p><b>Tempo:</b> bpm counts quarter notes in 4/4, 3/4, 2/4, 5/4 and 7/8 (a 7/8 bar is three and a half of them), and the dotted quarter in 6/8 and 12/8, so you tap the pulse you feel. The ♩ button shows ♩. for a dotted quarter. MIDI clock out is always 24 per quarter note, so a DAW reads 6/8 at ♩. 80 as 120.</p>
+  <p><b>Bass movements</b> are written as one 4/4 bar. In other meters each one plays its start and then its last beat to close the bar, so walk still steps into the next chord on the last beat. In 5/4 the middle repeats. Chord patterns (tresillo, offbeat, funk) start over on each bar line.</p>
+  <p>Your own beats keep the meter of the beat you saved them from: pick a beat in that meter, <b>clear</b>, build, <b>save as…</b></p>
   <h3>cymbals</h3>
   <p>Crash, splash, ride and ride bell are real recordings. <b>ride rock</b> plays the bell on the beat and the ride on the ands, and a crash lands on the first beat after a fill, build or section change. Other beats only get cymbals if you add a lane.</p>
-  <h3>drum pads</h3>
-  <p><b>pads: drums</b> (<kbd>/</kbd>) turns the 16 pads into a kit. The <b>kit</b> menu picks one for both banks: standard, trap 808, rock, dance, boom bap, 80s, latin, world. Kick and snare sit under the left hand, hats under the right, cymbals top right. <b>Right-click</b> (or long-press) a pad to choose its drum; your picks are saved per kit.</p>
   <h3>fills</h3>
-  <p><b>fill</b> plays a fill in the second half of the bar, then carries on. Rock-style beats (rock, ride rock, art rock, motorik, stomp, new wave, big 80s, baggy) get rock fills: snare rolls and runs down the toms to the floor tom, a different shape each time.</p>
+  <p><b>fill</b> plays a fill in the second half of the bar, then carries on. Rock-style beats (rock, ride rock, art rock, motorik, stomp, new wave, big 80s, baggy, odd rock) get rock fills: snare rolls and runs down the toms to the floor tom, a different shape each time.</p>
   <h3>song sections</h3>
-  <p>Sections change on the next bar, so you can't be off time.</p>
+  <p>Sections change on the next bar, so you can't be off time. Every beat gets its own intro and verse B, written from the beat itself.</p>
   <table>
-    <tr><td>verse</td><td>the beat as written</td></tr>
+    <tr><td>intro</td><td>sparse: hats (or shaker) and the first kick, then the kick and a rim click come in halfway</td></tr>
+    <tr><td>verse</td><td>the beat as written. Press verse again while a verse plays to flip to <b>verse B</b> and back.</td></tr>
+    <tr><td>B</td><td>verse B: the same backbone in a different colour. The hats change (8ths ⇄ 16ths, or move to the ride), cross-stick or ghost notes, a kick shifts.</td></tr>
     <tr><td>chorus</td><td>busier and louder, adds tambourine and shaker</td></tr>
     <tr><td>break</td><td>kick and snare drop out</td></tr>
     <tr><td>fill</td><td>one bar of fill, then back</td></tr>
     <tr><td>build</td><td>a snare roll, then into the chorus</td></tr>
     <tr><td>end</td><td>a fill, a final hit, stop</td></tr>
   </table>
+  <p>To string sections into a whole song, use the <a href="#song">song arranger</a>.</p>
   <h3>playing drums yourself</h3>
   <ul>
-    <li><b>pads: drums</b> (pads card, <kbd>/</kbd>): all 16 pads play drums, velocity-sensitive. The <b>kit</b> menu sets both banks (standard, trap 808, rock, dance, boom bap, 80s, latin, world); right-click a pad to change its drum. The 808 follows the chord; NOTE REPEAT on the MPK rolls the hats.</li>
-    <li><b>low keys → drums</b>: C3–B3 become drum controls (start, verse, chorus, fill, break, build, end, prev/next beat, tap, level), and the octave below plays single drums.</li>
+    <li><b>pads: drums</b> (pads card, <kbd>/</kbd>): all 16 pads play drums, velocity-sensitive. The <b>kit</b> menu sets both banks: standard, trap 808, rock, dance, boom bap, 80s, latin, world. Kick and snare sit under the left hand, hats under the right, cymbals top right. <b>Right-click</b> (or long-press) a pad to choose its drum; picks are saved per kit. The 808 follows the chord; NOTE REPEAT on the MPK rolls the hats.</li>
+    <li><b>low keys → drums</b>: C3–B3 become drum controls (start, verse, chorus, fill, break, build, end, prev/next beat, tap, level), and the octave below plays single drums. D3 again while a verse plays = verse B.</li>
     <li>Hold <b>tap</b> + <b>knob 1</b> to pick a beat, <b>knob 2</b> for drum level.</li>
     <li><kbd>\</kbd> scratch · <kbd>⇧\</kbd> chirp.</li>
   </ul>
 </section>
 
-<section id="loop" data-t="loop">
+<section id="loop" data-t="loop · song">
   <h2>loop &amp; record</h2>
+  <p class="lead">The loop · record card: a looper, a file recorder and, under them, the song arranger.</p>
+  <h3>looper</h3>
   <table>
     <tr><td>● rec</td><td>record from the next bar (if the drums run); press again to close the loop. Its length snaps to whole bars.</td></tr>
     <tr><td>overdub</td><td>press ● again while it plays to add a layer on the next pass</td></tr>
     <tr><td>▶ / ■</td><td>play / stop the loop, in time with the drums</td></tr>
     <tr><td>↶ · ✕</td><td>undo the last layer · clear</td></tr>
+    <tr><td>slots</td><td>10 loop slots, kept in this browser: <b>save to</b> a slot, <b>load</b> one back (it plays in time with the drums), or <b>delete</b> it. Layers are kept, so ↶ still works after loading</td></tr>
     <tr><td>● rec file</td><td>record everything you hear and download it as an audio file</td></tr>
   </table>
   <p>The loop records chords, bass and lead (not drums, which keep running live). <kbd>C</kbd> records / overdubs, <kbd>⇧C</kbd> undoes.</p>
   <div class="tip">Try it: record a 4-bar verse, switch to <b>keys: lead</b> and play a melody over it. That's what the bristol rain demo does.</div>
+  <h3 id="song">song arranger</h3>
+  <p>Lay out a song as blocks, each a section and a length in bars: <b>intro 4 · verse 8 · chorus 8 · verse B 8 · build 2 · chorus 8 · end</b>. Sections: intro, verse, verse B, chorus, break, fill, build, end. <b>▶</b> (<kbd>9</kbd>) plays it: the drums follow it bar by bar, and the current block lights up as it plays. Without an <b>end</b> it goes round again.</p>
+  <ul>
+    <li>Tap a section below the strip to add it. Click a block to change its bars (1 · 2 · 4 · 8 · 16). <b>×</b> or long-press removes it; drag to move it.</li>
+    <li><b>edit</b> pops it out: a bigger timeline with blocks sized by their bars, <b>− +</b> for bars, and big buttons for iPad. Save and load named songs there. Close it (Esc) and the song keeps playing.</li>
+    <li><b>a preset per block</b>: in the pop-out, a block can switch to one of your presets (or a starter) as it starts: sound, knobs, fx, beat, bass. The song's tempo wins. A block with no preset keeps what's playing, and your own setup comes back when the song stops.</li>
+    <li>Pressing a section by hand (not fill) takes over from the song.</li>
+    <li>Demos play on their own arrangements here; <b>copy to my songs</b> keeps one.</li>
+    <li>The song is saved with your settings and with presets.</li>
+  </ul>
+  <h3 id="midi">practise with a MIDI file</h3>
+  <p>In the pop-out, <b>⤒ import midi</b> (or drop a <b>.mid</b> on it) loads a drum track, and the drums play it bar by bar, fills and all. Its markers (intro, verse, chorus…) become the blocks. With no markers, it's cut into 8-bar parts.</p>
+  <ul>
+    <li><b>speed</b> 50–100% slows the tempo. Pitch doesn't change.</li>
+    <li>Click a block, then <b>loop</b>, and the drums repeat that section. <b>▶</b> starts from the looped or picked block.</li>
+    <li><b>count-in</b> plays one bar of clicks first.</li>
+    <li>The grid shows each bar as it plays (read-only). Section buttons do nothing here.</li>
+    <li>Tracks are kept in <b>load…</b> under <b>midi tracks</b>, and still there after a reload. <b>delete</b> removes one. <b>my song</b>, picking a beat or starting a demo leaves the track and brings back your own tempo and song.</li>
+    <li>Petal reads channel 10, or a track that looks like GM drums. It uses the first tempo and time signature (4/4, 3/4, 2/4, 5/4, 6/8, 7/8, 12/8). Other drum notes are skipped.</li>
+  </ul>
+  <h3>vary</h3>
+  <p><b>vary</b> (<kbd>0</kbd>) plays the beat like a drummer would: accents and ghost notes drift over a few bars, and at most once in four bars one kick moves, is added on a weak 16th, or picks up into the next phrase. Snares and hats never move. It works with or without the arranger and varies the same way each time.</p>
 </section>
 
 <section id="mpk" data-t="MPK mini">
@@ -347,7 +426,7 @@
     <tr><th>layer</th><th>pads</th></tr>
     <tr><td>note · bank A</td><td>chord types (top) + extensions (bottom) · with <b>pads: drums</b>: the kit</td></tr>
     <tr><td>note · bank B</td><td>spread · bass · latch · tap / key lock · maj/min · voicing − · voicing + · with <b>pads: drums</b>: the kit's bank B</td></tr>
-    <tr><td>CC · bank A</td><td>verse · chorus · break · next beat / ▶■ drums · fill · build · end</td></tr>
+    <tr><td>CC · bank A</td><td>verse A/B (again = verse B) · chorus · break · next beat / ▶■ drums · fill · build · end</td></tr>
     <tr><td>CC · bank B</td><td>rec file · pads: drums ⇄ chords · keys: lead ⇄ chords · vinyl on/off / ● loop · ▶■ loop · ↶ undo · ✕ clear</td></tr>
     <tr><td>prog change</td><td>pads play the drum kit (bank A and B; no velocity)</td></tr>
   </table>
@@ -376,32 +455,35 @@
       <tr><td><kbd>V</kbd></td><td>spread</td></tr>
       <tr><td><kbd>B</kbd> · <kbd>N</kbd></td><td>bass mode · bass sound</td></tr>
       <tr><td><kbd>L</kbd></td><td>leslie on · then slow ↔ fast</td></tr>
-      <tr><td><kbd>Esc</kbd></td><td>close / stop · ■ hush when nothing is open</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>close a panel · stop the demo · ■ hush when nothing else is going</td></tr>
     </table>
     <table>
       <tr><td><kbd>space</kbd></td><td>latch (pause while a demo plays)</td></tr>
       <tr><td><kbd>T</kbd></td><td>tap tempo</td></tr>
+      <tr><td><kbd>I</kbd></td><td>theme: retro → mpk → studio</td></tr>
       <tr><td><kbd>enter</kbd> · <kbd>M</kbd></td><td>drums · next beat (<kbd>⇧M</kbd> back)</td></tr>
-      <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>verse · chorus · break · fill · build · end</td></tr>
+      <tr><td><kbd>1</kbd>–<kbd>6</kbd></td><td>verse · chorus · break · fill · build · end (<kbd>1</kbd> again = verse B)</td></tr>
+      <tr><td><kbd>7</kbd> · <kbd>8</kbd></td><td>intro · verse B</td></tr>
+      <tr><td><kbd>9</kbd> · <kbd>0</kbd></td><td>song ▶ / ■ · vary</td></tr>
       <tr><td><kbd>C</kbd> · <kbd>⇧C</kbd></td><td>loop record · undo</td></tr>
       <tr><td><kbd>/</kbd></td><td>pads: drums ⇄ chords</td></tr>
       <tr><td><kbd>`</kbd></td><td>keys: chords → lead · full → lead · split</td></tr>
       <tr><td><kbd>\</kbd> · <kbd>⇧\</kbd></td><td>scratch · chirp</td></tr>
       <tr><td><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></td><td>arp stick (in stick: arp)</td></tr>
-      <tr><td><kbd>esc</kbd></td><td>close panels · stop the demo</td></tr>
     </table>
   </div>
 </section>
 
-<footer>petal · inspired by one-finger chord instruments · samples: FluidR3 GM Rhodes, Salamander Grand Piano (CC BY 3.0), Versilian Community Sample Library (CC0) · <a href="./">open petal</a></footer>
+<footer>petal · inspired by one-finger chord instruments · samples: FluidR3 GM Rhodes, Salamander Grand Piano (CC BY 3.0), Versilian Community Sample Library and VSCO 2 CE (CC0) · <a href="./">open petal</a></footer>
 </div>
 <script>
   const S = [...document.querySelectorAll("section")];
   document.getElementById("tabs").innerHTML = S.map(s => `<a href="#${s.id}">${s.dataset.t}</a>`).join("");
   function show() {
-    const id = (location.hash || "#start").slice(1), sec = S.find(s => s.id === id) || S[0];
+    const id = (location.hash || "#start").slice(1), el = document.getElementById(id), sec = S.find(s => s === el || s.contains(el)) || S[0];
     S.forEach(s => s.classList.toggle("on", s === sec));
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + sec.id));
+    if (el && el !== sec) el.scrollIntoView(); else scrollTo(0, 0);
   }
   addEventListener("hashchange", show); show();
 </script>
