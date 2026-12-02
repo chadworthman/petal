@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>petal · chord machine</title>
-<meta name="description" content="Play rich, voice-led chords with one finger. A free browser chord machine for MIDI keyboards like the AKAI MPK mini: key lock, strum, harp, arps, patterns, drums, a looper and 12 sounds. No install.">
+<meta name="description" content="Play rich, voice-led chords with one finger. A free browser chord machine for MIDI keyboards like the AKAI MPK mini: 13 sounds, arps, bass lines, 28 drum beats, a looper and 16 demo songs. No install.">
 <link rel="canonical" href="https://petal.space.fast/">
 <meta name="theme-color" content="#5b4637">
 <link rel="preload" href="fonts/spacemono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,15 +19,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="petal">
 <meta property="og:title" content="petal · chord machine">
-<meta property="og:description" content="Rich, voice-led chords with one finger, from any MIDI keyboard. Free, in your browser.">
+<meta property="og:description" content="Rich, voice-led chords with one finger, from any MIDI keyboard. Drums, bass lines, a looper and demo songs. Free, in your browser.">
 <meta property="og:url" content="https://petal.space.fast/">
 <meta property="og:image" content="https://petal.space.fast/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="petal playing a Dm9 chord in C major">
+<meta property="og:image:alt" content="petal playing a chord in C major with key lock and drums">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="petal · chord machine">
-<meta name="twitter:description" content="Rich, voice-led chords with one finger, from any MIDI keyboard.">
+<meta name="twitter:description" content="Rich, voice-led chords with one finger, from any MIDI keyboard. Drums, bass lines and a looper.">
 <meta name="twitter:image" content="https://petal.space.fast/og.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"petal","alternateName":"petal chord machine",
@@ -74,6 +74,7 @@
   .helpwrap{position:relative;display:inline-flex}
   .hgrp{display:inline-flex;gap:6px;align-items:center;padding-left:12px;margin-left:6px;border-left:1px solid rgba(246,234,209,.15)}
   .hgrp:first-child{border-left:0;margin-left:0;padding-left:0}
+  #dtrans{display:inline-flex;gap:4px;margin-left:4px} #dtrans[hidden]{display:none} #dtrans button{min-width:34px;padding-left:8px;padding-right:8px}
   #moremenu{position:absolute;top:calc(100% + 6px);right:0;z-index:9;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:9px;background:#efe4cc;box-shadow:0 14px 30px rgba(20,12,6,.45)}
   #moremenu[hidden]{display:none}
   #helpmenu{position:absolute;top:calc(100% + 6px);right:0;z-index:9;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:10px;background:#efe4cc;box-shadow:0 14px 30px rgba(20,12,6,.45);min-width:250px}
@@ -549,7 +550,7 @@
   <div class="mvol"><canvas id="meter" width="220" height="16" title="output level"></canvas><div class="vrow">out<input type="range" id="vol" min="0" max="125" aria-label="master volume"><button id="mixbtn" aria-expanded="false" title="mixer">mix</button></div>
   <div id="mixpop" hidden><b id="mixhead">mixer <small>drag to move</small><button id="mixclose" title="close (Esc)">×</button></b><label title="chords"><span>chords</span><input type="range" id="clvl" min="0" max="150" aria-label="chords level"><output id="clvlo"></output></label><label title="hold the bass pad + knob 2"><span>bass</span><input type="range" id="bvol" min="0" max="300" aria-label="bass level"><output id="bvolo"></output></label><label title="hold tap + knob 2"><span>drums</span><input type="range" id="dlvl" min="0" max="150" aria-label="drums level"><output id="dlvlo"></output></label><label title="looper playback"><span>loop</span><input type="range" id="llvl" min="0" max="150" aria-label="loop level"><output id="llvlo"></output></label><label title="vinyl crackle and pops"><span>vinyl</span><input type="range" id="fxvinyl" min="0" max="100" aria-label="vinyl level"><output id="fxvinylo"></output></label><label title="master"><span>master</span><input type="range" id="vol2" min="0" max="125" aria-label="master level"><output id="vol2o"></output></label><canvas id="eqcv" title="master EQ · drag a dot (left/right = frequency, up/down = boost/cut) · double-click = flat"></canvas><small>double-click a fader or EQ dot to reset</small></div></div>
   <div class="hbtns">
-    <span class="hgrp"><button id="hushbtn" title="hush · stop everything now (Esc)">■ hush</button><button id="demobtn">▶ demo</button></span>
+    <span class="hgrp"><button id="hushbtn" title="hush · stop everything now (Esc)">■ hush</button><button id="demobtn">▶ demo</button><span id="dtrans" hidden><button id="drew" title="back to the start">⏮</button><button id="dpause" title="pause (space)">❚❚</button><button id="dstopb" title="stop the demo (Esc)">■</button></span></span>
     <span class="hgrp"><button id="stickbtn" title="joystick: pitch bend, or arp (up/right = arp up, down/left = arp down, further = faster)">stick: bend</button><button id="smpbtn" title="sampled Rhodes + grand piano (~2 MB, loaded once)">samples</button></span>
     <span class="hgrp"><select id="midiout" title="send petal's parts to a DAW or synth: chords ch 1, bass ch 2, lead ch 3, drums ch 10"><option value="">midi out: none</option></select><span class="helpwrap"><button id="midiopt" title="choose which parts go out over MIDI" hidden>send ▾</button>
       <span id="midimenu" hidden></span></span><button id="localbtn" class="on" title="petal's own sound on/off while sending MIDI" hidden>local</button></span>
@@ -1557,7 +1558,7 @@ function setDrumFx(room, phase) {
   if (A) { const t = A.ctx.currentTime; A.roomMix(S.drumRoom, t); A.phWet.gain.setTargetAtTime(S.drumPhase * .75, t, .05); A.dDry.gain.setTargetAtTime(1 - S.drumPhase * .4, t, .05); }
   $("droom").value = Math.round(S.drumRoom * 100); $("dphase").value = Math.round(S.drumPhase * 100); mkSync(); save();
 }
-function setDrumLvl(x) { S.drumLvl = Math.max(0, Math.min(1.5, x)); if (A) { A.drumBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); A.cymBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); } $("dlvl").value = Math.round(S.drumLvl * 100); save(); }
+function setDrumLvl(x) { S.drumLvl = Math.max(0, Math.min(2.5, x)); if (A) { A.drumBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); A.cymBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); } $("dlvl").value = Math.round(S.drumLvl * 100); save(); }
 // low keys (when enabled and bass isn't manual): C3–B3 start beats 1–12, the octave below plays single drums
 function drumKey(n, vel) {
   ensureStart();
@@ -2701,7 +2702,7 @@ addEventListener("keydown", e => {
   const k = e.key.toLowerCase();
   if (k in PC_PADS) padOn(PC_PADS[k]);
   else if (k in PC_KEYS) keyOn(PC_KEYS[k]);
-  else if (k === " ") { e.preventDefault(); setLatch(!S.latch); }
+  else if (k === " ") { e.preventDefault(); if (demo) demoPause(); else setLatch(!S.latch); }   // space: pause a demo, otherwise latch
   else if (k === "enter") { e.preventDefault(); toggleDrums(); }
   else if (k === "/") { e.preventDefault(); togglePadDrums(); }
   else if (k === "`") { e.preventDefault(); $("leadbtn").click(); }
@@ -2836,7 +2837,7 @@ const SONG_FX = {
   "sub drop":{room:.3, phase:.2, bassLvl:1.9, human:.05, lead:"acid"}, "80s & 90s mixtape":{room:.35, human:.25}, "producers' mixtape":{room:.3, human:.3},
   "winter medley":{room:.4, human:.3, lead:"whistle"}};
 const SONGS = [
-  {name:"bristol rain", genre:"trip hop", beat:"trip hop", bpm:70, bass:"sub", spread:1, vinyl:.8,
+  {name:"bristol rain", genre:"trip hop", beat:"trip hop", bpm:70, bass:"sub", spread:1, vinyl:.3,
    knobs:{sound:"organ", strum:38, perform:"slop", voicing:54, bright:44, release:88, space:80},
    v:"Am9 Am9 Dm9 E7sus", c:"FM7 Fm6 Am9 E7sus", ck:{sound:"strings", bright:52},
    melody:"E5:2 D5:.5 C5:.5 A4 B4:2.5 A4:.5 E4 A4:1.5 C5:1.5 A4 D5:3 B4"},
@@ -2888,32 +2889,32 @@ SONGS.push({name:"sub drop", genre:"dubstep · huge wobble over a deep sub", bea
 // mixtape: chord progressions, grooves and sounds in the style of each artist (no melodies from the records)
 SONGS.push({name:"80s & 90s mixtape", genre:"synth-pop to rave · a progression in the style of each act", mix:true, beat:"rock", bpm:66, bass:"round", spread:1,
   knobs:{sound:"organ", strum:30, perform:"block", voicing:60, bright:60, release:80, space:80}, segs:[
-  {cap:"after Pink Floyd", beat:"rock", bpm:66, bass:"round", leslie:true, lesSpeed:.25, chords:"Em7:2 A:2 Em7:2 A:2", knobs:{sound:"organ", strum:30, perform:"block", voicing:60, bright:60, release:80, space:80}},
-  {cap:"after Duran Duran", beat:"new wave", bpm:126, bass:"moog", bl:.6, chords:"Em D C D Em D C D", knobs:{bm:"8ths", sound:"poly", strum:0, perform:"up", rate:"1/16", voicing:66, bright:80, release:35, space:50}},
-  {cap:"after Tears for Fears · that rule-the-world shuffle", beat:"big 80s", bpm:112, bass:"round", swing:.3, chords:"DM7 Em7 DM7 Em7 G A F#m Bm", knobs:{bm:"pump", sound:"pluck", strum:0, perform:"p2", rate:"1/8", voicing:64, bright:78, release:45, space:60}},
+  {cap:"after Pink Floyd", beat:"rock", bpm:66, bass:"round", mix:[-3,0,3], leslie:true, lesSpeed:.25, chords:"Em7:2 A:2 Em7:2 A:2", knobs:{sound:"organ", strum:30, perform:"block", voicing:60, bright:60, release:80, space:80}},
+  {cap:"after Duran Duran", beat:"new wave", bpm:126, bass:"moog", mix:[0,-4,0], chords:"Em D C D Em D C D", knobs:{bm:"8ths", sound:"poly", strum:0, perform:"up", rate:"1/16", voicing:66, bright:80, release:35, space:50}},
+  {cap:"after Tears for Fears · that rule-the-world shuffle", beat:"big 80s", bpm:112, bass:"round", mix:[2,0,0], swing:.3, chords:"DM7 Em7 DM7 Em7 G A F#m Bm", knobs:{bm:"pump", sound:"pluck", strum:0, perform:"p2", rate:"1/8", voicing:64, bright:78, release:45, space:60}},
   {cap:"after Depeche Mode", beat:"motorik", bpm:112, bass:"buzz", chords:"Cm Cm Ab Bb Cm Cm Fm Gm", knobs:{sound:"poly", strum:0, perform:"p3", rate:"1/16", voicing:58, bright:65, release:40, space:55}},
   {cap:"after OMD", beat:"rock", bpm:136, bass:"pick", chords:"D Bm G A D Bm G A", knobs:{bm:"8ths", sound:"bell", strum:0, perform:"updown", rate:"1/8", voicing:70, bright:85, release:40, space:45}},
   {cap:"after U2 · Achtung Baby: ringing arps through a dotted-eighth delay, baggy groove", beat:"baggy", bpm:100, bass:"pick", chords:"Eadd9 Eadd9 C#m7 Aadd9 Eadd9 Bsus Aadd9 Aadd9", knobs:{bm:"dotted 8th", sound:"pluck", strum:0, perform:"up", rate:"1/8", voicing:72, bright:86, release:60, space:88}},
   {cap:"after Moby", beat:"boom bap", bpm:98, bass:"sub", chords:"Am C G D Am C G D", knobs:{sound:"grand", strum:18, perform:"block", voicing:62, bright:70, release:70, space:70}},
   {cap:"after Jamiroquai · disco-funk, Rhodes and a busy bass", beat:"house", bpm:116, bass:"pick", chords:"Em9 Em9 A9 A9 Em9 Em9 CM7 B7", knobs:{bm:"groove", sound:"keys", strum:0, perform:"p3", rate:"1/16", voicing:64, bright:74, release:40, space:50}},
   {cap:"after Coldplay · a clockwork piano cascade", beat:"rock", bpm:130, bass:"round", chords:"Eb Bbm Bbm Fm Eb Bbm Bbm Fm", knobs:{sound:"grand", strum:0, perform:"p1", rate:"1/8", voicing:66, bright:78, release:55, space:55}},
-  {cap:"after New Order · ping-pong", beat:"house", bpm:124, bass:"pick", chords:"Dm Dm F C Dm Dm Bb C", knobs:{sound:"bell", strum:0, perform:"pong", rate:"1/8", voicing:70, bright:84, release:45, space:72}},
+  {cap:"after New Order · ping-pong", beat:"house", bpm:124, bass:"pick", mix:[4,0,0], chords:"Dm Dm F C Dm Dm Bb C", knobs:{sound:"bell", strum:0, perform:"pong", rate:"1/8", voicing:70, bright:84, release:45, space:72}},
   {cap:"after the Cure · finale", beat:"rock", bpm:146, bass:"pick", dly:1.5, chords:"A E Bm D A E Bm D:2", knobs:{bm:"gallop", sound:"keys", strum:8, perform:"block", voicing:66, bright:80, release:50, space:55}},
 ]});
 // a second mixtape for the chord-machine crowd: psych-pop, house & UK garage, neo-soul, lo-fi, city pop and harmony nerds
 SONGS.push({name:"producers' mixtape", genre:"psych-pop, lo-fi, neo-soul, city pop, house · a progression in the style of each act", mix:true, beat:"rock", bpm:112, bass:"round", spread:1,
   knobs:{sound:"vintage", strum:10, perform:"slop", voicing:62, bright:60, release:55, space:60}, segs:[
   {cap:"after Tame Impala · phased psych-pop", beat:"rock", bpm:112, bass:"round", room:.35, human:.3, leslie:true, fastAt:6, chords:"Em7 Em7 CM7 CM7 Am7 Am7 B7sus B7", knobs:{sound:"vintage", strum:10, perform:"slop", voicing:62, bright:60, release:55, space:60}},
-  {cap:"after Nujabes · lo-fi jazz hip hop", beat:"lo-fi", bpm:88, bass:"sub", room:.2, human:.4, swing:.2, vinyl:.5, chords:"Dm9 G7 CM9 Am9 Dm9 G7 CM9 CM9", knobs:{sound:"keys", strum:14, perform:"slop", voicing:62, bright:62, release:60, space:50}},
-  {cap:"after Tom Misch · neo-soul", beat:"boom bap", bpm:96, bass:"round", room:.2, human:.4, swing:.12, chords:"AbM7 Gm7 Fm9 Bb7sus AbM7 Gm7 Fm9 Bb", knobs:{bm:"walk", sound:"pluck", strum:8, perform:"p3", rate:"1/16", voicing:64, bright:74, release:40, space:45}},
+  {cap:"after Nujabes · lo-fi jazz hip hop", beat:"lo-fi", bpm:88, bass:"sub", room:.2, human:.4, swing:.2, vinyl:.15, chords:"Dm9 G7 CM9 Am9 Dm9 G7 CM9 CM9", knobs:{sound:"keys", strum:14, perform:"slop", voicing:62, bright:62, release:60, space:50}},
+  {cap:"after Tom Misch · neo-soul", beat:"boom bap", bpm:96, bass:"round", mix:[-5,0,0], room:.2, human:.4, swing:.12, chords:"AbM7 Gm7 Fm9 Bb7sus AbM7 Gm7 Fm9 Bb", knobs:{bm:"walk", sound:"pluck", strum:8, perform:"p3", rate:"1/16", voicing:64, bright:74, release:40, space:45}},
   {cap:"after Silk Sonic · 70s soul, slow and lush", beat:"boom bap", bpm:74, bass:"round", room:.3, human:.35, swing:.1, chords:"AbM9 C7 Fm9 Bb7sus AbM9 Gm7 Cm9 Bb7sus", knobs:{bm:"motown", sound:"keys", strum:22, perform:"block", voicing:62, bright:70, release:70, space:55}},
-  {cap:"after Corinne Bailey Rae · sunny acoustic soul", beat:"rock", bpm:96, bass:"round", room:.25, human:.4, swing:.15, chords:"DM9 Bm7 Em9 A7sus DM9 Bm7 Em9 A7", knobs:{bm:"motown", sound:"pluck", strum:18, perform:"p2", rate:"1/8", voicing:66, bright:76, release:35, space:45}},
-  {cap:"after Tatsuro Yamashita · city pop", beat:"rock", bpm:116, bass:"pick", room:.25, human:.2, chords:"FM7 E7 Am7 Gm7:.5 C7:.5 FM7 E7 Am7 Am7", knobs:{bm:"groove", sound:"brass", strum:0, perform:"p2", rate:"1/8", voicing:66, bright:76, release:30, space:45}},
-  {cap:"after Kaytranada · bouncy house-R&B", beat:"house", bpm:118, bass:"fm", room:.15, human:.2, swing:.25, chords:"Cm9 Fm9 Cm9 Fm9 Cm9 Fm9 AbM7 G7sus", knobs:{sound:"keys", strum:0, perform:"p3", rate:"1/16", voicing:60, bright:68, release:30, space:40}},
-  {cap:"after Disclosure · UK garage shuffle", beat:"house", bpm:128, bass:"reese", room:.2, human:.1, swing:.35, chords:"Am9 Am9 FM9 FM9 Dm9 Dm9 Em7 Em7", knobs:{bm:"offbeat", sound:"organ", strum:0, perform:"p2", rate:"1/8", voicing:64, bright:72, release:25, space:40}},
-  {cap:"after Fred again.. · emotive house, piano ping-pong", beat:"house", bpm:130, bass:"sub", room:.4, human:.1, chords:"DbM7 Ab Fm7 Eb DbM7 Ab Fm7 Eb", knobs:{sound:"grand", strum:0, perform:"pong", rate:"1/8", voicing:68, bright:78, release:55, space:70}},
-  {cap:"after Khruangbin · dusty psych-funk", beat:"rock", bpm:98, bass:"round", room:.35, human:.45, swing:.08, vinyl:.3, chords:"Am7 Am7 Dm7 Dm7 Am7 Am7 E7 E7", knobs:{sound:"organ", strum:0, perform:"p1", rate:"1/8", voicing:60, bright:58, release:30, space:55}},
-  {cap:"after Jacob Collier · harmony nerd finale", beat:"lo-fi", bpm:76, bass:"sub", room:.55, human:.25, chords:"DbM7 C7 Fm9 Bbm9 EbM9 AbM7 Gdim C7sus:2", knobs:{sound:"choir", strum:25, perform:"block", voicing:66, bright:70, release:90, space:85}},
+  {cap:"after Corinne Bailey Rae · sunny acoustic soul", beat:"rock", bpm:96, bass:"round", mix:[1,0,0], room:.25, human:.4, swing:.15, chords:"DM9 Bm7 Em9 A7sus DM9 Bm7 Em9 A7", knobs:{bm:"motown", sound:"pluck", strum:18, perform:"p2", rate:"1/8", voicing:66, bright:76, release:35, space:45}},
+  {cap:"after Tatsuro Yamashita · city pop", beat:"rock", bpm:116, bass:"pick", mix:[4,0,0], room:.25, human:.2, chords:"FM7 E7 Am7 Gm7:.5 C7:.5 FM7 E7 Am7 Am7", knobs:{bm:"groove", sound:"brass", strum:0, perform:"p2", rate:"1/8", voicing:66, bright:76, release:30, space:45}},
+  {cap:"after Kaytranada · bouncy house-R&B", beat:"house", bpm:118, bass:"fm", mix:[-3,0,0], room:.15, human:.2, swing:.25, chords:"Cm9 Fm9 Cm9 Fm9 Cm9 Fm9 AbM7 G7sus", knobs:{sound:"keys", strum:0, perform:"p3", rate:"1/16", voicing:60, bright:68, release:30, space:40}},
+  {cap:"after Disclosure · UK garage shuffle", beat:"house", bpm:128, bass:"reese", mix:[5,4,-2], room:.2, human:.1, swing:.35, chords:"Am9 Am9 FM9 FM9 Dm9 Dm9 Em7 Em7", knobs:{bm:"offbeat", sound:"organ", strum:0, perform:"p2", rate:"1/8", voicing:64, bright:72, release:25, space:40}},
+  {cap:"after Fred again.. · emotive house, piano ping-pong", beat:"house", bpm:130, bass:"sub", mix:[4,0,0], room:.4, human:.1, chords:"DbM7 Ab Fm7 Eb DbM7 Ab Fm7 Eb", knobs:{sound:"grand", strum:0, perform:"pong", rate:"1/8", voicing:68, bright:78, release:55, space:70}},
+  {cap:"after Khruangbin · dusty psych-funk", beat:"rock", bpm:98, bass:"round", mix:[2,0,0], room:.35, human:.45, swing:.08, vinyl:.15, chords:"Am7 Am7 Dm7 Dm7 Am7 Am7 E7 E7", knobs:{sound:"organ", strum:0, perform:"p1", rate:"1/8", voicing:60, bright:58, release:30, space:55}},
+  {cap:"after Jacob Collier · harmony nerd finale", beat:"lo-fi", bpm:76, bass:"sub", mix:[-3,0,0], room:.55, human:.25, chords:"DbM7 C7 Fm9 Bbm9 EbM9 AbM7 Gdim C7sus:2", knobs:{sound:"choir", strum:25, perform:"block", voicing:66, bright:70, release:90, space:85}},
 ]});
 // medleys: a list of segments, each with its own beat, sound, chords and lead line (public-domain carols)
 SONGS.push({name:"winter medley", genre:"christmas · jingle bells, deck the halls, joy to the world", beat:"highlife", bpm:116, bass:"round", spread:1,
@@ -2998,30 +2999,30 @@ async function playSong(song) {
   for (const [n, v] of Object.entries(song.knobs)) setKnobBy(n, v);
   setVinyl(song.vinyl || 0);
   const X = SONG_FX[song.name] || {};
-  setDrumFx(X.room ?? .25, X.phase ?? 0); setGroove(X.swing ?? 0, X.human ?? .2); setBassLvl(X.bassLvl ?? 1);
+  setDrumFx(X.room ?? .25, X.phase ?? 0); setGroove(X.swing ?? 0, X.human ?? .2); setBassLvl(X.bassLvl ?? 1); demoMix(song.name);
   S.leadSound = Math.max(0, LEAD_SOUNDS.findIndex(l => l[0] === (X.lead || "glide"))); S.leslie = !!X.leslie; applyLeslie(); setLeslieFast(!!X.fast);
   S.spread = song.spread; S.bassSound = BASSES.indexOf(song.bass); S.bass = true; S.lock = false;
   S.beat = beatI; D.sec = "verse"; render();
   $("msg").textContent = `demo · ${song.name} · ${song.genre} · ${song.bpm} bpm`;
   await toggleDrums(true);
   if (!demo) return;
-  const bar = 240 / song.bpm, t0 = D.next - D.i * stepDur(beat()), wall = performance.now() - (A.ctx.currentTime - t0) * 1000;
-  const at = (b, fn) => demo.timers.push(setTimeout(fn, Math.max(0, wall + b * bar * 1000 - performance.now())));
-  const chordAt = (b, spec) => at(b - .08 / bar, () => { atOverride = t0 + b * bar; demoStep(spec); atOverride = null; });
+  const bar = 240 / song.bpm, t0 = D.next - D.i * stepDur(beat()), wall = demoNow() - (A.ctx.currentTime - t0) * 1000;
+  const at = (b, fn) => dTimer(fn, wall + b * bar * 1000 - demoNow());
+  const chordAt = (b, spec) => at(b - .08 / bar, () => { atOverride = t0 + dShift() + b * bar; demoStep(spec); atOverride = null; });
   if (song.mix) {                                       // one segment at a time; each re-anchors to the drums at its own tempo
     const seg = k => {
       if (!demo) return;
-      const sg = song.segs[k]; if (!sg) { drumCmd("end"); demoPop("dsend", `${song.name} · end`); return demo.timers.push(setTimeout(stopDemo, 4000)); }
+      const sg = song.segs[k]; if (!sg) { drumCmd("end"); demoPop("dsend", `${song.name} · end`); return dTimer(stopDemo, 4000); }
       setBpm(sg.bpm); if (k) selectBeat(BEATS.findIndex(x => x.name === sg.beat)); S.swing = sg.swing || 0;
       S.leslie = !!sg.leslie; applyLeslie(); setLeslieFast(false); if (sg.lesSpeed) setLesSpeed(sg.lesSpeed, true);
       if (sg.room != null) setDrumFx(sg.room, S.drumPhase); setGroove(sg.swing || 0, sg.human ?? S.human); setVinyl(sg.vinyl || 0);
       for (const [n, v] of Object.entries(sg.knobs)) setKnobBy(n, v); demoBass(sg.knobs.bm); segFx(sg); S.bassSound = BASSES.indexOf(sg.bass); S.bass = true;
       $("msg").textContent = `demo · ${song.name} · ${sg.cap} · ${sg.bpm} bpm`; demoPop("dsel", `${sg.cap} · ${sg.beat} · ${sg.knobs.sound} · ${sg.bass} bass`); render();
       const sd = stepDur(beat()), bar = 240 / sg.bpm, ahead = (16 - D.i % 16) % 16;   // the next downbeat
-      const t0 = D.next + ahead * sd, wall = performance.now() - (A.ctx.currentTime - t0) * 1000;
-      const at = (b, fn) => demo.timers.push(setTimeout(fn, Math.max(0, wall + b * bar * 1000 - performance.now())));
+      const t0 = D.next + ahead * sd, wall = demoNow() - (A.ctx.currentTime - t0) * 1000;
+      const at = (b, fn) => dTimer(fn, wall + b * bar * 1000 - demoNow());
       let b = 0;
-      for (const tok of sg.chords.split(" ")) { const [spec, len] = chordSpec(tok), bb = b; at(bb - .08 / bar, () => { atOverride = t0 + bb * bar; demoStep(spec); atOverride = null; }); b += len; }
+      for (const tok of sg.chords.split(" ")) { const [spec, len] = chordSpec(tok), bb = b; at(bb - .08 / bar, () => { atOverride = t0 + dShift() + bb * bar; demoStep(spec); atOverride = null; }); b += len; }
       if (sg.fastAt) at(sg.fastAt, () => { setLeslieFast(true); demoPop("stickbtn", "leslie: fast · the rotor spins up"); });
       if (song.segs[k + 1]) at(b - 1, () => drumCmd("fill"));
       at(b - .25, () => seg(k + 1));
@@ -3033,7 +3034,7 @@ async function playSong(song) {
     S.lock = true; S.tonic = 0; S.mode = "maj"; S.split = true; S.lead = false; render();
     demoPop("leadbtn", "keys: split · left hand picks chords (key lock), right hand plays the carol");
     let b = 0, last = null, lk = null;
-    const rootAt = (b, r) => { const n = 48 + PCN[r], pv = lk; lk = n; at(b - .03, () => { atOverride = t0 + b * bar; keyOn(n, .8); if (pv != null && pv !== n) keyOff(pv); atOverride = null; }); };
+    const rootAt = (b, r) => { const n = 48 + PCN[r], pv = lk; lk = n; at(b - .03, () => { atOverride = t0 + dShift() + b * bar; keyOn(n, .8); if (pv != null && pv !== n) keyOff(pv); atOverride = null; }); };
     song.medley.forEach((sg, k) => {
       const b0 = b;
       if (k) { at(b - 1.3, () => drumCmd("fill")); at(b - .3, () => selectBeat(BEATS.findIndex(x => x.name === sg.beat))); }
@@ -3044,8 +3045,8 @@ async function playSong(song) {
       for (const [n, len] of parseLine(sg.melody)) {
         const q0 = q, pv = last;
         at(q0 - .03, () => {
-          if (pv != null && (pv === n || n == null)) { atOverride = t0 + q0 * bar - .06; keyOff(pv); }      // repeated note: lift, then strike again
-          atOverride = t0 + q0 * bar;
+          if (pv != null && (pv === n || n == null)) { atOverride = t0 + dShift() + q0 * bar - .06; keyOff(pv); }      // repeated note: lift, then strike again
+          atOverride = t0 + dShift() + q0 * bar;
           if (n != null) keyOn(n, .85);
           if (pv != null && pv !== n && n != null) keyOff(pv);                                              // legato: next note, then let go
           atOverride = null;
@@ -3053,7 +3054,7 @@ async function playSong(song) {
         last = n; q += len / 4;
       }
     });
-    const ln = last; at(b - .02, () => { atOverride = t0 + b * bar; if (ln != null) keyOff(ln); atOverride = null; });
+    const ln = last; at(b - .02, () => { atOverride = t0 + dShift() + b * bar; if (ln != null) keyOff(ln); atOverride = null; });
     at(b - 1.3, () => { drumCmd("end"); demoPop("dsend", `${song.name} · end`); });
     rootAt(b, "C");
     at(b + 2, () => { S.keys = []; S.pads.clear(); refresh(false); });
@@ -3090,15 +3091,15 @@ async function playSong(song) {
     if (loop) {
       if (!looping && b0 > 5) at(b - .3, () => { LP.start = t0 + b0 * bar; loopPlay(t0 + b0 * bar); });
       looping = true;
-      at(b - .03, () => { atOverride = t0 + b0 * bar; S.keys = []; S.pads.clear(); refresh(false); setLead(true); atOverride = null; });
+      at(b - .03, () => { atOverride = t0 + dShift() + b0 * bar; S.keys = []; S.pads.clear(); refresh(false); setLead(true); atOverride = null; });
       for (let i = 0; i < loop; i++) {
         let q = b + i * 4, last = null;
         for (const tok of song.melody.split(" ")) {
           const [, nm, acc, oc, len] = tok.match(/^([A-G])([#b]?)(\d)(?::([\d.]+))?$/), n = 12 * (+oc + 1) + PCN[nm + acc], q0 = q, pv = last;
-          at(q0 - .03, () => { atOverride = t0 + q0 * bar; keyOn(n, .8); if (pv != null) keyOff(pv); atOverride = null; });
+          at(q0 - .03, () => { atOverride = t0 + dShift() + q0 * bar; keyOn(n, .8); if (pv != null) keyOff(pv); atOverride = null; });
           last = n; q += +(len || 1) / 4;
         }
-        const q1 = q, ln = last; at(q1 - .03, () => { atOverride = t0 + q1 * bar - .04; keyOff(ln); atOverride = null; });
+        const q1 = q, ln = last; at(q1 - .03, () => { atOverride = t0 + dShift() + q1 * bar - .04; keyOff(ln); atOverride = null; });
       }
       at(b + loop * 4 - .05, () => setLead(false));
       b += loop * 4; continue;
@@ -3115,9 +3116,45 @@ const setKnobBy = (n, v) => n === "bm" ? demoBass(v) : n === "free" ? (S.arpFree
 // demos run on factory settings; everything you had comes back when the demo closes
 const DEMO_FRESH = ["bassMove","leslie","swing","human","drumRoom","drumPhase","vinyl","chordLvl","bassLvl","loopLvl","drumLvl","leadSound","padDrums","lowDrums","lock","latch","spread","bass","bassManual","split","lead","stick","drift","fx","beatEdits"];
 function applyLevels() { setDrumFx(S.drumRoom, S.drumPhase); setGroove(S.swing, S.human); setVinyl(S.vinyl); setChordLvl(S.chordLvl); setBassLvl(S.bassLvl); setLoopLvl(S.loopLvl); setDrumLvl(S.drumLvl); }
-function segFx(sg) {                                    // mixtape sections: own delay length and bass level
+// demo transport: a pausable clock. Paused time is subtracted, the audio engine is suspended (drums, arps and bass freeze in place),
+// and pending demo steps are held, then re-armed on resume
+const demoNow = () => performance.now() - (demo?.pausedMs || 0) - (demo?.pauseAt != null ? performance.now() - demo.pauseAt : 0);
+function dTimer(fn, ms) { const o = {due: demoNow() + ms, fn, done: false}; (demo.q ||= []).push(o); arm(o); }
+function arm(o) { o.id = setTimeout(() => { o.done = true; o.fn(); }, Math.max(0, o.due - demoNow())); demo.timers.push(o.id); }
+const dShift = () => (demo?.pausedMs || 0) / 1000;      // audio-time offset for demo steps after pauses
+const SNAP_KEYS = () => [...new Set([...SAVE_KEYS, ...DEMO_FRESH, "bassSound", "bass", "beat", "bpm", "leslie", "lesSpeed", "lesFast", "arpFree", "dly", "bassMove", "keys"])];
+function demoPause() {
+  if (!demo || !A) return;
+  if (demo.pauseAt == null) {                            // pause: hold the demo's place and sound; you can play freely meanwhile
+    demo.pauseAt = performance.now(); (demo.q || []).forEach(o => o.done || clearTimeout(o.id));
+    demo.snap = {S: JSON.parse(JSON.stringify(Object.fromEntries(SNAP_KEYS().map(k => [k, S[k]])))), pads: [...S.pads], knobs: KNOBS.map(k => k.v),
+                 D: {i: D.i, next: D.next, sec: D.sec, kind: D.kind, lastKind: D.lastKind, on: D.on}, at: A.ctx.currentTime};
+    toggleDrums(false); S.keys = []; S.pads.clear(); refresh(false); for (const n of [...LEAD.held]) leadOff(n); hidePop();
+    $("msg").textContent = `demo paused · ${demoName || ""} · play away, ▶ picks up where it left off`;
+  } else {                                               // resume: the demo's settings come back and it carries on from the same spot
+    const gap = performance.now() - demo.pauseAt, sn = demo.snap; demo.pausedMs = (demo.pausedMs || 0) + gap; demo.pauseAt = null;
+    for (const n of [...LEAD.held]) leadOff(n);
+    Object.assign(S, JSON.parse(JSON.stringify(sn.S))); sn.knobs.forEach((v, i) => setKnob(i, v)); setBpm(sn.S.bpm);
+    applyLevels(); applyLeslie(); applyTempo(); $("bassmove").value = S.bassMove;
+    if (sn.D.on) { D.sec = sn.D.sec; D.kind = sn.D.kind; D.lastKind = sn.D.lastKind; D.pending = null; D.secNext = null; D.fillQ = D.buildQ = D.endQ = D.stopAfter = false;
+      D.i = sn.D.i; D.next = sn.D.next + (A.ctx.currentTime - sn.at); D.on = true; requestAnimationFrame(drumUi); }
+    S.pads = new Set(sn.pads); refresh(true);
+    (demo.q || []).forEach(o => o.done || arm(o));
+    $("msg").textContent = `demo · ${demoName || ""}`;
+  }
+  render(); renderTransport();
+}
+function demoRewind() { if (!demo || !demoFn) return; const f = demoFn, n = demoName; stopDemo(); demoName = n; demoFn = f; f(); }
+function renderTransport() { $("dtrans").hidden = !demo; if (demo) { const p = demo.pauseAt != null; $("dpause").textContent = p ? "▶" : "❚❚"; $("dpause").title = p ? "resume (space)" : "pause (space)"; $("dpause").classList.toggle("on", p); } }
+const dbg = d => Math.pow(10, (d || 0) / 20);
+// demo mix, in dB [chords, bass, drums] on top of the defaults: metered so every song sits near chords -24, bass -25, drums -17 dB
+const SONG_MIX = {"bristol rain":[-6,-3,-2], "lagos night":[-1,-3,-4], "soweto sunday":[-5,-7,-6], "rainmaker":[-4,-4,-5], "ipanema blue":[-4,-5,-9],
+  "night trap":[-5,-3,-9], "dusty tape":[-2,-5,-5], "perreo":[-1,-6,-5], "accra sunshine":[-1,-2,-5], "havana":[-6,-3,-1], "glass houses":[3,-2,-3],
+  "desert road":[-4,-2,7], "sub drop":[-5,-9,-11], "80s & 90s mixtape":[-2,-4,-5], "producers' mixtape":[-2,-4,-5], "winter medley":[-4,-4,-5]};
+function demoMix(name) { const [c, b, d] = SONG_MIX[name] || [-4, -4, -5]; demo.lv = {c: dbg(c), b: S.bassLvl * dbg(b), d: dbg(d)}; setChordLvl(demo.lv.c); setBassLvl(demo.lv.b); setDrumLvl(demo.lv.d); }
+function segFx(sg) {                                    // mixtape sections: own delay length and level trims (mix: [chords, bass, drums] dB)
   S.dly = sg.dly || null; applyTempo();
-  if (demo.bl0 == null) demo.bl0 = S.bassLvl; setBassLvl(demo.bl0 * (sg.bl || 1));
+  const [c, b, d] = sg.mix || [0, 0, 0]; setChordLvl(demo.lv.c * dbg(c)); setBassLvl(demo.lv.b * dbg(b)); setDrumLvl(demo.lv.d * dbg(d));
 }
 function demoBegin(bpm) {
   ensureStart();
@@ -3130,7 +3167,7 @@ function demoBegin(bpm) {
   applyLevels(); applyMix(); if (typeof renderFx === "function") renderFx();
   demo = {full, ms, timers:[], saved:KNOBS.map(k => k.v), st:{beat:S.beat, bpm:S.bpm, swing:S.swing, stick:S.stick, latch:S.latch, lock:S.lock, tonic:S.tonic, mode:S.mode, spread:S.spread, bass:S.bass, bassManual:S.bassManual, bassSound:S.bassSound, lead:S.lead, split:S.split}, vinyl:S.vinyl};
   S.latch = false; S.auto = null; S.bass = true; S.bassManual = false; stopManBass(); setBpm(bpm);
-  $("demobtn").textContent = "▶ demo ▾"; $("demobtn").classList.add("on"); $("demobtn").title = "playing · open the list to switch or stop (Esc stops)";
+  setTimeout(renderTransport); $("demobtn").textContent = "▶ demo ▾"; $("demobtn").classList.add("on"); $("demobtn").title = "playing · open the list to switch or stop (Esc stops)";
 }
 function demoPicker() {
   const row = (name, sub, fn, show) => { const el = document.createElement("div"); el.className = "prrow drow"; el.innerHTML = `<b></b><small></small><button>▶ play</button>`;
@@ -3138,7 +3175,7 @@ function demoPicker() {
     if (show) { const sb = document.createElement("button"); sb.textContent = "show me"; sb.title = "build this song yourself, step by step";
       sb.onclick = e => { e.stopPropagation(); $("demos").hidden = true; if (demo) stopDemo(); tutStart(show(), name); }; el.appendChild(sb); }
     if (demo && demoName === name) { el.classList.add("now"); el.querySelector("button").textContent = "■ stop"; }
-    el.onclick = () => { $("demos").hidden = true; const same = demo && demoName === name; if (demo) stopDemo(); if (!same) { demoName = name; fn(); } }; return el; };
+    el.onclick = () => { $("demos").hidden = true; const same = demo && demoName === name; if (demo) stopDemo(); if (!same) { demoName = name; demoFn = fn; fn(); } }; return el; };
   const songRow = sg => row(sg.name, sg.medley || sg.mix ? `${sg.genre} · ${sg.bpm} bpm` : `${sg.genre} · ${sg.bpm} bpm · ${sg.knobs.sound} + ${sg.bass} bass${sg.melody ? " + looped lead" : ""}`, () => playSong(sg), () => songTut(sg));
   $("demolist").replaceChildren(songRow(SONGS[0]), row("feature tour", "every control, with pop-overs · 3 min", startDemo), ...SONGS.slice(1).map(songRow));
   $("demolist").firstChild.classList.add("ddef");
@@ -3147,7 +3184,7 @@ function demoPicker() {
 function startDemo() {
   demoBegin(100);
   let t = 0;
-  const at = (sec, fn) => demo.timers.push(setTimeout(fn, sec * 1000));
+  const at = (sec, fn) => dTimer(fn, sec * 1000);
   for (const sec of DEMO) {
     at(t, () => {
       for (const [n, v] of Object.entries(sec.knobs)) setKnobBy(n, v);
@@ -3161,6 +3198,7 @@ function startDemo() {
 }
 function stopDemo() {
   if (!demo) return; S.arpFree = false; S.dly = null; applyTempo();
+  if (demo.pauseAt != null && A) A.ctx.resume();
   demo.timers.forEach(clearTimeout);
   S.keys = []; S.pads.clear(); S.qOrder = []; setStick(0); refresh(false);
   for (const n of [...LEAD.held]) leadOff(n);
@@ -3170,10 +3208,11 @@ function stopDemo() {
   d.saved.forEach((v, i) => setKnob(i, v)); Object.assign(S, d.st, d.full); S.auto = null; setBpm(d.full.bpm);
   Object.assign(MS, d.ms); applyLevels(); applyMix(); if (typeof renderFx === "function") renderFx(); save();
   $("msg").textContent = "";
-  $("demobtn").textContent = "▶ demo"; $("demobtn").classList.remove("on"); $("demobtn").title = ""; demoName = null; render();
+  $("demobtn").textContent = "▶ demo"; $("demobtn").classList.remove("on"); $("demobtn").title = ""; demoName = null; render(); renderTransport();
 }
-let demoName = null;
-$("demobtn").onclick = () => demoPicker();      // the picker opens while a demo plays too: pick another to switch, or ■ stop on the one playing
+let demoName = null, demoFn = null;
+$("demobtn").onclick = () => demoPicker();
+$("drew").onclick = demoRewind; $("dpause").onclick = demoPause; $("dstopb").onclick = stopDemo;      // the picker opens while a demo plays too: pick another to switch, or ■ stop on the one playing
 $("demox").onclick = () => { $("demos").hidden = true; };
 $("demos").onclick = e => { if (e.target.id === "demos") $("demos").hidden = true; };
 

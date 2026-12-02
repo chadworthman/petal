@@ -59,5 +59,5 @@ Web MIDI needs Chrome or Edge, and the page must be served over http(s), not ope
 
 - Rhodes samples: FluidR3 GM (CC BY 3.0), via gleitz/midi-js-soundfonts.
 - Grand piano: Salamander Grand Piano (CC BY 3.0), Alexander Holm.
-- Percussion and cymbals: Versilian Community Sample Library (CC0).
+- Percussion and cymbals: Versilian Community Sample Library (CC0). Ride: "Ride_01-25" by CBeeching on Freesound (CC0).
 - The demo songs use chord progressions and grooves in the style of the artists named. They contain no melodies or recordings from those artists' records.

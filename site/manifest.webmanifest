@@ -1,21 +1,56 @@
 {
   "name": "petal · chord machine",
   "short_name": "petal",
-  "description": "Play rich, voice-led chords with one finger from any MIDI keyboard.",
+  "description": "A chord machine for MIDI keyboards: voice-led chords with one finger, 13 sounds, arps, bass lines, 28 drum beats, a looper and 16 demo songs.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#2c3039",
-  "theme_color": "#2c3039",
-  "categories": ["music", "entertainment"],
+  "background_color": "#4e3b2e",
+  "theme_color": "#5b4637",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ],
   "screenshots": [
-    { "src": "og.png", "sizes": "1200x630", "type": "image/png", "form_factor": "wide", "label": "petal playing Dm9 in C major" }
+    {
+      "src": "og.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "petal playing a chord with key lock and drums"
+    },
+    {
+      "src": "screenshot-phone.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "petal on a phone"
+    }
   ]
 }
