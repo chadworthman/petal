@@ -497,7 +497,36 @@
     main.w3 #fxrow{flex-wrap:wrap;row-gap:6px} main.w3 #fxrow label{flex:1 1 40%} main.w3 #fxrow .fxl{flex-basis:100%}
   }
   @media (prefers-reduced-motion:reduce){.hint,#name.pop,button.rec{animation:none}.pad,.wk,.bk{transition:none}}
-  @media (max-width:760px){
+  /* phones: too much for the screen, ask for a bigger one (iPads are fine) */
+  #phonegate{display:none}
+  @media (max-width:600px) and (pointer:coarse), (max-height:500px) and (pointer:coarse){
+    html:not(.phoneok) #phonegate{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;padding:28px;text-align:center;
+      background:radial-gradient(120% 90% at 50% 0%,#6b5241,#3b2c22);color:#f2e6cf}
+    html:not(.phoneok) body{overflow:hidden}
+    #phonegate>div{max-width:330px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    #phonegate h1{font:400 44px var(--disp, "Shrikhand"),serif;color:#e07a3c;margin:0;line-height:1}
+    #phonegate p{margin:0;font-size:15px;line-height:1.55} #phonegate .pgurl{font-weight:700;color:#ffd7a8}
+    #phonegate a{color:#ffd7a8;font-size:14px} #phonegate button{margin-top:10px;font-size:13px;padding:9px 16px}
+  }
+  #smpnag{display:flex;align-items:center;gap:10px;max-width:1120px;margin:6px auto 0;padding:4px 6px 4px 14px;border-radius:9px;font-size:12px;
+    background:#efe4cc;color:var(--ink);box-shadow:0 6px 16px rgba(20,12,6,.25)} #smpnag[hidden]{display:none}
+  #smpnag span{flex:1} #smpnag button{white-space:nowrap;min-height:0!important;padding:3px 10px} #smpnagx{padding:3px 9px}
+  /* iPad and other touch-only screens: no computer-key legend, no MIDI-only controls, bigger targets */
+  html.touch #help{display:none}
+  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+  button,select,.pad,.wk,.bk,.knob{touch-action:manipulation} .pad,.wk,.bk,#kb{touch-action:none}
+  html.nomidi #midiout, html.nomidi #learnbtn, html.nomidi #lastmsg{display:none}
+  html.touch header button, html.touch header select, html.touch main button:not(.pad), html.touch main select{min-height:36px}
+  html.touch .kbtools button, html.touch .kbtools select, html.touch #padmode{min-height:0}
+  @media (max-width:1180px){ #smpnag{margin:6px 16px 0} }
+  /* landscape tablets: the piano docks to the bottom of the screen, the rest scrolls behind it */
+  @media (pointer:coarse) and (min-width:1001px) and (max-height:900px){
+    html.touch #keys{position:sticky;bottom:6px;z-index:5;box-shadow:0 -10px 28px rgba(30,18,10,.45),0 14px 28px rgba(30,18,10,.4)}
+    html.touch #kb{height:150px}
+  }
+  @media (max-width:1000px) and (pointer:coarse){ .kbo{display:flex;left:130px;right:auto} .kbo button{min-height:28px!important;padding:2px 10px} #fxrow{flex-wrap:wrap;row-gap:8px} #fxrow label{flex:1 1 40%} #fxrow .fxl{flex-basis:100%} }
+  @media (max-width:1000px){ #fxrow{flex-wrap:wrap;row-gap:8px} #fxrow label{flex:1 1 40%} #fxrow .fxl{flex-basis:100%} }
+  @media (max-width:700px){
     main{grid-template-columns:minmax(0,1fr)}
     #name{font-size:48px}
     .midi{order:3;flex-basis:100%}
@@ -515,10 +544,23 @@
     #tut{left:8px;right:8px;width:auto;bottom:8px}
   }
 </style>
+<script>
+{ const h = document.documentElement, touch = navigator.maxTouchPoints > 0 && matchMedia("(hover:none)").matches;
+  if (touch) h.classList.add("touch"); if (!navigator.requestMIDIAccess) h.classList.add("nomidi");
+  if (localStorage.getItem("petal.phoneok") === "1") h.classList.add("phoneok"); }
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="capg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#5a4c42"/><stop offset="1" stop-color="#17110e"/></radialGradient></defs></svg>
 <div id="pop" hidden></div>
+<div id="phonegate"><div>
+  <svg viewBox="0 0 24 24" width="44" height="44"><g fill="#e07a3c"><ellipse cx="12" cy="6.5" rx="3.6" ry="5.5"/><ellipse cx="12" cy="6.5" rx="3.6" ry="5.5" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.5" rx="3.6" ry="5.5" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.5" rx="3.6" ry="5.5" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.5" rx="3.6" ry="5.5" transform="rotate(288 12 12)"/></g></svg>
+  <h1>petal</h1>
+  <p>petal needs a bigger screen. Open it on an iPad, laptop or desktop, ideally with a MIDI keyboard plugged in.</p>
+  <p class="pgurl">petal.space.fast</p>
+  <a href="guide.html">read the guide</a>
+  <button id="phoneok">open anyway</button>
+</div></div>
 <button id="start" title="browsers need one click or key press before they make sound (MIDI keys don't count)">🔈 sound on</button>
 <div id="tut" hidden>
   <div class="tn"><span id="tutname">tutorial</span><span id="tutstep"></span></div>
@@ -561,6 +603,7 @@
 </header>
 <div id="msg"></div>
 
+<div id="smpnag" hidden><span>petal sounds much better with samples: a real Rhodes and grand piano</span><button id="smpnagload">load samples</button><button id="smpnagx" title="not now">×</button></div>
 <main id="main">
   <section class="box" id="chord"><h2>chord</h2>
     <div class="nameline"><div id="name" class="idle">—</div><div id="roman"></div></div>
@@ -834,7 +877,7 @@ const K = name => KNOBS[KI(name)].v;
 let A = null;
 function initAudio() {
   if (A) { A.ctx.resume(); return; }
-  const ctx = new AudioContext({latencyHint:"interactive"});
+  const ctx = new AudioContext({latencyHint: document.documentElement.classList.contains("touch") ? "balanced" : "interactive"});
   const G = (v = 1) => { const g = ctx.createGain(); g.gain.value = v; return g; };
   const F = (type, f, q = .7) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
   const chordBus = G(), bassBus = G(), chordDry = G(), choWet = G(0), pre = G();
@@ -904,7 +947,7 @@ function initAudio() {
   gConv.buffer = makeIR(ctx, 1.1); gateIn.connect(gConv); gConv.connect(gate); gate.connect(comp);
   // looper taps the chord + bass sound (with its reverb/delay); loop playback goes straight to the compressor so it isn't re-recorded
   const capBus = G(), loopOut = G(); dry.connect(capBus); wet.connect(capBus); dOut.connect(capBus); loopOut.connect(comp);
-  const rec = ctx.createMediaStreamDestination(); master.connect(rec);
+  const rec = ctx.createMediaStreamDestination();      // connected only while recording a file
   master.gain.value = .8 * S.vol; bassBus.gain.value = S.bassLvl;
   const vinylG = G(); vinylG.gain.value = 1; vinylG.connect(master);
   const vShelf = ctx.createBiquadFilter(); vShelf.type = "highshelf"; vShelf.frequency.value = 3800; vShelf.gain.value = 7;   // a bit more sizzle and tick up top
@@ -913,12 +956,30 @@ function initAudio() {
   const vLayers = [["hiss", 9], ["sparse", 7.3], ["medium", 11.1], ["dense", 5.7]].map(([k, len]) => {
     const src = ctx.createBufferSource(), g = G(); src.buffer = vinylBuffer(ctx, k, len); src.loop = true; g.gain.value = 0; src.connect(g); g.connect(vShelf); src.start(); return g; });
   chordBus.gain.value = S.chordLvl; loopOut.gain.value = S.loopLvl;
-  const tap = n => { const a = ctx.createAnalyser(); a.fftSize = 512; n.connect(a); return a; };      // post-fader meters for the mixer
-  const taps = {clvl: tap(chordBus), bvol: tap(bassBus), dlvl: tap(drumBus), llvl: tap(loopOut), fxvinyl: tap(vinylG), vol2: tap(master)};
-  cymBus.connect(taps.dlvl);
-  A = {cymBus, eq, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
+  const tapSrc = {clvl: [chordBus], bvol: [bassBus], dlvl: [drumBus, cymBus], llvl: [loopOut], fxvinyl: [vinylG], vol2: [master]};
+  const taps = Object.fromEntries(Object.keys(tapSrc).map(k => { const a = ctx.createAnalyser(); a.fftSize = 512; return [k, a]; }));   // post-fader meters, wired only while the mixer is open
+  A = {tapSrc, nd:{merge, choWet, lesWet, pre, dOut, comp, capBus, wet, rev, vShelf, vinylG, phWet, roomSend, rsG, rhG, gate}, lk:{}, cymBus, eq, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
   drawMeter();
-  applyFx(); applyTempo();
+  applyFx(); applyTempo(); sleepFx(); link("gate", [[A.nd.gate, A.nd.comp]], false);
+}
+// sleeping effects: anything switched off is unplugged, so the audio engine doesn't compute it (an iPad notices).
+// Reverb and delay tails get a few seconds to ring out first.
+function link(name, pairs, on, grace = 0) {
+  const L = A.lk, st = L[name] || (L[name] = {on: true, t: null});
+  if (on) { clearTimeout(st.t); st.t = null; if (!st.on) { pairs.forEach(([a, b]) => a.connect(b)); st.on = true; } return; }
+  if (!st.on || st.t) return;
+  st.t = setTimeout(() => { st.t = null; if (st.on) { pairs.forEach(([a, b]) => { try { a.disconnect(b); } catch {} }); st.on = false; } }, grace);
+}
+function sleepFx() {
+  if (!A) return; const n = A.nd, sp = K("space") / 127, {cho, dly} = fxFor(currentSound());
+  link("cho", [[n.merge, n.choWet]], cho + (A.choPush || 0) > 0, 300);
+  link("les", [[n.lesWet, n.pre]], S.leslie, 300);
+  link("rev", [[n.wet, n.comp], [n.wet, n.capBus]], sp > 0, 4000);
+  link("dly", [[n.dOut, n.comp], [n.dOut, n.capBus]], sp * dly > 0, 6000);
+  link("vinyl", [[n.vShelf, n.vinylG]], S.vinyl > 0, 400);
+  link("phase", [[n.phWet, n.comp], [n.phWet, n.roomSend]], S.drumPhase > 0, 300);
+  link("room", [[n.rsG, n.comp], [n.rhG, n.comp]], S.drumRoom > 0, 3500);
+  link("taps", Object.entries(A.tapSrc).flatMap(([k, srcs]) => srcs.map(s => [s, A.taps[k]])), !$("mixpop").hidden);
 }
 function applyTempo() {
   if (!A) return;
@@ -983,7 +1044,7 @@ function vinylMix(v) {
   const cl = x => Math.max(0, Math.min(1, x));
   return [v ** 1.6 * .9, cl(v * 2.5) * .9, cl((v - .3) / .4) * .8, cl((v - .65) / .35) * .75];
 }
-function setVinyl(v) { S.vinyl = Math.max(0, Math.min(1, v)); if (A) vinylMix(S.vinyl).forEach((g, i) => A.vLayers[i].gain.setTargetAtTime(g, A.ctx.currentTime, .1)); $("fxvinyl").value = Math.round(S.vinyl * 100); save(); }
+function setVinyl(v) { S.vinyl = Math.max(0, Math.min(1, v)); if (A) sleepFx(); if (A) vinylMix(S.vinyl).forEach((g, i) => A.vLayers[i].gain.setTargetAtTime(g, A.ctx.currentTime, .1)); $("fxvinyl").value = Math.round(S.vinyl * 100); save(); }
 // scratch: a synthetic "ahh" on a turntable, pushed and pulled by hand
 let SCR = null;
 function scrBufs(ctx) {
@@ -1028,6 +1089,7 @@ function applyFx() {
   A.wet.gain.setTargetAtTime(sp * .75, t, .05);
   A.dry.gain.setTargetAtTime(1 - sp * .3, t, .05);
   A.dSend.gain.setTargetAtTime(sp * dly * 1.2, t, .05);
+  sleepFx();
 }
 let bendCents = 0;
 const BR = () => cutoff(K("bright"));
@@ -1160,6 +1222,7 @@ function sampled(ctx, set, note, dst, v) {
   v.P = {...v.P, a:.002, d:1, s:1};          // the recording carries its own decay
   return true;
 }
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}   // iPhone/iPad: don't go quiet with the ring switch on silent
 async function loadSamples() {
   if (SMP.loading || SMP.loaded) return; SMP.loading = true;
   initAudio();
@@ -1186,6 +1249,7 @@ function toggleSamples() {
   if (SMP.on && !SMP.loaded) loadSamples(); else renderSmp();
 }
 function renderSmp() {
+  $("smpnag").hidden = SMP.on || sessionStorage.getItem("petal.smpnag") === "x";
   const b = $("smpbtn"); if (SMP.loading) return;
   b.textContent = SMP.on ? "samples on" : "samples"; b.classList.toggle("on", SMP.on);
 }
@@ -1452,7 +1516,7 @@ function drumHit(name, at, vel) {
   if (I.tune && S.root != null) rate *= Math.pow(2, (((S.root + 6) % 12) - 6) / 12);   // follow the chord root
   src.playbackRate.value = rate; src.connect(g); src.start(at, smp.off);
   if (I.gate) {                                       // 80s gated reverb: big room, slammed shut
-    g.connect(A.gateIn); const gt = A.gate.gain;
+    g.connect(A.gateIn); const gt = A.gate.gain; link("gate", [[A.nd.gate, A.nd.comp]], true); link("gate", [[A.nd.gate, A.nd.comp]], false, 2500);
     gt.cancelScheduledValues(at); gt.setValueAtTime(1.3, at); gt.setValueAtTime(1.3, at + .17); gt.linearRampToValueAtTime(0, at + .21);
   }
   if (name === "ohat") D.ohat = g;
@@ -1555,7 +1619,7 @@ function setChordLvl(x) { S.chordLvl = Math.max(0, Math.min(1.5, x)); if (A) A.c
 function setLoopLvl(x) { S.loopLvl = Math.max(0, Math.min(1.5, x)); if (A) A.loopOut.gain.setTargetAtTime(S.loopLvl, A.ctx.currentTime, .03); $("llvl").value = Math.round(S.loopLvl * 100); save(); }
 function setDrumFx(room, phase) {
   S.drumRoom = Math.max(0, Math.min(1, room)); S.drumPhase = Math.max(0, Math.min(1, phase));
-  if (A) { const t = A.ctx.currentTime; A.roomMix(S.drumRoom, t); A.phWet.gain.setTargetAtTime(S.drumPhase * .75, t, .05); A.dDry.gain.setTargetAtTime(1 - S.drumPhase * .4, t, .05); }
+  if (A) { const t = A.ctx.currentTime; A.roomMix(S.drumRoom, t); A.phWet.gain.setTargetAtTime(S.drumPhase * .75, t, .05); A.dDry.gain.setTargetAtTime(1 - S.drumPhase * .4, t, .05); sleepFx(); }
   $("droom").value = Math.round(S.drumRoom * 100); $("dphase").value = Math.round(S.drumPhase * 100); mkSync(); save();
 }
 function setDrumLvl(x) { S.drumLvl = Math.max(0, Math.min(2.5, x)); if (A) { A.drumBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); A.cymBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); } $("dlvl").value = Math.round(S.drumLvl * 100); save(); }
@@ -1794,9 +1858,9 @@ function recFile() {
     const d = new Date(), pad = x => String(x).padStart(2, "0");
     a.href = URL.createObjectURL(blob);
     a.download = `petal-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.${mr.mimeType.includes("mp4") ? "m4a" : "webm"}`;
-    a.click(); LP.mediaRec = null; flash("recording saved to your downloads"); renderLoop();
+    a.click(); LP.mediaRec = null; try { A.master.disconnect(A.rec); } catch {} flash("recording saved to your downloads"); renderLoop();
   };
-  mr.start(); flash("recording to a file · press again to save"); renderLoop();
+  A.master.connect(A.rec); mr.start(); flash("recording to a file · press again to save"); renderLoop();
 }
 
 /* ───────────── engine ───────────── */
@@ -2076,13 +2140,13 @@ function tapTempo() {
 const VCURVES = [["light", .45], ["normal", .7], ["linear", 1], ["full", 0]];
 const velIn = d2 => { const [, g] = VCURVES[S.velCurve] || VCURVES[1]; return g ? Math.pow(d2 / 127, g) : 1; };
 // leslie: on with 'stick: leslie'; stick sideways = rotor speed (centre = slow), up / down = chorus
-function applyLeslie() { if (!A) return; const t = A.ctx.currentTime; A.les.dry.gain.setTargetAtTime(S.leslie ? 0 : 1, t, .05); A.les.wet.gain.setTargetAtTime(S.leslie ? 1.15 : 0, t, .05); }
+function applyLeslie() { if (!A) return; const t = A.ctx.currentTime; sleepFx(); A.les.dry.gain.setTargetAtTime(S.leslie ? 0 : 1, t, .05); A.les.wet.gain.setTargetAtTime(S.leslie ? 1.15 : 0, t, .05); }
 // continuous rotor speed 0 (chorale) … 1 (tremolo); the rotors still take a moment to get there
 function setLesSpeed(v, quiet) { S.lesSpeed = Math.max(0, Math.min(1, v)); S.lesFast = S.lesSpeed > .5; if (!A) return; const t = A.ctx.currentTime;
   A.les.horn.frequency.setTargetAtTime(.8 + S.lesSpeed * 6, t, .1); A.les.drum.frequency.setTargetAtTime(.67 + S.lesSpeed * 5.23, t, .3);
   if (!quiet) flash("leslie: " + Math.round(S.lesSpeed * 100) + "%" + (S.lesSpeed < .05 ? " · slow" : S.lesSpeed > .95 ? " · fast" : "")); }
 let lesX = 0, lesTimer = null;
-function lesChorus(v) { if (!A) return; A.choPush = v; const t = A.ctx.currentTime;
+function lesChorus(v) { if (!A) return; A.choPush = v; const t = A.ctx.currentTime; sleepFx();
   A.choWet.gain.setTargetAtTime(Math.min(1, (A.choBase || 0) + v) * .9, t, .06); A.chordDry.gain.setTargetAtTime(1 - Math.min(1, (A.choBase || 0) + v) * .3, t, .06); }
 // the stick is the speed: centre = slow (chorale), pushed all the way (either side) = fast; let go and it spins back down
 function lesStick(x) { const v = Math.abs(x) < .06 ? 0 : Math.min(1, (Math.abs(x) - .06) / .9); setLesSpeed(v, true);
@@ -2390,7 +2454,7 @@ function learnEnd(txt) {
   learn = null; $("learnbtn").classList.remove("on"); flash(txt);
 }
 async function initMidi() {
-  if (!navigator.requestMIDIAccess) { $("midiname").textContent = "Web MIDI needs Chrome or Edge"; return; }
+  if (!navigator.requestMIDIAccess) { $("midiname").textContent = document.documentElement.classList.contains("touch") ? "touch · play on screen" : "Web MIDI needs Chrome or Edge"; return; }
   try {
     const acc = MIDI = await navigator.requestMIDIAccess();
     const bind = () => {
@@ -2428,7 +2492,7 @@ function loadState() {
 
 /* ───────────── UI ───────────── */
 const KB_LO = 36, KB_HI = 84, keyEls = {};
-const PHONE = matchMedia("(max-width:600px)");
+const PHONE = matchMedia("(max-width:600px)"), TAB = matchMedia("(max-width:1000px) and (pointer:coarse)");   // tablets in portrait: two octaves, wide enough for fingers
 let kbLo = 60;                                   // phones show one octave, like the hardware
 function holdable(el, down, up) {
   el.onpointerdown = e => { e.preventDefault(); ensureStart(); el.setPointerCapture(e.pointerId); down(); };
@@ -2464,9 +2528,10 @@ function buildUI() {
     const b = document.createElement("button"); b.textContent = n; b.onclick = () => { setTonic(pc); tutEvent("tonic"); };
     $("tonics").appendChild(b);
   });
-  buildKb(); PHONE.onchange = () => { buildKb(); render(); };
+  if (TAB.matches && !PHONE.matches) kbLo = 48;
+  buildKb(); PHONE.onchange = TAB.onchange = () => { buildKb(); render(); };
   $("kbdn").onclick = () => { kbLo = Math.max(36, kbLo - 12); buildKb(); render(); };
-  $("kbup").onclick = () => { kbLo = Math.min(72, kbLo + 12); buildKb(); render(); };
+  $("kbup").onclick = () => { kbLo = Math.min(TAB.matches && !PHONE.matches ? 60 : 72, kbLo + 12); buildKb(); render(); };
   buildDrumUI();
   layoutMain(); kbDrag(); WIDE.onchange = WIDE3.onchange = layoutMain;
   $("lockbtn").onclick = toggleLock;
@@ -2481,7 +2546,7 @@ function buildUI() {
 }
 /* keyboard card: drag the title to move it between rows */
 // two columns normally; three on wide screens so the whole instrument fits without scrolling
-const WIDE = matchMedia("(min-width:761px)"), WIDE3 = matchMedia("(min-width:1360px)");
+const WIDE = matchMedia("(min-width:701px)"), WIDE3 = matchMedia("(min-width:1360px)");
 const ROWS2 = [["chord","key"], ["pads","knobs"], ["drums","loop"]], ROWS3 = [["chord","key","loop"], ["pads","knobs","drums"]];
 let ROWS = ROWS2;
 const kbSlot = () => WIDE3.matches ? Math.min(S.kbPos, 2) : Math.min(S.kbPos, 3);
@@ -2524,7 +2589,7 @@ function kbDrag() {
   };
 }
 function buildKb() {
-  const [lo, hi] = PHONE.matches ? [kbLo, kbLo + 12] : [KB_LO, KB_HI];
+  const [lo, hi] = PHONE.matches ? [kbLo, kbLo + 12] : TAB.matches ? [Math.min(kbLo, 60), Math.min(kbLo, 60) + 24] : [KB_LO, KB_HI];
   $("kb").innerHTML = ""; for (const k in keyEls) delete keyEls[k];
   const whites = [];
   for (let n = lo; n <= hi; n++) if (![1,3,6,8,10].includes(n % 12)) whites.push(n);
@@ -2537,7 +2602,7 @@ function buildKb() {
     holdable(el, () => keyOn(n), () => keyOff(n));
     keyEls[n] = el; $("kb").appendChild(el);
   }
-  $("kboct").textContent = "C" + (lo / 12 - 1) + "–C" + (lo / 12);
+  $("kboct").textContent = "C" + (lo / 12 - 1) + "–C" + (hi / 12 - 1);
 }
 // mini knobs: a drawn knob driving a hidden range input (drag up/down, scroll, double-click = reset)
 const MK = [];
@@ -2873,7 +2938,7 @@ const SONGS = [
    v:"Am9 FM7 Fm6 E7sus", c:"CM7 G BbM7 F", ck:{sound:"choir", perform:"up2", rate:"1/16", bm:"motown"},
    extra:[   // three turns in the style of different Radiohead eras (progressions and textures, no melodies)
      {sec:"break", cap:"after Kid A · electric piano, stuck in a loop", chords:"CM7 DbM7 Ebadd9 Fm9 CM7 DbM7 Ebadd9 Fm9", into:"fill", k:{sound:"keys", perform:"block", strum:0, voicing:60, bright:58, release:70, space:80}},
-     {sec:"verse", cap:"after In Rainbows · rolling ping-pong arps", chords:"Am7 FM7 C G6 Am7 FM7 C Esus", k:{sound:"pluck", perform:"pong", rate:"1/8", voicing:66, bright:80, release:45, space:60}},
+     {sec:"verse", cap:"after In Rainbows · plucked, on the beat", chords:"Am7 FM7 C G6 Am7 FM7 C Esus", k:{sound:"pluck", perform:"block", strum:10, rate:"1/8", voicing:66, bright:80, release:45, space:60}},
      {sec:"chorus", cap:"after Weird Fishes · interlocking arps in threes, drifting over the beat", chords:"Em9 Em9 F#m7 F#m7 DM7 DM7 Bm7 Asus", into:"fill",
       k:{sound:"pluck", perform:"up", rate:"1/16", free:true, bm:"root–5th", voicing:58, bright:76, release:60, space:70}},
      {sec:"chorus", cap:"after OK Computer · chiming, falling, huge", chords:"Am Em7 G6 Dsus Am Em7 FM7 E7sus", into:"build", k:{bm:"motown", sound:"poly", perform:"harp", strum:40, voicing:68, bright:84, release:80, space:85}},
@@ -3212,6 +3277,10 @@ function stopDemo() {
 }
 let demoName = null, demoFn = null;
 $("demobtn").onclick = () => demoPicker();
+$("smpnagload").onclick = () => { ensureStart(); if (!SMP.on) toggleSamples(); $("smpnag").hidden = true; };
+$("smpnagx").onclick = () => { sessionStorage.setItem("petal.smpnag", "x"); $("smpnag").hidden = true; };
+$("phoneok").onclick = () => { localStorage.setItem("petal.phoneok", "1"); document.documentElement.classList.add("phoneok"); };
+renderSmp();
 $("drew").onclick = demoRewind; $("dpause").onclick = demoPause; $("dstopb").onclick = stopDemo;      // the picker opens while a demo plays too: pick another to switch, or ■ stop on the one playing
 $("demox").onclick = () => { $("demos").hidden = true; };
 $("demos").onclick = e => { if (e.target.id === "demos") $("demos").hidden = true; };
@@ -3459,7 +3528,7 @@ for (const id in MS) { const l = $(id).closest("label"), d = document.createElem
 for (const f of ["setChordLvl","setBassLvl","setDrumLvl","setLoopLvl","setVinyl"]) { const o = window[f]; window[f] = function (...a) { const r = o.apply(this, a); if (Object.values(MS).some(c => c.m || c.s)) applyMix(); return r; }; }
 function mixOut() { for (const id of ["clvl","bvol","dlvl","llvl","fxvinyl","vol2"]) $(id + "o").textContent = $(id).value + "%"; }
 for (const id of ["clvl","bvol","dlvl","llvl","fxvinyl","vol","vol2"]) $(id).addEventListener("input", mixOut);
-$("mixbtn").onclick = e => { e.stopPropagation(); const open = $("mixpop").hidden; $("mixpop").hidden = !open; $("mixbtn").classList.toggle("on", open); $("mixbtn").setAttribute("aria-expanded", open); mixOut(); };
+$("mixbtn").onclick = e => { e.stopPropagation(); const open = $("mixpop").hidden; $("mixpop").hidden = !open; sleepFx(); $("mixbtn").classList.toggle("on", open); $("mixbtn").setAttribute("aria-expanded", open); mixOut(); };
 $("mixpop").onclick = e => e.stopPropagation();
 // channel meters: peak, dB scale (−48…0), fast attack, slow fall; only drawn while the mixer is open
 document.querySelectorAll("#mixpop label").forEach(l => { const inp = l.querySelector("input"), w = document.createElement("div"), m = document.createElement("i");

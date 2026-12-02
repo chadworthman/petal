@@ -43,7 +43,7 @@ python3 -m http.server 8791 --bind 127.0.0.1 -d site
 # open http://127.0.0.1:8791/
 ```
 
-Web MIDI needs Chrome or Edge, and the page must be served over http(s), not opened from `file://`. Browsers start audio only after a click or key press on the page; MIDI notes don't count.
+Web MIDI needs Chrome or Edge, and the page must be served over http(s), not opened from `file://`. On iPad (no Web MIDI) it's a touch instrument, with the piano docked in landscape. Phones get a "bigger screen please" message, with an option to open it anyway. Browsers start audio only after a click or key press on the page; MIDI notes don't count.
 
 ## Files
 
