@@ -12,10 +12,10 @@ Inspired by chord machines like the Telepathic Instruments Orchid. petal is an i
 - **13 sounds:** pad, strings, choir, glass, keys, vintage, grand, reed, bell, pluck, poly, organ and brass. Sampled Rhodes and grand piano are optional.
 - **Perform modes:** block, strum, harp, rhythmic patterns, arps and ping-pong, all locked to the drums.
 - **Lead:** one voice over the chords with its own sounds (including nylon and electric guitar), played full-keyboard or as a split. The voicing knob moves the lead by octaves.
-- **Bass:** auto or manual, with several bass sounds (round, moog, acid, wobble and more).
+- **Bass:** auto or manual, with several bass sounds (round, moog, acid, wobble and more). The auto bass can move: 14 patterns (8ths, pump, gallop, four on the floor, bossa, boogie, Motown, reggae and more), including a walk that learns your progression and steps into the next chord.
 - **Drums:**
-  - 27 beats from world, downtempo, rock/80s and high-energy styles.
-  - Sections: verse, chorus, break, fill, build and end.
+  - 28 beats from world, downtempo, rock/80s and high-energy styles.
+  - Sections: verse, chorus, break, fill (rock fills down the toms on rock beats), build and end.
   - Groove controls: swing, human, room and phase.
   - Kits for the 16 pads.
   - Recorded cymbals.

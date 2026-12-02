@@ -93,13 +93,16 @@
     #mixpop{grid-template-columns:repeat(6,68px);gap:6px 10px;padding:16px 18px 12px;font-size:12px}
     #mixpop label input{height:200px;width:26px} #mixpop .fm .cm{width:8px} #mixpop .fm .cm b{background-size:100% 200px}
     #mixpop .ms button{width:26px;height:22px;font-size:11px} #mixpop>b{font-size:11px}}
+  .banklabel:has(.bassrow){display:flex;align-items:center;gap:10px;white-space:nowrap}
+  .bassrow{margin-left:auto;display:flex;gap:6px;min-width:0;letter-spacing:0;text-transform:none}
+  .bassrow select{font-size:11px;height:22px;padding:0 6px;max-width:none;min-width:0}
   #pads #kitpick{right:118px;max-width:none;height:22px;padding-top:0;padding-bottom:0;border-bottom-width:1px}
   .drow.now{border-color:var(--hot)} .drow.now b{color:var(--hot)}
   .dbar #bpmbtn{padding:0 8px;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:stretch;cursor:ns-resize}
   #drummenu{position:fixed;z-index:30;display:grid;grid-template-columns:repeat(3,auto);gap:3px;padding:8px;border-radius:9px;background:#efe4cc;box-shadow:0 14px 30px rgba(20,12,6,.45);max-width:360px}
   #drummenu[hidden]{display:none} #drummenu b{grid-column:1/-1;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:2px 0}
   #drummenu button{padding:3px 7px;font-size:11px;text-align:left} #drummenu button.on{border-color:var(--hot);color:var(--hot);font-weight:700}
-  #pads #basspick{right:118px;max-width:none;height:22px;padding-top:0;padding-bottom:0;border-bottom-width:1px}
+
   #mixpop .ms{display:flex;gap:2px} #mixpop .ms button{width:20px;height:18px;padding:0;font-size:9.5px;font-weight:700;border-radius:4px;line-height:1}
   #mixpop .ms button.on[data-k="m"]{background:#c8561f;color:#fff;border-color:#9c3f12} #mixpop .ms button.on[data-k="s"]{background:#e8b23a;color:#3a2a10;border-color:#a37a1c}
   #mixpop label.muted .fm{opacity:.35}
@@ -151,9 +154,9 @@
 
   /* chord: the glowing display */
   #chord{grid-area:chord;display:flex;flex-direction:column;justify-content:center;min-height:0;color:var(--vfd2);
-         background:radial-gradient(120% 140% at 30% 0%,#22302c,var(--glass) 70%);border:1px solid #0b100f;
-         box-shadow:0 0 0 6px #e9dcc0,0 0 0 7px var(--rule2),0 14px 28px rgba(30,18,10,.4),inset 0 0 40px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05)}
-  #chord::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+         background:radial-gradient(120% 140% at 30% 0%,#22302c,var(--glass) 70%) padding-box,#e9dcc0 border-box;border:7px solid transparent;padding:25px 9px 9px;
+         box-shadow:0 0 0 1px var(--rule2),0 14px 28px rgba(30,18,10,.4),inset 0 0 0 1px #0b100f,inset 0 0 40px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.05)}
+  #chord::after{content:"";position:absolute;inset:0;border-radius:calc(var(--r) - 7px);pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
   #chord>h2{color:#4f7a6e}
   .nameline{display:flex;align-items:center;gap:18px;min-width:0;white-space:nowrap;height:56px}      /* fixed: the card never changes height as chords change */
   #name{font-size:52px;font-weight:700;line-height:1;color:var(--vfd);letter-spacing:-.02em;text-shadow:0 0 6px rgba(159,243,207,.7),0 0 26px rgba(159,243,207,.35);transition:opacity .15s}
@@ -574,9 +577,9 @@
     <div class="keyhint">lock on: every key plays the chord that fits · pads override</div>
   </section>
 
-  <section class="box" id="pads"><h2>pads</h2><button id="padmode" class="pmode" title="pads play chord types or drums (/)">pads: chords</button><select id="basspick" class="pmode bpick" title="bass sound · pick one to hear it"></select><select id="kitpick" class="pmode bpick" title="drum kit for bank A · right-click (or long-press) a pad to choose its drum" hidden></select>
+  <section class="box" id="pads"><h2>pads</h2><button id="padmode" class="pmode" title="pads play chord types or drums (/)">pads: chords</button><select id="kitpick" class="pmode bpick" title="drum kit for bank A · right-click (or long-press) a pad to choose its drum" hidden></select>
     <div class="padgrid" id="padgrid"></div>
-    <div class="banklabel">bank B</div>
+    <div class="banklabel">bank B<span class="bassrow"><select id="basspick" class="bpick" title="bass sound · pick one to hear it"></select><select id="bassmove" class="bpick" title="bass movement: how the auto bass plays each chord (walk steps into the next chord)"></select></span></div>
     <div class="padgrid" id="fngrid"></div>
   </section>
 
@@ -770,6 +773,24 @@ function shiftVoicing(v, steps) {
   return v.sort((a, b) => a - b);
 }
 const bassNote = root => 40 + ((root - 4 + 12) % 12); // E2..D♯3
+// bass movement: one bar of eighths (or 16 sixteenths) · R root, 3 third, 5 fifth, 6 sixth, 7 seventh, O octave · "-" hold · "." rest
+const BASS_MOVES = {
+  root:         null,
+  "8ths":       "R R R R R R R R",
+  pump:         "R - - R - - R -",
+  "dotted 8th": "R - - R - - R - - R - - R - R -",
+  gallop:       "R - R R R - R R R - R R R - R R",
+  "four floor": "R - R - R - R -",
+  offbeat:      ". R . R . R . R",
+  "root–5th":   "R - - - 5 - - -",
+  bossa:        "R - - 5 5 - - -",
+  arp:          "R - 3 - 5 - 3 -",
+  walk:         "R - 3 - 5 - A -",
+  boogie:       "R 3 5 6 7 6 5 3",
+  motown:       "R - - 5 O - 5 -",
+  reggae:       ". - R - 5 3 R -",
+  groove:       "R - . R O . R 7"};
+const BMOVE_HELP = {"root":"bass movement: root · one long note per chord", "8ths":"bass movement: 8ths · straight eighths on the root (punk, new wave)", "pump":"bass movement: pump · dotted quarters on the root (3 + 3 + 2)", "dotted 8th":"bass movement: dotted 8th · root on dotted eighths (3+3+3+3+2+2 sixteenths)", "gallop":"bass movement: gallop · da, da-da on every beat (an eighth and two sixteenths)", "four floor":"bass movement: four floor · a root on every beat (house, disco)", "offbeat":"bass movement: offbeat · root on the and of every beat (trance, Italo)", "root–5th":"bass movement: root–5th · root, then the fifth halfway through the bar", "bossa":"bass movement: bossa · root, then the fifth pushed ahead of beat 3 (bossa nova)", "arp":"bass movement: arp · root, third, fifth, third", "walk":"bass movement: walk · root, third, fifth, then a step into the next chord (it learns your progression after one pass)", "boogie":"bass movement: boogie · root, 3rd, 5th, 6th, ♭7th and back down (boogie-woogie, rock'n'roll)", "motown":"bass movement: motown · root, fifth, octave pickups (Motown, soul)", "reggae":"bass movement: reggae · skips the one, lands on beat 2 (one drop)", "groove":"bass movement: groove · syncopated root, octave and seventh (funk)"};
 
 /* ───────────── knobs ───────────── */
 const SOUNDS = ["pad","strings","choir","glass","keys","vintage","grand","reed","bell","pluck","poly","organ","brass"];
@@ -873,7 +894,12 @@ function initAudio() {
   const dDry = G(1 - S.drumPhase * .4), phWet = G(S.drumPhase * .75), phFb = G(.5), aps = [0,1,2,3].map(() => { const f = ctx.createBiquadFilter(); f.type = "allpass"; f.frequency.value = 1000; f.Q.value = .7; return f; });
   aps.reduce((a, b) => (a.connect(b), b)); aps[3].connect(phWet); aps[3].connect(phFb); phFb.connect(aps[0]); phWet.connect(comp); phWet.connect(roomSend);
   const phL = ctx.createOscillator(), phD = G(850); phL.frequency.value = .3; phL.connect(phD); aps.forEach(f => phD.connect(f.frequency)); phL.start();
-  drumBus.connect(dDry); dDry.connect(comp); drumBus.connect(aps[0]); dDry.connect(roomSend);
+  // the phaser only gets the drums above ~180 Hz: sweeping the kick's low end made it sound hollow
+  const dLo = ctx.createBiquadFilter(), dHi = ctx.createBiquadFilter(); dLo.type = "lowpass"; dHi.type = "highpass"; dLo.frequency.value = dHi.frequency.value = 180; dLo.Q.value = dHi.Q.value = .5;
+  drumBus.connect(dLo); dLo.connect(comp); drumBus.connect(dHi);
+  dHi.connect(dDry); dDry.connect(comp); dHi.connect(aps[0]); dDry.connect(roomSend);
+  // cymbals skip the phaser (a swept ride turns into a jet) and get less room (they ring on their own)
+  const cymBus = G(S.drumLvl), cymRoom = G(.45); cymBus.connect(comp); cymBus.connect(cymRoom); cymRoom.connect(roomSend);
   gConv.buffer = makeIR(ctx, 1.1); gateIn.connect(gConv); gConv.connect(gate); gate.connect(comp);
   // looper taps the chord + bass sound (with its reverb/delay); loop playback goes straight to the compressor so it isn't re-recorded
   const capBus = G(), loopOut = G(); dry.connect(capBus); wet.connect(capBus); dOut.connect(capBus); loopOut.connect(comp);
@@ -888,7 +914,8 @@ function initAudio() {
   chordBus.gain.value = S.chordLvl; loopOut.gain.value = S.loopLvl;
   const tap = n => { const a = ctx.createAnalyser(); a.fftSize = 512; n.connect(a); return a; };      // post-fader meters for the mixer
   const taps = {clvl: tap(chordBus), bvol: tap(bassBus), dlvl: tap(drumBus), llvl: tap(loopOut), fxvinyl: tap(vinylG), vol2: tap(master)};
-  A = {eq, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
+  cymBus.connect(taps.dlvl);
+  A = {cymBus, eq, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
   drawMeter();
   applyFx(); applyTempo();
 }
@@ -1228,9 +1255,10 @@ const DI = {
   clave:{n:"clave", s:"clave", g:.28, p:-.3, gm:75},  cowbell:{n:"cowbell", s:"cowbell", g:.22, p:.25, gm:56},
   logh:{n:"log drum", s:"logh", g:.5, p:-.1, gm:77},  logl:{n:"log bass", s:"logl", g:.6, tune:1, gm:76},
   wood:{n:"woodblock", s:"wood", g:.28, p:.3, gm:76},
-  crash:{n:"crash", s:["crash","crash2"], g:.6, p:-.25, gm:49},   ride:{n:"ride", s:["ride","ride2"], g:.42, p:.3, gm:51},
+  crash:{n:"crash", s:["crash","crash2"], g:.5, p:-.25, gm:49},   ride:{n:"ride", s:["ride","ride2"], g:.26, p:.3, gm:51},
   splash:{n:"splash", s:"splash", g:.4, p:.15, r:1.35, gm:55},
   tom:{n:"tom", s:"tom", g:.5, p:-.2, gm:48},         toml:{n:"tom lo", s:"tom", g:.55, p:.2, r:.72, gm:45},
+  tomf:{n:"floor tom", s:"tom", g:.62, p:.35, r:.56, gm:41},
 };
 // X accent · x hit · o ghost · r roll (two 32nds) · . rest.  12 beats = 12 keys of the low octave (C3–B3)
 const BEATS = [
@@ -1260,20 +1288,20 @@ const BEATS = [
   {name:"trip hop", tag:"bristol · slow, dusty, scratched", swing:.16, bpm:76, lanes:{
     kick:"X.......X.x.....", snare:"....X.......X..r", hat:"x.o.x.o.x.o.x.ox", rim:"..........x.....", scr:"............?...", chirp:"......?........."}},
   /* 80s */
-  {name:"new wave", cym:true, tag:"80s · gated snare, driving 16ths · ~120 bpm", swing:0, lanes:{
+  {name:"new wave", rk:true, tag:"80s · gated snare, driving 16ths · ~120 bpm", swing:0, lanes:{
     kick:"X..x..X...X..x..", gsnare:"....X.......X...", hat:"xoxoxoxoxoxoxoxo", clap:"............X...", tom:"..............xx"}},
-  {name:"big 80s", cym:true, tag:"80s · huge and slow, a little lilt · ~96 bpm", swing:.12, lanes:{
+  {name:"big 80s", rk:true, tag:"80s · huge and slow, a little lilt · ~96 bpm", swing:.12, lanes:{
     kick:"X.......X.X.....", gsnare:"....X.......X...", hat:"x.x.x.x.x.x.x.x.", tamb:"....x.......x...", tom:"...........x..x."}},
-  {name:"baggy", cym:true, tag:"madchester shuffle · congas and tambourine · ~100 bpm", swing:.2, lanes:{
+  {name:"baggy", rk:true, tag:"madchester shuffle · congas and tambourine · ~100 bpm", swing:.2, lanes:{
     kick:"X.....x.X.....x.", snare:"....X.......X...", hat:"x.x.x.x.x.x.x.x.", shk:"xoxoxoxoxoxoxoxo", conga:"..x..x....x..x.x", tamb:"....x.......x..."}},
   /* straight rock */
-  {name:"ride rock", cym:true, tag:"ride cymbal groove · crash on every change · ~120 bpm", swing:0, lanes:{
+  {name:"ride rock", cym:true, rk:true, tag:"ride cymbal groove · crash on every change · ~120 bpm", swing:0, lanes:{
     kick:"X.....x.X.x.....", snare:"....X.......X...", ride:"X.x.X.x.X.x.X.x.", hat:"....o.......o..."}},
-  {name:"rock", cym:true, tag:"straight 8ths · ~110 bpm", swing:0, lanes:{
+  {name:"rock", rk:true, tag:"straight 8ths · ~110 bpm", swing:0, lanes:{
     kick:"X.....x.X.......", snare:"....X.......X...", hat:"x.x.x.x.x.x.x.x.", ohat:"..............o."}},
-  {name:"motorik", cym:true, tag:"krautrock · driving · ~130 bpm", swing:0, lanes:{
+  {name:"motorik", rk:true, tag:"krautrock · driving · ~130 bpm", swing:0, lanes:{
     kick:"X...X.x.X...X.x.", snare:"....X.......X...", hat:"xoxoxoxoxoxoxoxo"}},
-  {name:"stomp", cym:true, tag:"arena · floor toms · ~95 bpm", swing:0, lanes:{
+  {name:"stomp", rk:true, tag:"arena · floor toms · ~95 bpm", swing:0, lanes:{
     kick:"X.X.....X.X.....", snare:"....X.......X...", tom:"..........x.x.x.", ohat:"o.......o......."}},
   /* down tempo */
   {name:"lo-fi", tag:"bedroom · dusty, lazy swing · ~80 bpm", swing:.28, lanes:{
@@ -1293,6 +1321,8 @@ const BEATS = [
     kick:"X..x..x...x.x.x.", clap:"....X.......X...", hat:"x.x.x.x.x.x.x.x.", chirp:"..............?."}},
   {name:"cajón", tag:"unplugged · rumba", swing:.05, lanes:{
     cajonb:"X.....x...X.....", cajons:"....x..x....x..x", clave:"x..x..x...x.x...", shk:"xoxoxoxoxoxoxoxo"}},
+  {name:"art rock", rk:true, tag:"busy, nervy breakbeat · ghost snares, 16th hats · ~85 bpm", swing:.04, lanes:{
+    kick:"X..x......X..x..", snare:"....X..o.o..X..o", hat:"xoxoxoxoxoxoxoxo", ohat:"..............x.", rim:"..o.......o....."}},
 ];
 const FINGER = ["kick","snare","clap","hat","ohat","shk","conga","tumba","bongoh","cowbell","clave","logl"]; // octave below the beat keys
 const D = {on:false, i:0, next:0, pending:null, buf:{}, loading:null, ohat:null, ui:[], cols:[], shown:null, cur:-1,
@@ -1309,11 +1339,25 @@ function variant(b, sec, kind) {
   if (sec === "chorus") {
     L = Object.fromEntries(Object.entries(L).map(([k, p]) => [k, BACKBEAT.has(k) || k === "kick" ? p.replace(/x/g, "X") : p]));
     if (!L.tamb) L.tamb = per === 4 ? "....x.......x..." : "...x.....x..";
-    if (!L.shk) L.shk = rep_(per === 4 ? "xo" : "xoo", n);
-    if (L.hat && !L.ohat) L.ohat = rep_(per === 4 ? "..x." : ".x.", n);
-    if (b.cym && L.hat) { L.ride = L.hat.replace(/o/g, "x"); delete L.hat; delete L.ohat; delete L.shk; }
+    if (!L.shk && !L.ride) L.shk = rep_(per === 4 ? "xo" : "xoo", n);   // a ride already fills the top: no shaker or open hats over it
+    if (L.hat && !L.ohat && !L.ride) L.ohat = rep_(per === 4 ? "..x." : ".x.", n);
+    if (b.cym && L.hat && !L.ride) {     // chorus: the hats move to the ride, eighths only (a ride on every 16th is a wall of wash)
+      L.ride = [...L.hat].map((c, i) => i % 2 || c === "." ? "." : i % 4 ? "x" : "X").join(""); delete L.hat; delete L.ohat; delete L.shk; }
   }
   const fillPair = L.conga || L.tumba ? ["conga","tumba"] : L.doum ? ["tek","doum"] : L.cajonb ? ["cajons","cajonb"] : L.frame ? ["framem","frame"] : L.logl ? ["logh","logl"] : ["tom","toml"];
+  if (kind === "fill" && b.rk && n === 16) {             // rock fills: down the kit, a few shapes so they don't repeat
+    const F = [
+      {snare:"........xx......", tom:"..........xx....", toml:"............xx..", tomf:"..............xX"},
+      {snare:"........x.x.xxxX"},
+      {snare:"........x.......", tom:"..........x.....", toml:"............x...", tomf:"..............xX"},
+      {snare:"....x.x.xxxx....", tom:"............xx..", tomf:"..............xX"}][Math.floor(Math.random() * 4)];
+    const cut = F.snare.indexOf("x");
+    for (const k in L) if (k !== "kick") L[k] = L[k].slice(0, cut) + ".".repeat(n - cut);
+    if (L.kick) L.kick = L.kick.slice(0, cut) + ".".repeat(n - cut - 1) + "X";
+    const sn = ["snare","gsnare"].find(k => b.lanes[k]) || "snare";
+    for (const [k, p] of Object.entries(F)) L[k === "snare" ? sn : k] = p;
+    return L;
+  }
   if (kind === "fill") {
     const h = n / 2;
     for (const k in L) if (!["kick","k808","shk"].includes(k)) L[k] = L[k].slice(0, h) + ".".repeat(n - h);
@@ -1391,12 +1435,18 @@ function drumHit(name, at, vel) {
   if (OUT && S.midiSend?.drums !== false) { OUT.send([0x99, I.gm, Math.max(1, Math.round(vel * 127))], midiTs(at)); OUT.send([0x89, I.gm, 0], midiTs(at + .08)); }
   if (!S.local) return;
   const ctx = A.ctx, g = ctx.createGain(); g.gain.value = I.g * vel;
-  if (I.p) { const p = ctx.createStereoPanner(); p.pan.value = I.p; g.connect(p); p.connect(A.drumBus); } else g.connect(A.drumBus);
+  const cym = CYMS.has(I.s?.[0] ?? I.s), bus = cym ? A.cymBus : A.drumBus;
+  if (I.p) { const p = ctx.createStereoPanner(); p.pan.value = I.p; g.connect(p); p.connect(bus); } else g.connect(bus);
   if (I.syn) return synthDrum(I.syn, at, g);
   const list = [].concat(I.s); I.k = ((I.k || 0) + 1) % list.length;
   const smp = D.buf[list[I.k]]; if (!smp) return;
   const src = ctx.createBufferSource(); src.buffer = smp.b;
-  let rate = (I.r || 1) * (1 + (Math.random() - .5) * .025);
+  let rate = (I.r || 1) * (cym ? 1 : 1 + (Math.random() - .5) * .025);   // cymbals keep one pitch: detuned overlapping tails flange
+  if (cym) {                            // a re-struck cymbal damps what's still ringing, so tails don't pile up into a wash
+    if (list[I.k] === "ride2") g.gain.value *= 1.9;                         // the second ride take was recorded quieter
+    const prev = D.cym?.[name]; if (prev) prev.gain.setTargetAtTime(prev.gain.value * .4, at, .03);
+    (D.cym ||= {})[name] = g;
+  }
   if (I.tune && S.root != null) rate *= Math.pow(2, (((S.root + 6) % 12) - 6) / 12);   // follow the chord root
   src.playbackRate.value = rate; src.connect(g); src.start(at, smp.off);
   if (I.gate) {                                       // 80s gated reverb: big room, slammed shut
@@ -1407,6 +1457,7 @@ function drumHit(name, at, vel) {
   if (name === "hat" && D.ohat) { D.ohat.gain.setTargetAtTime(0, at, .012); D.ohat = null; }   // hat chokes open hat
   src.onended = () => g.disconnect();
 }
+const CYMS = new Set(["crash", "ride", "splash"]);
 let NOISE = null;
 function synthDrum(kind, at, dst) {
   if (kind === "scr" || kind === "chirp") return scratch(at, dst, kind);
@@ -1414,14 +1465,15 @@ function synthDrum(kind, at, dst) {
   if (kind === "kick") {
     // a fast pitch drop (the punch) into a steady low body, a short felt-beater thump, gently saturated and low-passed:
     // the old long 165→47 Hz sweep sounded like a plastic bucket
-    const lpf = ctx.createBiquadFilter(); lpf.type = "lowpass"; lpf.frequency.value = 3200; lpf.Q.value = .5; lpf.connect(dst);
+    const lpf = ctx.createBiquadFilter(), hpf = ctx.createBiquadFilter(); lpf.type = "lowpass"; lpf.frequency.value = 3200; lpf.Q.value = .5;
+    hpf.type = "highpass"; hpf.frequency.value = 38; hpf.Q.value = .7; lpf.connect(hpf); hpf.connect(dst);       // no sub rumble below the note
     const sat = shaper(ctx, 1.6, lpf);
-    o.frequency.setValueAtTime(118, at); o.frequency.exponentialRampToValueAtTime(56, at + .028); o.frequency.exponentialRampToValueAtTime(48, at + .32);
-    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .0015); g.gain.setTargetAtTime(.55, at + .02, .05); g.gain.setTargetAtTime(0, at + .12, .1);
+    o.frequency.setValueAtTime(118, at); o.frequency.exponentialRampToValueAtTime(58, at + .026); o.frequency.exponentialRampToValueAtTime(52, at + .2);
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .0015); g.gain.setTargetAtTime(.42, at + .018, .035); g.gain.setTargetAtTime(0, at + .07, .065);   // tighter tail: punch, not boom
     g.connect(sat); o.start(at); o.stop(at + .7);
     const h = ctx.createOscillator(), hg = ctx.createGain(); h.type = "triangle";            // a little upper body so it reads on small speakers
     h.frequency.setValueAtTime(240, at); h.frequency.exponentialRampToValueAtTime(110, at + .03);
-    hg.gain.setValueAtTime(.25, at); hg.gain.exponentialRampToValueAtTime(.001, at + .06); h.connect(hg); hg.connect(sat); h.start(at); h.stop(at + .07);
+    hg.gain.setValueAtTime(.32, at); hg.gain.exponentialRampToValueAtTime(.001, at + .06); h.connect(hg); hg.connect(sat); h.start(at); h.stop(at + .07);
     if (!NOISE) { NOISE = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = NOISE.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
     const n = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain(); n.buffer = NOISE;   // beater: a soft filtered tick, not a square-wave click
     nf.type = "bandpass"; nf.frequency.value = 3500; nf.Q.value = .8; ng.gain.setValueAtTime(.18, at); ng.gain.exponentialRampToValueAtTime(.001, at + .012);
@@ -1504,7 +1556,7 @@ function setDrumFx(room, phase) {
   if (A) { const t = A.ctx.currentTime; A.roomMix(S.drumRoom, t); A.phWet.gain.setTargetAtTime(S.drumPhase * .75, t, .05); A.dDry.gain.setTargetAtTime(1 - S.drumPhase * .4, t, .05); }
   $("droom").value = Math.round(S.drumRoom * 100); $("dphase").value = Math.round(S.drumPhase * 100); mkSync(); save();
 }
-function setDrumLvl(x) { S.drumLvl = Math.max(0, Math.min(1.5, x)); if (A) A.drumBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); $("dlvl").value = Math.round(S.drumLvl * 100); save(); }
+function setDrumLvl(x) { S.drumLvl = Math.max(0, Math.min(1.5, x)); if (A) { A.drumBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); A.cymBus.gain.setTargetAtTime(S.drumLvl, A.ctx.currentTime, .03); } $("dlvl").value = Math.round(S.drumLvl * 100); save(); }
 // low keys (when enabled and bass isn't manual): C3–B3 start beats 1–12, the octave below plays single drums
 function drumKey(n, vel) {
   ensureStart();
@@ -1580,7 +1632,7 @@ function setLane(name, pat) {
   else ed[name] = pat;
   S.beatEdits[b.name] = ed; if (D.on) D.lanes = variant(beat(), D.sec, D.kind); D.shown = null; save(); render();
 }
-{ const groups = [["kit", ["kick","snare","gsnare","clap","rim","hat","ohat","crash","splash","ride","tom","toml","k808"]], ["percussion", ["shk","tamb","cowbell","clave","wood","agogoh","agogol","conga","tumba","quinto","slap","bongoh","bongol"]],
+{ const groups = [["kit", ["kick","snare","gsnare","clap","rim","hat","ohat","crash","splash","ride","tom","toml","tomf","k808"]], ["percussion", ["shk","tamb","cowbell","clave","wood","agogoh","agogol","conga","tumba","quinto","slap","bongoh","bongol"]],
                   ["world", ["doum","tek","ka","frame","framem","cajonb","cajons","logh","logl"]], ["turntable", ["scr","chirp"]]];
   $("daddlane").innerHTML = `<option value="">+ lane</option>` + groups.map(([g, ns]) => `<optgroup label="${g}">` + ns.filter(n => DI[n]).map(n => `<option value="${n}">${DI[n].n}</option>`).join("") + `</optgroup>`).join("");
   $("daddlane").onchange = e => { const n = e.target.value; e.target.value = ""; e.target.blur(); if (!n || beat().lanes[n]?.replace(/\./g, "")) return;
@@ -1762,7 +1814,7 @@ const S = {
   history: [],
   beat: 0, drumLvl: .8, beatEdits: {}, myBeats: [], lowDrums: false,   // drums
   stick: false, jarp: null, jwide: false,                 // joystick: bend (false) or arp (true)
-  cheat: false, eq: null, kit: "standard", padOver: {}, knobMode: "absolute", swing: 0, human: .2, leadSound: 0, midiSend: {chords:true, bass:true, lead:true, drums:true}, leslie: false, lesFast: false,
+  cheat: false, eq: null, kit: "standard", padOver: {}, knobMode: "absolute", bassMove: "root", swing: 0, human: .2, leadSound: 0, midiSend: {chords:true, bass:true, lead:true, drums:true}, leslie: false, lesFast: false,
   velCurve: 1,                                            // 0 light · 1 normal · 2 linear · 3 full (every note at 127)                                           // chord numbers (I ii iii…) on the keys
   split: false,                                           // keys split: below C4 = chords (key lock), C4 up = lead
   lead: false,                                            // keys play a gliding mono lead instead of chords
@@ -1806,8 +1858,12 @@ function refresh(retrigger) {
   const t = Math.max(A.ctx.currentTime + .005, atOverride ?? 0);
 
   const bn = bassNote(S.root), autoBass = S.bass && !S.bassManual;
-  if (autoBass && (retrigger || !S.bassVoice || S.bassVoice.note !== bn)) {
+  const moving = !!BASS_MOVES[S.bassMove];
+  if (autoBass && (retrigger || (moving ? (!BM || BM.gone || BM.key !== chordKey()) : (!S.bassVoice || S.bassVoice.note !== bn)))) {
     stopVoice(S.bassVoice, t, .06); S.bassVoice = startVoice(bn, t, S.vel, "b:" + BASSES[S.bassSound]);
+    if (BM && BM.key && BM.key !== chordKey()) WALK[BM.key] = {root: bn, bars: Math.max(1, Math.round((t - BM.at) / (240 / S.bpm)))};
+    BM = BASS_MOVES[S.bassMove] ? {root: bn, at: t, next: t + .01, key: chordKey(), bars: 0} : null;
+    if (BM && BM_GATE[S.bassMove]) { const pat = bassPat(); stopVoice(S.bassVoice, t + bassUnit(pat.length) * bassHold(pat, 0) * BM_GATE[S.bassMove], .05); }
   } else if (!autoBass && S.bassVoice) { stopVoice(S.bassVoice, t); S.bassVoice = null; }
 
   const pm = perf();
@@ -1834,10 +1890,65 @@ function refresh(retrigger) {
   }
   render();
 }
+// bass movement scheduler: the pattern follows the bar (beat 3 gets the fifth wherever the chord changed),
+// notes are detached (gated) so eighths bounce instead of droning, and downbeats are accented
+let BM = null;
+const WALK = {};                        // chord → {root of the chord that followed, bars it lasted}
+const chordKey = () => S.root + ":" + S.q;
+function walkTarget() {
+  const w = BM && WALK[BM.key]; if (!w) return null;
+  return BM.bars + 1 >= w.bars ? w.root : BM.root;                        // last bar of the chord: head for the next one
+}
+const BM_GATE = {"8ths":.55, pump:.75, "dotted 8th":.7, gallop:.6, "four floor":.5, offbeat:.45, bossa:.9, boogie:.8, motown:.8, reggae:.55, groove:.6};
+// patterns are 8 steps (eighths) or 16 (sixteenths); u = one step in seconds
+const bassPat = () => BASS_MOVES[S.bassMove].split(" ");
+const bassUnit = N => 240 / S.bpm / N;
+const bassHold = (pat, n) => { let h = 1; while (pat[(n + h) % pat.length] === "-" && h < pat.length) h++; return h; };
+function bassSlot(t, N) {             // which step of the bar a time falls on, and that step's start time
+  const e = bassUnit(N), m = 16 / N;
+  if (D.on && A) { const sd = stepDur(beat()), k = D.i + Math.round((t - D.next) / sd), ke = Math.ceil(k / m) * m;
+    return {n: (((ke / m) % N) + N) % N, at: D.next + (ke - D.i) * sd}; }
+  const k = Math.ceil((t - BM.at) / e - 1e-3); return {n: ((k % N) + N) % N, at: BM.at + k * e};
+}
+function bassTone(tok, root) {
+  if (tok === "R") return root; if (tok === "O") return root + 12;
+  const pcs = (S.voicing || []).map(n => ((n - S.root) % 12 + 12) % 12), has = x => pcs.includes(x);
+  if (tok === "3") return root + (has(3) ? 3 : has(4) ? 4 : has(5) ? 5 : 4);
+  if (tok === "5") return root + (has(7) ? 7 : has(6) ? 6 : has(8) ? 8 : 7);
+  if (tok === "6") return root + 9;
+  if (tok === "A") {                    // approach: a half step into where the line goes next
+    const tg = walkTarget(), fifth = root + 7;
+    if (tg == null || tg === root) return root + 9;                       // staying put: the sixth, back to the root
+    let T = tg; while (T < root - 5) T += 12; while (T > root + 7) T -= 12;  // nearest copy of the next root
+    return T >= fifth ? T + 1 : T > root ? T - 1 : T + 1;                // from above if it's up past the fifth, else from below
+  }
+  if (tok === "7") return root + (has(11) ? 11 : 10);
+  return root;
+}
+setInterval(() => {
+  if (!A || !BM || BM.gone || !S.active || !S.bass || S.bassManual || !BASS_MOVES[S.bassMove]) return;
+  const pat = bassPat(), N = pat.length, now = A.ctx.currentTime, e = bassUnit(N), q = N / 4;
+  for (let guard = 0; guard < 16; guard++) {
+    const sl = bassSlot(BM.next, N); if (sl.at > now + (sl.n === 0 ? .03 : .1)) break;   // downbeats wait till the last moment, in case the chord changes on the beat
+    const t = Math.max(sl.at, now), tok = pat[sl.n];
+    BM.next = sl.at + e * .5;
+    if (sl.n === 0 && t - BM.at > e) BM.bars++;
+    if (t - BM.at < Math.min(e, 30 / S.bpm) * .6) continue;                      // the chord's own root just sounded: don't double it
+    if (tok === "-") continue;
+    stopVoice(S.bassVoice, t, .03); S.bassVoice = null;
+    if (tok === ".") continue;
+    const hold = bassHold(pat, sl.n);
+    const acc = sl.n === 0 ? 1 : sl.n === 2 * q ? .9 : sl.n % q === 0 ? .8 : .68;
+    const v = startVoice(bassTone(tok, BM.root), t, Math.min(1, .55 + .45 * S.vel) * acc, "b:" + BASSES[S.bassSound]);
+    S.bassVoice = v; stopVoice(v, t + e * hold * (BM_GATE[S.bassMove] || .92), .05);
+  }
+}, 25);
+function setBassMove(m) { S.bassMove = m; save(); $("bassmove").value = m; flash(BMOVE_HELP[m]);
+  if (S.active && S.bass && !S.bassManual && A) { const t = A.ctx.currentTime; BM = BASS_MOVES[m] ? {root: bassNote(S.root), at: t - 1, next: t + .01} : null; if (!BM) refresh(false); } }
 function silence() {
   if (A) { const t = Math.max(A.ctx.currentTime, atOverride ?? 0); for (const v of S.playing.values()) stopVoice(v, t); stopVoice(S.bassVoice, t); }
   S.seq.next = 0;
-  S.playing.clear(); S.bassVoice = null; S.active = false;
+  S.playing.clear(); S.bassVoice = null; S.active = false; if (BM) BM = {key: BM.key, at: BM.at, root: BM.root, gone: true};
 }
 
 // pattern / arp scheduler (lookahead, tempo-synced)
@@ -2292,7 +2403,7 @@ async function initMidi() {
 }
 
 /* ───────────── saved settings ───────────── */
-const SAVE_KEYS = ["lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","kbPos","padDrums","favBeats","favOnly","vol","bassLvl","vinyl","chordLvl","loopLvl","drumRoom","drumPhase","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode"];
+const SAVE_KEYS = ["lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","kbPos","padDrums","favBeats","favOnly","vol","bassLvl","vinyl","chordLvl","loopLvl","drumRoom","drumPhase","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode","bassMove"];
 let saveT;
 function save() {
   if (demo) return;
@@ -2494,7 +2605,7 @@ function render() { queueMicrotask(explainModes);
   $("padmode").textContent = S.padDrums ? "pads: drums" : "pads: chords"; $("padmode").classList.toggle("on", S.padDrums);
   if (!KITS[S.kit]) S.kit = "standard";
   const drumView = S.padDrums || padLayer === "prog";
-  $("basspick").hidden = drumView; $("kitpick").hidden = !drumView; $("kitpick").value = S.kit;
+  $("basspick").hidden = drumView; $("bassmove").hidden = drumView; $("kitpick").hidden = !drumView; $("kitpick").value = S.kit;
   $("pads").classList.toggle("drumpads", S.padDrums);
   PADS.forEach((p, i) => {
     const el = $("pad" + i);
@@ -2647,7 +2758,7 @@ const DEMO = [
    seq:[["@drums dembow",0],["@pop fn5|Hold the bass pad (bank B) + turn knob 1 · 11 basses: buzz, reese, 808…",0],
         ...BASSES.flatMap((b, i) => [["@bass " + i, 0], [["A min m7","D maj m7","G maj M7","C maj M7"][i % 4], 1.2]])]},
   {cap:"drums · song sections", knobs:{sound:"vintage", strum:14, bright:75, release:55, space:50}, spread:1,
-   seq:[["@drums rainmaker",0],["@pop dsel|27 beats, world meets modern, or build your own. Low keys or CC pads drive them.",0],["D min m7 9",2.4],["Bb maj M7",2.4],
+   seq:[["@drums rainmaker",0],["@pop dsel|28 beats, world meets modern, or build your own. Low keys or CC pads drive them.",0],["D min m7 9",2.4],["Bb maj M7",2.4],
         ["@sec chorus",0],["@pop dschorus|Chorus: busier, louder backbeat, tambourine",0],["F maj M7 9",2.4],["C sus m7",2.4],
         ["@fill",0],["@pop dsfill|Fill: one bar on the beat's own drums, then back",0],["D min m7 9",2.4],["Bb maj M7",2.4],
         ["@sec break",0],["@pop dsbreak|Break: kick and snare drop out",0],["G min m7",2.4],["A sus m7",2.4],
@@ -2715,7 +2826,7 @@ const SONG_FX = {
   "bristol rain":{room:.45, phase:.15, human:.35, lead:"flute"}, "lagos night":{room:.2, human:.3, swing:.05}, "soweto sunday":{room:.3, swing:.1, human:.25, bassLvl:1.3},
   "rainmaker":{room:.4, human:.3}, "ipanema blue":{room:.3, human:.45, swing:.1}, "night trap":{room:.15, bassLvl:1.7, human:.1},
   "dusty tape":{room:.2, human:.5, swing:.2}, "perreo":{room:.1, bassLvl:1.3}, "accra sunshine":{human:.35, room:.25},
-  "havana":{room:.3, human:.45, leslie:true}, "desert road":{room:.55, phase:.25, human:.3}, "glass houses":{room:.45, phase:.3, human:.25},
+  "havana":{room:.3, human:.45, leslie:true}, "desert road":{room:.55, phase:.25, human:.3}, "glass houses":{room:.4, phase:.2, human:.25},
   "ride out":{room:.45, human:.25, lead:"electric"}, "sub drop":{room:.3, phase:.2, bassLvl:1.9, human:.05, lead:"acid"}, "80s & 90s mixtape":{room:.35, human:.25}, "producers' mixtape":{room:.3, human:.3},
   "winter medley":{room:.4, human:.3, lead:"whistle"}};
 const SONGS = [
@@ -2737,7 +2848,7 @@ const SONGS = [
    v:"DM9 DM9 E9 E9", c:"Em7 A7 DM9 Bm7", ck:{sound:"glass"}},
   {name:"night trap", genre:"trap", beat:"trap", bpm:140, bass:"808", spread:1,
    knobs:{sound:"bell", strum:0, perform:"up2", rate:"1/16", voicing:70, bright:80, release:40, space:60},
-   v:"Cm9:2 AbM9:2", c:"EbM9 Bb Cm9 Gm7", ck:{perform:"random", rate:"1/16T"}},
+   v:"Cm9:2 AbM9:2", c:"EbM9 Bb Cm9 Gm7", ck:{perform:"random", rate:"1/16"}},
   {name:"dusty tape", genre:"boom bap", beat:"boom bap", bpm:88, bass:"sub", spread:0,
    knobs:{sound:"vintage", strum:40, perform:"slop", voicing:58, bright:60, release:65, space:35},
    v:"Fm9 Bb9 EbM9 Cm7", c:"DbM9 C7sus Fm9 AbM7", ck:{sound:"keys"}},
@@ -2750,12 +2861,12 @@ const SONGS = [
   {name:"havana", genre:"salsa", beat:"tumbao", bpm:104, bass:"fm", spread:0,
    knobs:{sound:"grand", strum:0, perform:"p3", rate:"1/16", voicing:64, bright:78, release:35, space:35},
    v:"Cm7 F7 BbM7 EbM7", c:"Am7b5 D7 Gm7 Gm7", ck:{sound:"organ"}},
-  {name:"glass houses", genre:"art rock", beat:"half-time", bpm:84, bass:"fm", spread:1,
+  {name:"glass houses", genre:"art rock", beat:"art rock", bpm:84, bass:"fm", spread:1,
    knobs:{sound:"glass", strum:0, perform:"updown", rate:"1/16", voicing:70, bright:78, release:55, space:65},
    v:"Am9 FM7 Fm6 E7sus", c:"CM7 G BbM7 F", ck:{sound:"choir", perform:"up2", rate:"1/16"},
    extra:[   // three turns in the style of different Radiohead eras (progressions and textures, no melodies)
      {sec:"break", cap:"after Kid A · electric piano, stuck in a loop", chords:"CM7 DbM7 Ebadd9 Fm9 CM7 DbM7 Ebadd9 Fm9", into:"fill", k:{sound:"keys", perform:"block", strum:0, voicing:60, bright:58, release:70, space:80}},
-     {sec:"verse", cap:"after In Rainbows · ping-pong arps, a little swing", chords:"Am7 FM7 C G6 Am7 FM7 C Esus", k:{sound:"pluck", perform:"pong", rate:"1/8T", voicing:66, bright:80, release:45, space:60}},
+     {sec:"verse", cap:"after In Rainbows · rolling ping-pong arps", chords:"Am7 FM7 C G6 Am7 FM7 C Esus", k:{sound:"pluck", perform:"pong", rate:"1/8", voicing:66, bright:80, release:45, space:60}},
      {sec:"chorus", cap:"after OK Computer · chiming, falling, huge", chords:"Am Em7 G6 Dsus Am Em7 FM7 E7sus", into:"build", k:{sound:"poly", perform:"harp", strum:40, voicing:68, bright:84, release:80, space:85}},
    ]},
   {name:"desert road", genre:"arabic", beat:"maqsum", bpm:100, bass:"moog", spread:1,
@@ -2797,7 +2908,7 @@ SONGS.push({name:"producers' mixtape", genre:"psych-pop, lo-fi, neo-soul, city p
   {cap:"after Disclosure · UK garage shuffle", beat:"house", bpm:128, bass:"reese", room:.2, human:.1, swing:.35, chords:"Am9 Am9 FM9 FM9 Dm9 Dm9 Em7 Em7", knobs:{sound:"organ", strum:0, perform:"p2", rate:"1/8", voicing:64, bright:72, release:25, space:40}},
   {cap:"after Fred again.. · emotive house, piano ping-pong", beat:"house", bpm:130, bass:"sub", room:.4, human:.1, chords:"DbM7 Ab Fm7 Eb DbM7 Ab Fm7 Eb", knobs:{sound:"grand", strum:0, perform:"pong", rate:"1/8", voicing:68, bright:78, release:55, space:70}},
   {cap:"after Khruangbin · dusty psych-funk", beat:"rock", bpm:98, bass:"round", room:.35, human:.45, swing:.08, vinyl:.3, chords:"Am7 Am7 Dm7 Dm7 Am7 Am7 E7 E7", knobs:{sound:"organ", strum:0, perform:"p1", rate:"1/8", voicing:60, bright:58, release:30, space:55}},
-  {cap:"after Jacob Collier · harmony nerd finale", beat:"half-time", bpm:76, bass:"sub", room:.55, human:.25, chords:"DbM7 C7 Fm9 Bbm9 EbM9 AbM7 Gdim C7sus:2", knobs:{sound:"choir", strum:25, perform:"block", voicing:66, bright:70, release:90, space:85}},
+  {cap:"after Jacob Collier · harmony nerd finale", beat:"lo-fi", bpm:76, bass:"sub", room:.55, human:.25, chords:"DbM7 C7 Fm9 Bbm9 EbM9 AbM7 Gdim C7sus:2", knobs:{sound:"choir", strum:25, perform:"block", voicing:66, bright:70, release:90, space:85}},
 ]});
 // medleys: a list of segments, each with its own beat, sound, chords and lead line (public-domain carols)
 SONGS.push({name:"winter medley", genre:"christmas · jingle bells, deck the halls, joy to the world", beat:"highlife", bpm:116, bass:"round", spread:1,
@@ -2994,7 +3105,7 @@ async function playSong(song) {
 }
 const setKnobBy = (n, v) => setKnob(KI(n), typeof v !== "string" ? v : n === "sound" ? soundValue(v) : n === "perform" ? perfValue(v) : divValue(v));
 // demos run on factory settings; everything you had comes back when the demo closes
-const DEMO_FRESH = ["leslie","swing","human","drumRoom","drumPhase","vinyl","chordLvl","bassLvl","loopLvl","drumLvl","leadSound","padDrums","lowDrums","lock","latch","spread","bass","bassManual","split","lead","stick","drift","fx","beatEdits"];
+const DEMO_FRESH = ["bassMove","leslie","swing","human","drumRoom","drumPhase","vinyl","chordLvl","bassLvl","loopLvl","drumLvl","leadSound","padDrums","lowDrums","lock","latch","spread","bass","bassManual","split","lead","stick","drift","fx","beatEdits"];
 function applyLevels() { setDrumFx(S.drumRoom, S.drumPhase); setGroove(S.swing, S.human); setVinyl(S.vinyl); setChordLvl(S.chordLvl); setBassLvl(S.bassLvl); setLoopLvl(S.loopLvl); setDrumLvl(S.drumLvl); }
 function demoBegin(bpm) {
   ensureStart();
@@ -3093,7 +3204,7 @@ const TUT = [
   {t:"Click 'stick: bend' (top) to make it 'stick: arp', then hold a chord and push the joystick.", x:"Up = arp up, down = arp down (left/right too); further = faster. Arrow keys work too.", hl:["stickbtn"],
    ok:"Let go and the arp stops.", done:e => e === "stick"},
   {t:"Hold the tap pad (bank B) for a second.", x:"Drums start. Hold tap + turn knob 1 to change beat, knob 2 for level. Or Enter / M.", hl:["fn7","drums"],
-   ok:"27 beats. Click the grid to edit one, or clear it and save your own.", done:e => e === "drums"},
+   ok:"28 beats. Click the grid to edit one, or clear it and save your own.", done:e => e === "drums"},
   {t:"That's the whole instrument.", x:"Hit ▶ demo to hear it show off.", hl:["demobtn"], end:true},
 ];
 let tut = null;
@@ -3283,7 +3394,7 @@ function applyMix() {
   if (!A) return; const t = A.ctx.currentTime, solo = Object.values(MS).some(c => c.s);
   const on = id => !MS[id].m && (!solo || MS[id].s) ? 1 : 0;
   A.chordBus.gain.setTargetAtTime(S.chordLvl * on("clvl"), t, .03); A.bassBus.gain.setTargetAtTime(S.bassLvl * on("bvol"), t, .03);
-  A.drumBus.gain.setTargetAtTime(S.drumLvl * on("dlvl"), t, .03); A.loopOut.gain.setTargetAtTime(S.loopLvl * on("llvl"), t, .03);
+  A.drumBus.gain.setTargetAtTime(S.drumLvl * on("dlvl"), t, .03); A.cymBus.gain.setTargetAtTime(S.drumLvl * on("dlvl"), t, .03); A.loopOut.gain.setTargetAtTime(S.loopLvl * on("llvl"), t, .03);
   A.vinylG.gain.setTargetAtTime(on("fxvinyl"), t, .1);
   for (const id in MS) { const l = $(id).closest("label"); l.classList.toggle("muted", !on(id)); l.querySelectorAll(".ms button").forEach(b => b.classList.toggle("on", !!MS[id][b.dataset.k])); }
 }
@@ -3579,11 +3690,14 @@ renderKnobMode();
 $("ctrlpick").innerHTML = `<option value="auto">controller: auto</option>` + Object.keys(CONTROLLERS).map(k => `<option>${k}</option>`).join("");
 $("ctrlpick").value = localStorage.getItem("petal.ctrl") || "auto";
 $("ctrlpick").onchange = e => { setController(e.target.value); e.target.blur(); };
+if (!BASS_MOVES.hasOwnProperty(S.bassMove)) S.bassMove = "root";
+$("bassmove").innerHTML = Object.keys(BASS_MOVES).map(k => `<option value="${k}">bass movement: ${k}</option>`).join(""); $("bassmove").value = S.bassMove;
+$("bassmove").onchange = e => { setBassMove(e.target.value); e.target.blur(); };
 $("kitpick").innerHTML = Object.keys(KITS).map(k => `<option value="${k}">kit: ${k}</option>`).join("");
 $("kitpick").onchange = e => { setKit(e.target.value); e.target.blur(); };
 // pick one pad's drum: right-click or long-press a pad in drum mode
 { const menu = document.createElement("div"); menu.id = "drummenu"; menu.hidden = true; document.body.appendChild(menu);
-  const groups = [["kit", ["kick","snare","gsnare","clap","rim","hat","ohat","crash","splash","ride","tom","toml","k808"]], ["percussion", ["shk","tamb","cowbell","clave","wood","agogoh","agogol","conga","tumba","quinto","slap","bongoh","bongol"]],
+  const groups = [["kit", ["kick","snare","gsnare","clap","rim","hat","ohat","crash","splash","ride","tom","toml","tomf","k808"]], ["percussion", ["shk","tamb","cowbell","clave","wood","agogoh","agogol","conga","tumba","quinto","slap","bongoh","bongol"]],
                   ["world", ["doum","tek","ka","frame","framem","cajonb","cajons","logh","logl"]], ["turntable", ["scr","chirp"]]];
   const open = (i, x, y) => { const cur = padKit()[i];
     menu.innerHTML = `<b>pad ${i + 1}</b>` + groups.map(([g, ns]) => `<b>${g}</b>` + ns.filter(n => DI[n]).map(n => `<button data-n="${n}" class="${n === cur ? "on" : ""}">${DI[n].n}</button>`).join("")).join("");
