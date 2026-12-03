@@ -4,44 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>petal · chord machine</title>
-<meta name="description" content="Play rich, voice-led chords with one finger. A free browser chord machine for MIDI keyboards like the AKAI MPK mini, or touch on iPad: 41 sounds, 16 scales, arps, bass lines, 37 drum beats in 7 meters, a song arranger, a looper and demo songs. Works offline. No install.">
-<link rel="canonical" href="https://petal.space.fast/">
+<meta name="description" content="Play rich, voice-led chords with two fingers. A free browser chord machine for MIDI keyboards like the AKAI MPK mini, or touch on iPad: 42 sounds, 16 scales, arps, bass lines, 40 drum beats in 7 meters, a song arranger, a looper and demo songs. Works offline. No install.">
+<link rel="canonical" href="https://petal.space.fast/app/">
 <meta name="theme-color" content="#5b4637">
-<link rel="preload" href="fonts/spacemono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/spacemono-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/spacemono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/spacemono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="color-scheme" content="light">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="petal">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="petal">
 <meta property="og:title" content="petal · chord machine">
-<meta property="og:description" content="Rich, voice-led chords with one finger, from any MIDI keyboard or an iPad. 41 sounds, bass lines, 37 drum beats, a song arranger, a looper and demo songs. Free, in your browser.">
-<meta property="og:url" content="https://petal.space.fast/">
+<meta property="og:description" content="Rich, voice-led chords with two fingers, from any MIDI keyboard or an iPad. 42 sounds, bass lines, 40 drum beats, a song arranger, a looper and demo songs. Free, in your browser.">
+<meta property="og:url" content="https://petal.space.fast/app/">
 <meta property="og:image" content="https://petal.space.fast/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="petal playing a chord in C major with key lock and drums">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="petal · chord machine">
-<meta name="twitter:description" content="Rich, voice-led chords with one finger, from any MIDI keyboard or an iPad. Drums, bass lines, a song arranger and a looper.">
+<meta name="twitter:description" content="Rich, voice-led chords with two fingers, from any MIDI keyboard or an iPad. Drums, bass lines, a song arranger and a looper.">
 <meta name="twitter:image" content="https://petal.space.fast/og.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"petal","alternateName":"petal chord machine",
- "url":"https://petal.space.fast/","image":"https://petal.space.fast/og.png",
- "description":"A browser chord machine for MIDI keyboards and iPad touch: chord pads, key lock with 16 scales, automatic voice leading, strum, harp, arpeggiator, rhythm patterns, chord effects, a drum machine with 37 world and modern beats in 7 meters, a song arranger, a looper with 10 slots, 41 chord sounds, 18 bass tones, lead sounds, MIDI out with clock, and offline use.",
+ "url":"https://petal.space.fast/app/","image":"https://petal.space.fast/og.png",
+ "description":"A browser chord machine for MIDI keyboards and iPad touch: chord pads, key lock with 16 scales, automatic voice leading, strum, harp, arpeggiator, rhythm patterns, chord effects, a drum machine with 40 world and modern beats in 7 meters, a song arranger, a looper with 10 slots, 41 chord sounds, 18 bass tones, lead sounds, MIDI out with clock, and offline use.",
  "applicationCategory":"MultimediaApplication","applicationSubCategory":"Music","operatingSystem":"Any",
  "browserRequirements":"Requires Web Audio; a MIDI keyboard needs Web MIDI (Chrome or Edge)",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
  "author":{"@type":"Person","name":"Chad Worthman"}}
 </script>
 <style>
-  @font-face{font-family:"Space Mono";src:url(fonts/spacemono-400.woff2) format("woff2");font-weight:400;font-display:block}
-  @font-face{font-family:"Space Mono";src:url(fonts/spacemono-700.woff2) format("woff2");font-weight:700;font-display:block}
-  @font-face{font-family:"Shrikhand";src:url(fonts/shrikhand-400.woff2) format("woff2");font-display:block}
+  @font-face{font-family:"Space Mono";src:url(../fonts/spacemono-400.woff2) format("woff2");font-weight:400;font-display:block}
+  @font-face{font-family:"Space Mono";src:url(../fonts/spacemono-700.woff2) format("woff2");font-weight:700;font-display:block}
+  @font-face{font-family:"Shrikhand";src:url(../fonts/shrikhand-400.woff2) format("woff2");font-display:block}
   :root{
     --wood:#5b4637; --wood2:#4a382c;
     --plate:#f1e7d0; --plate2:#e7dbbf; --rule:#cdbb96; --rule2:#b49f78;
@@ -74,7 +74,7 @@
   .helpwrap{position:relative;display:inline-flex}
   .hgrp{display:inline-flex;gap:6px;align-items:center;padding-left:12px;margin-left:6px;border-left:1px solid rgba(246,234,209,.15)}
   .hgrp:first-child{border-left:0;margin-left:0;padding-left:0}
-  #dtrans{display:inline-flex;gap:4px;margin-left:4px} #dtrans[hidden]{display:none} #dtrans button{min-width:34px;padding-left:8px;padding-right:8px}
+  #demobtn{min-width:98px} #dtrans{display:inline-flex;gap:4px;margin-left:4px} #dtrans[hidden]{display:none} #dtrans button{min-width:34px;padding-left:8px;padding-right:8px} #dtrans button:disabled{opacity:.4;cursor:default}
   #moremenu{position:absolute;top:calc(100% + 6px);right:0;z-index:9;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:9px;background:#efe4cc;box-shadow:0 14px 30px rgba(20,12,6,.45)}
   #moremenu[hidden]{display:none}
   #helpmenu{position:absolute;top:calc(100% + 6px);right:0;z-index:9;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:10px;background:#efe4cc;box-shadow:0 14px 30px rgba(20,12,6,.45);min-width:250px}
@@ -84,7 +84,7 @@
   #mixbtn{padding:1px 7px;font-size:10px;letter-spacing:.04em}
   #mixbtn.on{background:var(--hot);color:#fff}
   #mixpop{position:absolute;top:calc(100% + 8px);right:-20px;z-index:9;padding:12px 14px 10px;border-radius:10px;background:#efe4cc;color:var(--ink);
-          box-shadow:0 14px 30px rgba(20,12,6,.45),0 0 0 1px rgba(0,0,0,.12);display:grid;grid-template-columns:repeat(6,46px);gap:4px 6px;font-size:10.5px;text-transform:none;letter-spacing:0}
+          box-shadow:0 14px 30px rgba(20,12,6,.45),0 0 0 1px rgba(0,0,0,.12);display:grid;grid-template-columns:repeat(7,46px);gap:4px 6px;font-size:10.5px;text-transform:none;letter-spacing:0}
   #mixpop[hidden]{display:none}
   #midimenu{position:absolute;top:calc(100% + 6px);left:0;z-index:9;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:9px;background:#efe4cc;color:var(--ink);
             box-shadow:0 14px 30px rgba(20,12,6,.45);font-size:12px;white-space:nowrap;text-transform:none;letter-spacing:0}
@@ -92,7 +92,7 @@
   #midimenu[hidden]{display:none} #midimenu label{display:flex;gap:8px;align-items:center;cursor:pointer} #midimenu small{color:var(--dim)}
   .kbtools select{font-size:11px;padding:2px 6px;height:auto}
   @media (min-width:761px){
-    #mixpop{grid-template-columns:repeat(6,68px);gap:6px 10px;padding:16px 18px 12px;font-size:12px}
+    #mixpop{grid-template-columns:repeat(7,68px);gap:6px 10px;padding:16px 18px 12px;font-size:12px}
     #mixpop label input{height:200px;width:26px} #mixpop .fm .cm{width:8px} #mixpop .fm .cm b{background-size:100% 200px}
     #mixpop .ms button{width:26px;height:22px;font-size:11px} #mixpop>b{font-size:11px}}
   .banklabel:has(.bassrow){display:flex;align-items:center;gap:10px;white-space:nowrap}
@@ -114,7 +114,7 @@
   #eqcv{width:100%;height:110px;border-radius:7px;cursor:crosshair;touch-action:none}
   /* docked in the wide layout: faders left, EQ right */
   #mixer{padding-top:30px} #mixer[hidden]{display:none}
-  #mixpop.docked{position:static;box-shadow:none;background:none;padding:0;grid-template-columns:repeat(6,minmax(0,1fr)) 1.6fr;gap:4px 6px;align-items:stretch}
+  #mixpop.docked{position:static;box-shadow:none;background:none;padding:0;grid-template-columns:repeat(7,minmax(0,1fr)) 1.6fr;gap:4px 6px;align-items:stretch}
   #mixpop.docked>b,#mixpop.docked>small{display:none}
   #mixpop.docked #eqcv{grid-column:7;grid-row:1;height:100%;min-height:90px}
   #mixpop.docked label{padding:3px 0 2px;gap:2px} #mixpop.docked label input{height:52px;width:22px} #mixpop.docked .fm .cm b{background-size:100% 52px}
@@ -214,7 +214,7 @@
   input[type=range]{accent-color:var(--accent)}
   #fxrow input{flex:1;min-width:50px}
   #fxrow button{padding:3px 8px}
-  #cfxpick{font-size:11px;padding:2px 4px;max-width:104px;flex:none}
+  #cfxpick,#cfxto{font-size:11px;padding:2px 4px;max-width:104px;flex:none} #fxrow #cfxl{flex:2 1 auto;min-width:0} #cfxamt.stk{accent-color:var(--ext)} .knob.stk{background:color-mix(in srgb,var(--ext) 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--ext) 45%,transparent)} #cfxl #cfxamt{min-width:44px}
   #knobgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}
   .knob{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:8px;cursor:ns-resize;user-select:none;touch-action:none}
   .knob:hover{background:rgba(120,80,40,.06)}
@@ -414,6 +414,8 @@
   #pop{position:fixed;z-index:7;max-width:260px;background:var(--glass);color:var(--vfd);font-size:12px;line-height:1.45;padding:9px 12px;border-radius:10px;pointer-events:none;
        box-shadow:0 0 0 2px var(--ext),0 12px 28px rgba(20,12,6,.45);text-shadow:0 0 6px rgba(159,243,207,.35)}
   #pop[hidden]{display:none}
+  #pop.flat{max-width:calc(100vw - 24px);padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #pop.flat::after{display:none}
   #pop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:12px;height:12px;margin-left:-6px;background:var(--glass);transform:rotate(45deg);box-shadow:2px 2px 0 0 var(--ext)}
   #pop.below::after{bottom:auto;top:-7px;box-shadow:-2px -2px 0 0 var(--ext)}
   #pop.show{animation:popin .25s ease-out}
@@ -660,7 +662,7 @@
 </style>
 <style id="themecss">
   /* themes: retro is the base stylesheet above; html.modern + html.theme-mpk / html.theme-studio override it (I cycles, ⋯ menu picks) */
-  @font-face{font-family:"Inter";src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:block}
+  @font-face{font-family:"Inter";src:url(../fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:block}
   html.theme-mpk{
     --bg0:#4a4d52; --wood:#383b3f; --wood2:#2d2f33;
     --plate:#4a4d52; --plate2:#44474c; --rule:#5c6066; --rule2:#6c7077; --ink:#f1f2f4; --dim:#b3b8bf; --faint:#868b93;
@@ -818,7 +820,7 @@
 <script>
 { const t = localStorage.getItem("petal.theme"), h = document.documentElement;   // theme before first paint: no flash of retro
   if (t === "mpk" || t === "studio") { h.classList.add("modern", "theme-" + t);
-    const l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = ""; l.href = "fonts/inter-var.woff2"; document.head.appendChild(l);
+    const l = document.createElement("link"); l.rel = "preload"; l.as = "font"; l.type = "font/woff2"; l.crossOrigin = ""; l.href = "../fonts/inter-var.woff2"; document.head.appendChild(l);
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "mpk" ? "#2d2f33" : "#c9cdd2"; } }
 </script>
 <script>
@@ -843,7 +845,7 @@
   <div id="lkb"></div>
   <div class="lbar" id="lbar1"><button id="ldemo" title="play the demo song">▶</button><select id="lsong" aria-label="demo song"></select></div>
   <div class="lbar" id="lbar2"><button id="ldrum" title="drums on / off">▶</button><button id="ldprev" aria-label="previous beat">‹</button><b id="lbeat"></b><button id="ldnext" aria-label="next beat">›</button><button id="lsmp" title="sampled Rhodes + grand piano (~2 MB)">samples</button></div>
-  <p class="lfoot"><b>pocket petal.</b> The real one, with knobs, looper and beat editor, lives on a computer with a MIDI keyboard (or an iPad). <a href="guide.html">guide</a> · <a href="#" id="phoneok">full version</a></p>
+  <p class="lfoot"><b>pocket petal.</b> The real one, with knobs, looper and beat editor, lives on a computer with a MIDI keyboard (or an iPad). <a href="../guide.html">guide</a> · <a href="#" id="phoneok">full version</a></p>
 </div>
 <button id="liteback" title="back to pocket petal">← pocket</button>
 <button id="start" title="browsers need one click or key press before they make sound (MIDI keys don't count)">🔈 sound on</button>
@@ -882,14 +884,14 @@
     <span id="lastmsg">—</span>
   </div>
   <div class="mvol"><canvas id="meter" width="220" height="16" title="output level"></canvas><div class="vrow">out<input type="range" id="vol" min="0" max="125" aria-label="master volume"><button id="mixbtn" aria-expanded="false" title="mixer">mix</button></div>
-  <div id="mixpop" hidden><b id="mixhead">mixer <small>drag to move</small><button id="mixclose" title="close (Esc)">×</button></b><label title="chords"><span>chords</span><input type="range" id="clvl" min="0" max="150" aria-label="chords level"><output id="clvlo"></output></label><label title="hold the bass pad + knob 2"><span>bass</span><input type="range" id="bvol" min="0" max="300" aria-label="bass level"><output id="bvolo"></output></label><label title="hold tap + knob 2"><span>drums</span><input type="range" id="dlvl" min="0" max="150" aria-label="drums level"><output id="dlvlo"></output></label><label title="looper playback"><span>loop</span><input type="range" id="llvl" min="0" max="150" aria-label="loop level"><output id="llvlo"></output></label><label title="vinyl crackle and pops"><span>vinyl</span><input type="range" id="fxvinyl" min="0" max="100" aria-label="vinyl level"><output id="fxvinylo"></output></label><label title="master"><span>master</span><input type="range" id="vol2" min="0" max="125" aria-label="master level"><output id="vol2o"></output></label><canvas id="eqcv" title="master EQ · drag a dot (left/right = frequency, up/down = boost/cut) · double-click = flat"></canvas><small>double-click a fader or EQ dot to reset</small></div></div>
+  <div id="mixpop" hidden><b id="mixhead">mixer <small>drag to move</small><button id="mixclose" title="close (Esc)">×</button></b><label title="chords"><span>chords</span><input type="range" id="clvl" min="0" max="150" aria-label="chords level"><output id="clvlo"></output></label><label title="lead (keys: lead or split)"><span>lead</span><input type="range" id="ldlvl" min="0" max="150" aria-label="lead level"><output id="ldlvlo"></output></label><label title="hold the bass pad + knob 2"><span>bass</span><input type="range" id="bvol" min="0" max="300" aria-label="bass level"><output id="bvolo"></output></label><label title="hold tap + knob 2"><span>drums</span><input type="range" id="dlvl" min="0" max="150" aria-label="drums level"><output id="dlvlo"></output></label><label title="looper playback"><span>loop</span><input type="range" id="llvl" min="0" max="150" aria-label="loop level"><output id="llvlo"></output></label><label title="vinyl crackle and pops"><span>vinyl</span><input type="range" id="fxvinyl" min="0" max="100" aria-label="vinyl level"><output id="fxvinylo"></output></label><label title="master"><span>master</span><input type="range" id="vol2" min="0" max="125" aria-label="master level"><output id="vol2o"></output></label><canvas id="eqcv" title="master EQ · drag a dot (left/right = frequency, up/down = boost/cut) · double-click = flat"></canvas><small>double-click a fader or EQ dot to reset</small></div></div>
   <div class="hbtns">
-    <span class="hgrp"><button id="hushbtn" title="hush · stop everything now (Esc)">■ hush</button><button id="demobtn">▶ demo</button><span id="dtrans" hidden><button id="drew" title="back to the start">⏮</button><button id="dpause" title="pause (space)">❚❚</button><button id="dstopb" title="stop the demo (Esc)">■</button></span></span>
+    <span class="hgrp"><button id="hushbtn" title="hush · stop everything now (Esc)">■ hush</button><button id="demobtn">▶ demo</button><span id="dtrans"><button id="drew" title="back to the start">⏮</button><button id="dpause" title="pause (space)">❚❚</button><button id="dstopb" title="stop the demo (Esc)">■</button></span></span>
     <span class="hgrp"><button id="stickbtn" title="joystick: pitch bend, or arp (up/right = arp up, down/left = arp down, further = faster)">stick: bend</button><button id="smpbtn" title="sampled Rhodes + grand piano (~2 MB, loaded once)">samples</button></span>
     <span class="hgrp"><select id="midiout" title="send petal's parts to a DAW or synth: chords ch 1, bass ch 2, lead ch 3, drums ch 10 (change them in send ▾)"><option value="">midi out: none</option></select><span class="helpwrap"><button id="midiopt" title="which parts go out over MIDI, on which channels · MIDI clock" hidden>send ▾</button>
       <span id="midimenu" hidden></span></span><button id="localbtn" class="on" title="petal's own sound on/off while sending MIDI" hidden>local</button></span>
     <span class="hgrp"><button id="presetbtn" title="save, load, export and import setups">presets</button><button id="mapbtn" title="how the MPK mini maps to petal">map</button><button id="learnbtn">learn</button><span class="helpwrap"><button id="helpbtn" aria-expanded="false">? help</button>
-      <span id="helpmenu" hidden><button id="tutbtn">tutorial · try it on your controller</button><button id="songtut">first song · build bristol rain by hand</button><a href="guide.html" target="_blank" rel="noopener">guide · every feature ↗</a><button id="helpmap">MPK map · print / PDF</button></span></span>
+      <span id="helpmenu" hidden><button id="tutbtn">tutorial · try it on your controller</button><button id="songtut">first song · build bristol rain by hand</button><a href="../guide.html" target="_blank" rel="noopener">guide · every feature ↗</a><button id="helpmap">MPK map · print / PDF</button></span></span>
       <span class="helpwrap"><button id="morebtn" title="more: save offline · starting point · theme · knobs · controller">⋯</button><span id="moremenu" hidden><button id="offbtn" title="download every sound so petal works with no connection">save offline</button><button id="startbtn" title="save the current settings as your starting point">set start</button><button id="resetbtn" title="tap: back to your starting point · double-tap: factory default">reset</button><button id="themebtn" title="look: retro · mpk · studio (I)">theme: retro</button><button id="knobmode" title="knobs: absolute = the knob's position · relative = each turn nudges the value (no jumps, no dead ends) · set the MPK to match in Akai's editor">knobs: absolute</button><select id="ctrlpick" title="controller: picks the pad notes and knob CCs · auto = by device name · learn fixes anything that doesn't match"></select></span></span></span>
   </div>
 </header>
@@ -926,7 +928,7 @@
       <label title="chorus: a doubled, slowly detuned copy for width and shimmer (kept per sound)">chorus<input type="range" id="fxcho" min="0" max="100"></label>
       <label title="delay: echoes timed to the tempo, a dotted eighth bouncing left ↔ right (kept per sound)">delay<input type="range" id="fxdly" min="0" max="100"></label>
       <label id="fxdriftl" title="drift: analogue wobble, each synth note a little out of tune and wandering (all synth sounds; no effect on recorded keys / grand)">drift<input type="range" id="fxdrift" min="0" max="200"></label>
-      <label id="cfxl"><select id="cfxpick" aria-label="chord effect"></select><input type="range" id="cfxamt" min="0" max="100" aria-label="effect amount"></label>
+      <label id="cfxl"><select id="cfxpick" aria-label="chord effect"></select><input type="range" id="cfxamt" min="0" max="100" aria-label="effect amount"><select id="cfxto" aria-label="effect applies to" title="the effects play on chords, lead or both"><option value="both">both</option><option value="chords">chords</option><option value="lead">lead</option></select></label>
       <button id="fxreset" title="this sound's defaults · chord fx off">↺</button>
     </div>
   </section>
@@ -974,7 +976,7 @@
       · lock <kbd>Z</kbd> (hold + key = set key) · maj/min <kbd>X</kbd> · voicing <kbd>,</kbd><kbd>.</kbd>
       · spread <kbd>V</kbd> · bass <kbd>B</kbd> sound <kbd>N</kbd> · tap tempo <kbd>T</kbd> · theme <kbd>I</kbd> · latch (demo: pause) <kbd>space</kbd>
       · drums <kbd>enter</kbd> beat <kbd>M</kbd> · verse chorus break fill build end <kbd>1</kbd>–<kbd>6</kbd> intro <kbd>7</kbd> verse B <kbd>8</kbd> · song <kbd>9</kbd> vary <kbd>0</kbd> · loop <kbd>C</kbd> undo <kbd>⇧C</kbd> · arp stick <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
-      · pads: drums <kbd>/</kbd> · keys: lead <kbd>`</kbd> · scratch <kbd>\</kbd> chirp <kbd>⇧\</kbd> · <a href="guide.html#keys" target="_blank">all keys ↗</a>
+      · pads: drums <kbd>/</kbd> · keys: lead <kbd>`</kbd> · scratch <kbd>\</kbd> chirp <kbd>⇧\</kbd> · <a href="../guide.html#keys" target="_blank">all keys ↗</a>
     </div>
   </section>
 </main>
@@ -1014,7 +1016,11 @@ const SCALES = Object.fromEntries(MODE_IDS.map(m => [m, MODES[m][1]]));
 // diatonic triad per degree: the pad quality (maj/min/dim/sus) with the most notes in the scale; ties go maj → min → sus → dim.
 // So an augmented or ♭5-major degree falls back to the nearest chord that mostly fits.
 const DIATONIC = Object.fromEntries(MODE_IDS.map(m => { const sc = SCALES[m], has = n => sc.includes(n % 12);
-  return [m, sc.map(r => { let best = "maj", bs = -1; for (const [q, iv] of [["maj",[0,4,7]],["min",[0,3,7]],["sus",[0,5,7]],["dim",[0,3,6]]]) { const s = iv.filter(i => has(r + i)).length; if (s > bs) { bs = s; best = q; } } return best; })]; }));
+  return [m, sc.map((r, d) => {
+    const t = (sc[(d + 2) % 7] - r + 12) % 12, f = (sc[(d + 4) % 7] - r + 12) % 12;      // the scale's own triad (stacked thirds) when it's maj, min or dim:
+    if (f === 7 && (t === 4 || t === 3)) return t === 4 ? "maj" : "min";                 // bhairav's iii and hungarian minor's vii are minor, though a major triad also fits
+    if (t === 3 && f === 6) return "dim";
+    let best = "maj", bs = -1; for (const [q, iv] of [["maj",[0,4,7]],["min",[0,3,7]],["sus",[0,5,7]],["dim",[0,3,6]]]) { const s = iv.filter(i => has(r + i)).length; if (s > bs) { bs = s; best = q; } } return best; })]; }));
 const ROMAN = ["I","II","III","IV","V","VI","VII"];
 
 function chordIntervals(q, ext) {
@@ -1052,7 +1058,24 @@ function chordSuffix(q, ext) {
   if (six && sev) s += "(add6)";
   return s;
 }
-const chordName = (root, q, ext) => NN[root] + chordSuffix(q, ext);
+// spelling: sharps in sharp keys and chords, flats in flat ones. A locked key spells its scale with one of each letter;
+// a demo chord keeps the spelling it was written with (C#m, not D♭m); chord tones follow their root's letter (C♯m = C♯ E G♯)
+const SHARP = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"], FLAT = ["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
+const LET = "CDEFGAB", LPC = [0,2,4,5,7,9,11], DEG = [0,1,1,2,2,3,4,4,4,5,6,6];   // semitones above the root → letters above it
+let SPELL = null;                                                                    // {pc, name}: the demo chord's own root spelling
+function keySpell(tonic, mode) {
+  const sc = SCALES[modeOf(mode)].map(i => (tonic + i) % 12), score = A => new Set(sc.map(p => A[p][0])).size, s = score(SHARP), f = score(FLAT);
+  return s > f ? SHARP : f > s ? FLAT : NN[tonic].includes("♯") ? SHARP : NN[tonic].includes("♭") ? FLAT : NN;
+}
+const rootName = pc => SPELL && SPELL.pc === pc ? SPELL.name : S.lock ? keySpell(S.tonic, S.mode)[pc] : NN[pc];
+const letterName = (L, pc) => { const d = ((pc - LPC[L]) % 12 + 18) % 12 - 6; return d === 0 ? LET[L] : d === 1 ? LET[L] + "♯" : d === -1 ? LET[L] + "♭" : null; };
+function chordNote(n, root = S.root, ivs = chordIntervals(S.q, S.ext)) {             // a voicing note named as a tone of the chord
+  const pc = n % 12, rn = rootName(root), iv = ((pc - root) % 12 + 12) % 12;
+  let nm = ivs.some(i => i % 12 === iv) ? letterName((LET.indexOf(rn[0]) + DEG[iv]) % 7, pc) : null;
+  nm ||= (rn.includes("♭") ? FLAT : rn.includes("♯") ? SHARP : NN)[pc];
+  return nm + (Math.floor(n / 12) - 1 + (nm[0] === "B" && pc === 0 ? -1 : nm[0] === "C" && pc === 11 ? 1 : 0));   // B♯3 sounds as C4, C♭5 as B4
+}
+const chordName = (root, q, ext) => rootName(root) + chordSuffix(q, ext);
 
 function romanFor(root, q, ext, tonic, mode) {
   const sc = SCALES[mode], iv = (root - tonic + 12) % 12;
@@ -1077,7 +1100,7 @@ function snapToKey(pc, tonic, mode) {
 }
 
 // voice leading: try every inversion at a few octaves, pick the one closest to the previous voicing
-const CENTER = 62, LOW = 45, HIGH = 86;
+const CENTER = 62, LOW = 45, HIGH = 86, LOWLIM = {1:52, 2:51, 3:48, 4:46};
 function buildStack(pcs, start) {
   const out = [start];
   for (let i = 1; i < pcs.length; i++) { let n = out[i - 1] + 1; while (n % 12 !== pcs[i]) n++; out.push(n); }
@@ -1099,6 +1122,9 @@ function voiceCost(cand, prev) {
   const lo = Math.min(...cand), hi = Math.max(...cand);
   if (lo < LOW) c += (LOW - lo) * 4;
   if (hi > HIGH) c += (hi - HIGH) * 4;
+  // low interval limits: a 2nd or 3rd low down turns to mud (m2 under E3, M2 under E♭3, m3 under C3, M3 under B♭2)
+  const s = [...cand].sort((a, b) => a - b);
+  for (let i = 0; i + 1 < s.length; i++) { const l = LOWLIM[s[i + 1] - s[i]]; if (l && s[i] < l) c += (l - s[i]) * 1.5 + 2; }
   return c;
 }
 function voice(root, ivs, prev, spread) {
@@ -1108,7 +1134,9 @@ function voice(root, ivs, prev, spread) {
     const order = pcs.slice(r).concat(pcs.slice(0, r));
     for (let oct = 3; oct <= 5; oct++) {
       const cand = applySpread(buildStack(order, oct * 12 + order[0]), spread);
-      const cost = voiceCost(cand, prev);
+      let cost = voiceCost(cand, prev);
+      // a chord with nothing to lead from: keep the top note out of the high register, where it sticks out like a stray note
+      if (!prev?.length && Math.max(...cand) > 71) cost += (Math.max(...cand) - 71) * 1.5;
       if (cost < bestCost) { bestCost = cost; best = cand; }
     }
   }
@@ -1124,7 +1152,8 @@ function shiftVoicing(v, steps) {
   }
   return v.sort((a, b) => a - b);
 }
-const bassNote = root => 40 + ((root - 4 + 12) % 12); // E2..D♯3
+let BASS_LO = 40;                                       // the lowest bass root (E2); a demo can move the range down
+const bassNote = root => BASS_LO + (((root - BASS_LO) % 12) + 12) % 12; // E2..D♯3 by default
 // bass movement: one bar of eighths (or 16 sixteenths) · R root, 3 third, 5 fifth, 6 sixth, 7 seventh, O octave · "-" hold · "." rest
 const BASS_MOVES = {
   root:         null,
@@ -1141,8 +1170,9 @@ const BASS_MOVES = {
   boogie:       "R 3 5 6 7 6 5 3",
   motown:       "R - - 5 O - 5 -",
   reggae:       ". - R - 5 3 R -",
-  groove:       "R - . R O . R 7"};
-const BMOVE_HELP = {"root":"bass movement: root · one long note per chord", "8ths":"bass movement: 8ths · straight eighths on the root (punk, new wave)", "pump":"bass movement: pump · dotted quarters on the root (3 + 3 + 2)", "dotted 8th":"bass movement: dotted 8th · root on dotted eighths (3+3+3+3+2+2 sixteenths)", "gallop":"bass movement: gallop · da, da-da on every beat (an eighth and two sixteenths)", "four floor":"bass movement: four floor · a root on every beat (house, disco)", "offbeat":"bass movement: offbeat · root on the and of every beat (trance, Italo)", "root–5th":"bass movement: root–5th · root, then the fifth halfway through the bar", "bossa":"bass movement: bossa · root, then the fifth pushed ahead of beat 3 (bossa nova)", "arp":"bass movement: arp · root, third, fifth, third", "walk":"bass movement: walk · root, third, fifth, then a step into the next chord (it learns your progression after one pass)", "boogie":"bass movement: boogie · root, 3rd, 5th, 6th, ♭7th and back down (boogie-woogie, rock'n'roll)", "motown":"bass movement: motown · root, fifth, octave pickups (Motown, soul)", "reggae":"bass movement: reggae · skips the one, lands on beat 2 (one drop)", "groove":"bass movement: groove · syncopated root, octave and seventh (funk)"};
+  groove:       "R - . R O . R 7",
+  disco:        "R O R O R O R O"};
+const BMOVE_HELP = {"root":"bass movement: root · one long note per chord", "8ths":"bass movement: 8ths · straight eighths on the root (punk, new wave)", "pump":"bass movement: pump · dotted quarters on the root (3 + 3 + 2)", "dotted 8th":"bass movement: dotted 8th · root on dotted eighths (3+3+3+3+2+2 sixteenths)", "gallop":"bass movement: gallop · da, da-da on every beat (an eighth and two sixteenths)", "four floor":"bass movement: four floor · a root on every beat (house, disco)", "offbeat":"bass movement: offbeat · root on the and of every beat (trance, Italo)", "root–5th":"bass movement: root–5th · root, then the fifth halfway through the bar", "bossa":"bass movement: bossa · root, then the fifth pushed ahead of beat 3 (bossa nova)", "arp":"bass movement: arp · root, third, fifth, third", "walk":"bass movement: walk · root, third, fifth, then a step into the next chord (it learns your progression after one pass)", "boogie":"bass movement: boogie · root, 3rd, 5th, 6th, ♭7th and back down (boogie-woogie, rock'n'roll)", "motown":"bass movement: motown · root, fifth, octave pickups (Motown, soul)", "reggae":"bass movement: reggae · skips the one, lands on beat 2 (one drop)", "groove":"bass movement: groove · syncopated root, octave and seventh (funk)", "disco":"bass movement: disco · root and octave bouncing on the eighths"};
 
 /* ───────────── knobs ───────────── */
 // chord sounds by family; knob 1 sweeps them in this order. Saved settings keep the sound's name (snd);
@@ -1150,7 +1180,7 @@ const BMOVE_HELP = {"root":"bass movement: root · one long note per chord", "8t
 const SOUND_GROUPS = [
   ["keys",    ["keys","vintage","reed","grand","tine","clav","harpsi"]],
   ["mallets", ["bell","celesta","music box","vibes","marimba","kalimba","steel pan"]],
-  ["plucks",  ["pluck","harp","strum","12-string","koto"]],
+  ["plucks",  ["pluck","harp","strum","12-string","koto","harpejji"]],
   ["strings", ["strings","ensemble","cello","pizz"]],
   ["pads",    ["pad","glass","choir","juno","digital","breath"]],
   ["organ · wind", ["organ","combo","pipe","accordion","flute"]],
@@ -1168,7 +1198,8 @@ const DIVS = [["1/4",1],["1/8",.5],["1/8T",1/3],["1/16",.25],["1/16T",1/6],["1/3
 const PATTERNS = {p1:"X..x..x.X..x..x.", p2:"..x...x...x...x.", p3:"X.xx.x.xX.xx.x.x"};
 const perf = () => S.jarp ? S.jarp.dir : PERF[zone(K("perform"), PERF.length)][0];
 const isSeq = id => !["block","slop","harp"].includes(id);
-const stepSec = () => 60 / S.bpm * (S.jarp ? DIVS.find(d => d[0] === S.jarp.div)[1] : DIVS[zone(K("rate"), DIVS.length)][1]);
+// a rate is a note length: 1/8 is half a quarter note. In 6/8 and 12/8 the bpm counts dotted quarters, so a quarter is 2/3 of a beat there
+const stepSec = () => 4 * stepDur(beat()) / meterOf(beat()).s16 * (S.jarp ? DIVS.find(d => d[0] === S.jarp.div)[1] : DIVS[zone(K("rate"), DIVS.length)][1]);
 const perfValue = id => zoneCenter(PERF.findIndex(x => x[0] === id), PERF.length);
 const divValue = d => zoneCenter(DIVS.findIndex(x => x[0] === d), DIVS.length);
 const VSTEPS = 5;
@@ -1206,9 +1237,9 @@ function initAudio() {
   // Each stage is dry + wet; at 0 the wet side is unplugged (sleepFx), so an unused effect costs nothing.
   const phLfo = ctx.createOscillator(), flLfo = ctx.createOscillator(); phLfo.frequency.value = .27; flLfo.frequency.value = .13; phLfo.start(); flLfo.start();
   const cfx = {drive:[], filter:[], phaser:[], flanger:[]};
-  const chordFx = x => {
+  const chordFx = (x, grp) => {
     const st = (k, pIn, pOut, extra = [], o = {}) => { const y = G(), dry = G(1), wet = G(0); x.connect(dry); dry.connect(y); pOut.connect(wet); wet.connect(y);
-      cfx[k].push({dry, wet, pairs:[[x, pIn], ...extra], ...o}); x = y; };
+      cfx[k].push({grp, dry, wet, pairs:[[x, pIn], ...extra], ...o}); x = y; };
     const dIn = G(1), dOut = G(1); st("drive", dIn, dOut, [], {pre:dIn, post:dOut}); dIn.connect(shaper(ctx, 2.5, dOut));
     const lpf = F("lowpass", 18000, .7); st("filter", lpf, lpf, [], {lpf});
     const aps = [0,1,2,3,4,5].map(() => F("allpass", 900, .6)), phD = G(700); aps.reduce((a, b) => (a.connect(b), b));
@@ -1217,7 +1248,8 @@ function initAudio() {
     st("flanger", fd, fd, [[fb, fd], [flLfo, fdD]], {fb});
     return x;
   };
-  const cOut = chordFx(chordBus);
+  // lead has its own channel and its own copy of the fx, then joins the chords for chorus, leslie and the rest
+  const cOut = G(), leadBus = G(); chordFx(chordBus, "chords").connect(cOut); chordFx(leadBus, "lead").connect(cOut);
   // stereo chorus: two modulated delay lines, panned hard L/R
   const merge = ctx.createChannelMerger(2);
   [[0, .31, .017], [1, .43, .023]].forEach(([ch, rate, base]) => {
@@ -1241,7 +1273,7 @@ function initAudio() {
   // gentle tape-style saturation (unity gain for quiet signals)
   const satIn = G(.7), satOut = G(.82), mix = G();
   pre.connect(satIn); satIn.connect(shaper(ctx, 1.6, satOut)); satOut.connect(mix);
-  const cleanBus = G(); chordFx(cleanBus).connect(mix);   // sampled instruments: no chorus, no saturation (but the chord fx)
+  const cleanBus = G(); chordFx(cleanBus, "chords").connect(mix);   // sampled instruments: no chorus, no saturation (but the chord fx)
   // reverb (high-passed send so the bass stays dry)
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 3; comp.attack.value = .012; comp.release.value = .2;
   const master = G(.8), dry = G(), wet = G(0);
@@ -1257,7 +1289,10 @@ function initAudio() {
   dMerge.connect(dOut);
   dry.connect(comp); wet.connect(comp); dOut.connect(comp); // master EQ: low shelf · two bells · high shelf, between the compressor and the master fader
   const eq = eqBands().map(([f, g], i) => { const b = ctx.createBiquadFilter(); b.type = EQ_TYPES[i]; b.frequency.value = f; b.gain.value = g; b.Q.value = EQ_TYPES[i] === "peaking" ? .55 : .6; return b; });
-  comp.connect(eq[0]); eq.reduce((a, b) => (a.connect(b), b)); eq[eq.length - 1].connect(master); master.connect(ctx.destination);
+  comp.connect(eq[0]); eq.reduce((a, b) => (a.connect(b), b)); eq[eq.length - 1].connect(master);
+  // safety: a soft clipper on the way out (no lookahead, so no added latency). untouched below 0.9; peaks round off toward 1 instead of hard-clipping
+  const safe = ctx.createWaveShaper(); { const c = new Float32Array(4097); for (let i = 0; i < 4097; i++) { const x = i / 2048 - 1, a = Math.abs(x); c[i] = Math.sign(x) * (a <= .9 ? a : .9 + .1 * Math.tanh((a - .9) / .1)); } safe.curve = c; }
+  master.connect(safe); safe.connect(ctx.destination);
   const trm = ctx.createOscillator(); trm.frequency.value = 4.3; const trem = G(.7); trm.connect(trem); trm.start();   // suitcase tremolo (auto-pan)
   const lfo = ctx.createOscillator(); lfo.frequency.value = 5.5;
   const vib = G(0); lfo.connect(vib); lfo.start();
@@ -1292,10 +1327,10 @@ function initAudio() {
   // four layers, each its own loop length so they never line up: hiss, then sparse / medium / dense crackle
   const vLayers = [["hiss", 9], ["sparse", 7.3], ["medium", 11.1], ["dense", 5.7]].map(([k, len]) => {
     const src = ctx.createBufferSource(), g = G(); src.buffer = vinylBuffer(ctx, k, len); src.loop = true; g.gain.value = 0; src.connect(g); g.connect(vShelf); src.start(); return g; });
-  chordBus.gain.value = S.chordLvl; loopOut.gain.value = S.loopLvl;
-  const tapSrc = {clvl: [chordBus], bvol: [bassBus], dlvl: [drumBus, cymBus], llvl: [loopOut], fxvinyl: [vinylG], vol2: [master]};
+  chordBus.gain.value = cleanBus.gain.value = S.chordLvl; leadBus.gain.value = S.leadLvl; loopOut.gain.value = S.loopLvl;
+  const tapSrc = {clvl: [chordBus, cleanBus], ldlvl: [leadBus], bvol: [bassBus], dlvl: [drumBus, cymBus], llvl: [loopOut], fxvinyl: [vinylG], vol2: [master]};
   const taps = Object.fromEntries(Object.keys(tapSrc).map(k => { const a = ctx.createAnalyser(); a.fftSize = 512; return [k, a]; }));   // post-fader meters, wired only while the mixer is open
-  A = {cfx, tapSrc, nd:{merge, choWet, lesWet, pre, dOut, comp, capBus, wet, rev, vShelf, vinylG, phWet, roomSend, rsG, rhG, gate}, lk:{}, cymBus, eq, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
+  A = {safe, cfx, tapSrc, nd:{merge, choWet, lesWet, pre, dOut, comp, capBus, wet, rev, vShelf, vinylG, phWet, roomSend, rsG, rhG, gate}, lk:{}, cymBus, eq, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, leadBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
   drawMeter();
   applyFx(); applyTempo(); sleepFx(); link("gate", [[A.nd.gate, A.nd.comp]], false);
 }
@@ -1316,7 +1351,7 @@ function sleepFx() {
   link("vinyl", [[n.vShelf, n.vinylG]], S.vinyl > 0, 400);
   link("phase", [[n.phWet, n.comp], [n.phWet, n.roomSend]], S.drumPhase > 0, 300);
   link("room", [[n.rsG, n.comp], [n.rhG, n.comp]], S.drumRoom > 0, 3500);
-  for (const k in A.cfx) link("cfx:" + k, A.cfx[k].flatMap(s => s.pairs), cfxAmt(k) > 0, k === "flanger" ? 600 : 250);
+  for (const k in A.cfx) link("cfx:" + k, A.cfx[k].flatMap(s => s.pairs), cfxAmt(k) > 0 || (k === "drive" && STKDRV > 0), k === "flanger" ? 600 : 250);
   link("taps", Object.entries(A.tapSrc).flatMap(([k, srcs]) => srcs.map(s => [s, A.taps[k]])), !$("mixpop").hidden);
 }
 function applyTempo() {
@@ -1435,14 +1470,29 @@ function applyFx() {
 const CFX = {phaser:"phaser: a slow swirl of moving notches", flanger:"flanger: a short swept echo, the jet whoosh", drive:"drive: overdrive, warm crunch to fuzz",
   filter:"filter: resonant low-pass, closes as you turn it up", human:"human: chords, strums and arps land a little loose, unevenly hit"};
 const cfxAmt = k => +(S.cfx?.[k]) || 0;
+let STKDRV = 0;   // the stick's drive (stick: drive), on whatever the fx menu targets; 0 at rest
+// drive mode, sideways: the bright knob moves with the stick (full push = fully dark / open), back to its own setting at centre
+let BBASE = null;
+function stickBright(x) {
+  const i = KI("bright"), el = $("knob" + i);
+  if (Math.abs(x) < .04) { if (BBASE != null) { const b = BBASE; BBASE = null; setKnob(i, b); } el?.classList.remove("stk"); return; }
+  if (BBASE == null) BBASE = KNOBS[i].v;
+  setKnob(i, x > 0 ? BBASE + x * (127 - BBASE) : BBASE + x * BBASE); el?.classList.add("stk");
+}
+function stickDrive(v) { STKDRV = Math.max(0, Math.min(1, v)); applyCfx();
+  // the fx slider follows the stick: show drive, at whichever is higher of your setting and the stick
+  const pick = $("cfxpick"), amt = Math.max(cfxAmt("drive"), STKDRV);
+  if (S.cfxPick !== "drive") { S.cfxPick = "drive"; renderFx(); }
+  $("cfxamt").value = Math.round(amt * 100); $("cfxamt").classList.toggle("stk", STKDRV > 0);
+  const o = pick.querySelector('option[value="drive"]'); if (o) o.textContent = "drive" + (amt ? " " + Math.round(amt * 100) : ""); }
 function applyCfx() {
   if (!A) return;
   const t = A.ctx.currentTime, set = (p, v) => p.setTargetAtTime(v, t, .05);
-  const dr = cfxAmt("drive"), fl = cfxAmt("filter"), ph = cfxAmt("phaser"), fg = cfxAmt("flanger");
-  for (const s of A.cfx.drive) { set(s.pre.gain, 1 + dr * dr * 14); set(s.post.gain, 1 / (1 + dr * 6.5)); set(s.dry.gain, 1 - dr * .85); set(s.wet.gain, dr * 1.1); }
-  for (const s of A.cfx.filter) { set(s.lpf.frequency, 18000 * Math.pow(160 / 18000, fl)); set(s.lpf.Q, .7 + fl * 7); set(s.dry.gain, fl ? 0 : 1); set(s.wet.gain, fl ? 1 : 0); }
-  for (const s of A.cfx.phaser) { set(s.dry.gain, 1 - ph * .4); set(s.wet.gain, ph * .7); }
-  for (const s of A.cfx.flanger) { set(s.fb.gain, fg * .6); set(s.dry.gain, 1 - fg * .4); set(s.wet.gain, fg * .6); }
+  const to = s => S.cfxTo === "both" || S.cfxTo === s.grp ? 1 : 0;   // fx on chords, lead or both
+  for (const s of A.cfx.drive) { const dr = Math.max(cfxAmt("drive"), STKDRV) * to(s); set(s.pre.gain, 1 + dr * dr * 14 + dr ** 6 * 70); set(s.post.gain, 1 / (1 + dr * 6.5 + dr ** 6 * 1.5)); set(s.dry.gain, 1 - dr * .97); set(s.wet.gain, dr * 1.15); }   // the top quarter pushes hard into fuzz
+  for (const s of A.cfx.filter) { const fl = cfxAmt("filter") * to(s); set(s.lpf.frequency, 18000 * Math.pow(160 / 18000, fl)); set(s.lpf.Q, .7 + fl * 7); set(s.dry.gain, fl ? 0 : 1); set(s.wet.gain, fl ? 1 : 0); }
+  for (const s of A.cfx.phaser) { const ph = cfxAmt("phaser") * to(s); set(s.dry.gain, 1 - ph * .4); set(s.wet.gain, ph * .7); }
+  for (const s of A.cfx.flanger) { const fg = cfxAmt("flanger") * to(s); set(s.fb.gain, fg * .6); set(s.dry.gain, 1 - fg * .4); set(s.wet.gain, fg * .6); }
   sleepFx();
 }
 let bendCents = 0;
@@ -1582,13 +1632,23 @@ const LSMP = {
 };
 async function loadLocal(set) {
   const L = LSMP[set]; if (!L || L.buf || L.loading || !A) return; L.loading = true; const buf = {};
-  await Promise.all(L.notes.map(async n => { try { const r = await fetch(`samples/${set}/${n}.mp3`); if (r.ok) buf[n] = await A.ctx.decodeAudioData(await r.arrayBuffer()); } catch {} }));
+  await Promise.all(L.notes.map(async n => { try { const r = await fetch(`../samples/${set}/${n}.mp3`); if (r.ok) buf[n] = await A.ctx.decodeAudioData(await r.arrayBuffer()); } catch {} }));
   L.loading = false; if (Object.keys(buf).length) L.buf = buf;
+}
+// a recording's lead-in: the quiet before its first sound (mp3 padding, the piano's hammer travel; ~14 ms on the grand).
+// Notes start just before the sound, so a sampled arp lands with the drums instead of behind them
+const LEADIN = new WeakMap();
+function leadIn(buf) {
+  if (LEADIN.has(buf)) return LEADIN.get(buf);
+  const d = buf.getChannelData(0), n = Math.min(d.length, buf.sampleRate * .5); let pk = 0, i = 0;
+  for (let k = 0; k < n; k++) pk = Math.max(pk, Math.abs(d[k]));
+  while (i < n && Math.abs(d[i]) < pk * .03) i++;                                   // -30 dB under the attack's peak: the sound has started
+  const off = Math.max(0, i / buf.sampleRate - .001); LEADIN.set(buf, off); return off;
 }
 function smpVoice(ctx, set, note, dst, v) {
   const L = LSMP[set]; if (!L.buf) { loadLocal(set); return false; }
   const keys = Object.keys(L.buf).map(Number), near = keys.reduce((a, b) => Math.abs(b - note) < Math.abs(a - note) ? b : a);
-  const src = ctx.createBufferSource(); src.buffer = L.buf[near]; src.playbackRate.value = 2 ** ((note - near) / 12);
+  const src = ctx.createBufferSource(); src.buffer = L.buf[near]; src.playbackRate.value = 2 ** ((note - near) / 12); src.off = leadIn(src.buffer);
   const fl = lp(ctx, BR() * 6, .5, dst), g = ctx.createGain(); g.gain.value = L.gain; v.filter = fl; src.connect(g); g.connect(fl);
   src.base = 0; v.oscs.push(src); v.sample = true; v.P = {...v.P, a:.002, d:1, s:1};
   return true;
@@ -1674,6 +1734,8 @@ const PRESETS = {
   strum:    {cho:.7,  dly:.45, a:.003, d:2.2, s:0,   r:1,   lvl:.18, build:ENG.va({osc:[["square", 1, 0, .45], ["sine", 2, 4, .4], ["triangle", 1, -5, .4]], br:1.2, q:.7})},   // Omnichord-style strumplate
   "12-string":{cho:.4, dly:.3,  a:.001, d:1,  s:1,   r:.6,  lvl:.27, build:ENG.pre("12s", {strings:n => n < 64 ? [[1, 0, 1, 0], [2, 4, .5, 9]] : [[1, 0, 1, 0], [1, 6, .8, 12]], s:.25, pos:.2, soft:.1, t60:3, dur:3, br:3, body:[[110, 1.5, 4], [2500, 1, 3]]})},
   koto:     {cho:.15, dly:.4,  a:.001, d:1,   s:1,   r:.5,  lvl:.39, build:ENG.pre("koto", {s:.2, pos:.12, soft:.05, t60:2.2, dur:2.5, bend:22, bendT:.05, body:[[700, 2, 5]], br:3.5})},
+  // harpejji: strings tapped with a fingertip (no pick noise, soft hammer), an electric pickup and a long, even sustain
+  harpejji: {cho:.35, dly:.35, a:.004, d:1,   s:1,   r:.9,  lvl:.22, build:ENG.pre("hpj", {strings:[[1, 0, 1, 0], [1, 5, .35, 0]], s:.18, pos:.13, soft:.75, t60:5.5, dur:4, br:3.2, body:[[220, 1, 2], [1900, 1.2, 4]]})},
   // strings
   ensemble: {cho:.95, dly:.2,  a:.35,  d:1,   s:.95, r:1.2, lvl:.2, build:ENG.va({osc:[["sawtooth", 1, -6, .5], ["sawtooth", 1, 6, .5], ["sawtooth", 2, 3, .35]], hp:220, br:.8, q:.6})},   // string machine
   cello:    {cho:.25, dly:.2,  a:.25,  d:1,   s:.9,  r:.5,  lvl:.17, build:ENG.va({osc:[["sawtooth", 1, -4, .5], ["sawtooth", 1, 4, .5]], br:.55, q:1, body:[[260, 2, 6], [1500, 1.5, 4], [3200, 2, -6]], noise:[8, 1, .08], vib:[5.3, 14, .7]})},
@@ -1762,7 +1824,7 @@ function sampled(ctx, set, note, dst, v) {
   const bufs = SMP.buf[set], keys = Object.keys(bufs).map(Number);
   if (!keys.length) { if (!SMP.warned) { SMP.warned = true; flash(SMP.loading ? "samples still loading — using synth stand-in" : "samples failed to load — using synth stand-in"); } return false; }
   const near = keys.reduce((a, b) => Math.abs(b - note) < Math.abs(a - note) ? b : a);
-  const src = ctx.createBufferSource(); src.buffer = bufs[near]; src.playbackRate.value = Math.pow(2, (note - near) / 12);
+  const src = ctx.createBufferSource(); src.buffer = bufs[near]; src.playbackRate.value = Math.pow(2, (note - near) / 12); src.off = leadIn(src.buffer);
   const fl = lp(ctx, BR() * 6, .5, dst); v.filter = fl;          // only darkens when bright is turned well down
   const g = ctx.createGain(); g.gain.value = SAMPLESETS[set].gain; src.connect(g); g.connect(fl);
   src.base = 0; v.oscs.push(src); v.sample = true;
@@ -1817,6 +1879,7 @@ function osc(ctx, type, f, detune, dst, gain = 1) {
   o.frequency.value = f; o.detune.value = detune; o.base = detune;
   const g = ctx.createGain(); g.gain.value = gain; o.connect(g); g.connect(dst); o.g = g; return o;
 }
+let SEQ_ATK = 0;                                          // while set: the longest attack an arp / pattern note may have (s)
 function startVoice(note, when, vel = .8, presetName = currentSound(), cents = 0) {
   const ctx = A.ctx, P = PRESETS[presetName];
   const isBass = presetName.startsWith("b:");
@@ -1832,11 +1895,11 @@ function startVoice(note, when, vel = .8, presetName = currentSound(), cents = 0
   const dl = ctx.createOscillator(); dl.frequency.value = .07 + Math.random() * .25;
   const dg = ctx.createGain(); dg.gain.value = amt * (.6 + Math.random() * .6); dl.connect(dg); dl.start(when); v.extra.push(dl);
   if (v.filter && !v.sample) v.filter.frequency.value *= .92 + Math.random() * .16;
-  const E = v.P, lvl = P.lvl * (.35 + .65 * vel);
+  const E = v.P, lvl = P.lvl * (.35 + .65 * vel), atk = SEQ_ATK ? Math.min(E.a, SEQ_ATK) : E.a;   // arp + pattern notes: a pad's slow swell is clipped to fit the step
   out.gain.setValueAtTime(0, when);
-  out.gain.linearRampToValueAtTime(lvl, when + E.a);
-  out.gain.setTargetAtTime(lvl * E.s, when + E.a, E.d / 3);
-  for (const o of v.oscs) { o.base = (o.base ?? 0) + offs; o.detune.value = o.base + bendCents; A.vib.connect(o.detune); dg.connect(o.detune); o.start(when); }
+  out.gain.linearRampToValueAtTime(lvl, when + atk);
+  out.gain.setTargetAtTime(lvl * E.s, when + atk, E.d / 3);
+  for (const o of v.oscs) { o.base = (o.base ?? 0) + offs; o.detune.value = o.base + bendCents; A.vib.connect(o.detune); dg.connect(o.detune); if (o.off) o.start(when, o.off); else o.start(when); }
   return v;
 }
 function stopVoice(v, when = A.ctx.currentTime, rel) {
@@ -1878,7 +1941,7 @@ const DI = {
 // X accent · x hit · o ghost · r roll (two 32nds) · . rest.  12 beats = 12 keys of the low octave (C3–B3)
 const BEATS = [
   {name:"rainmaker", tag:"world pop · gated, no cymbals", lanes:{
-    kick:"X......xX.x.....", gsnare:"....X.......X...", tumba:"x.....x.......x.", conga:"..x..x.x..x..x.x",
+    kick:"X......oX.o.....", gsnare:"....X.......X...", tumba:"x.....x.......x.", conga:"..x..x.x..x..x.x",
     shk:"xoxoxoxoxoxoxoxo", logh:"...x.......x....", toml:"..............xo"}},
   {name:"highlife", tag:"west african guitar-band lilt", swing:.08, lanes:{
     kick:"X.....x.X.......", rim:"....x.......x...", agogoh:"x.x.xx.x.x.xx.x.", conga:"..x.x..x..x.x..x", shk:"xoxoxoxoxoxoxoxo"}},
@@ -1958,6 +2021,13 @@ const BEATS = [
     doum:"X...X...X.....", tek:"..x...x...x.x.", ka:".o.o.o.o.o.o.o", tamb:"x...x...x....."}},
   {name:"odd rock", meter:"7/8", rk:true, tag:"7/8 · prog, the bar comes round early · ~120 bpm", swing:0, lanes:{
     kick:"X.....x.X.....", snare:"....X.....X...", hat:"x.x.x.x.x.x.x."}},
+  /* added later: appended so saved beat numbers keep pointing at the same beats */
+  {name:"70s funk", tag:"slow and greasy · ghost-note snare, 16th hats · ~94 bpm", swing:.1, lanes:{
+    kick:"X..x....X.x..x..", snare:"....X..o.o..X..o", hat:"xoxoxoxoxoxoxoxo", ohat:"..........x.....", tamb:"....x.......x..."}},
+  {name:"clav funk", tag:"tight and busy · 16th hats, lifted open hat, kick pushing the and · ~100 bpm", swing:.06, lanes:{
+    kick:"X.....x...X..x..", snare:"....X..o....X.o.", hat:"x.xxx.xxx.xxx.xx", ohat:".............x..", rim:"..o.......o....."}},
+  {name:"disco", tag:"four on the floor · open hats on the and, clap on 2 and 4 · ~104–120 bpm", swing:0, lanes:{
+    kick:"X...X...X...X...", snare:"....X.......X...", clap:"....x.......x...", hat:"xx.xxx.xxx.xxx.x", ohat:"..x...x...x...x.", tamb:"..x...x...x...x."}},
 ];
 /* meters: n steps in a bar · sub steps per counted beat (bpm counts that beat) · s16 sixteenths per step · g the beat groups, in steps.
    bpm counts quarter notes in x/4 and 7/8, the dotted quarter in 6/8 and 12/8 */
@@ -2093,6 +2163,7 @@ function varyBar(b, L, bar, pbar) {
 function barStart() {
   if (IMP.on) return impBar();                           // a MIDI track: its own bars, verbatim
   let ui = false;
+  if (D.bpmNext) setBpm(D.bpmNext);   // a tempo change waits for the bar line (a mixtape segment's new tempo)
   if (D.pending !== null) { S.beat = D.pending; D.pending = null; D.i = 0; ui = true; }
   if (D.stopAfter) {                                     // "end": final downbeat, then stop
     D.stopAfter = false; const b = beat();
@@ -2156,7 +2227,7 @@ function loadDrums() {
   const names = [...new Set(Object.values(DI).flatMap(d => d.s ? [].concat(d.s) : []))];
   return D.loading = Promise.all(names.map(async n => {
     try {
-      const b = await A.ctx.decodeAudioData(await (await fetch(`drums/${n}.mp3`)).arrayBuffer());
+      const b = await A.ctx.decodeAudioData(await (await fetch(`../drums/${n}.mp3`)).arrayBuffer());
       const d = b.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < .02) i++;   // skip mp3 decoder padding
       D.buf[n] = {b, off: Math.max(0, i - 24) / b.sampleRate};
     } catch {}
@@ -2245,10 +2316,13 @@ setInterval(() => {
   if (CLK && (!D.on || CLK !== OUT || S.midiSend?.clock === false)) clockStop();
   if (!A || !D.on || D.wait) return;                    // not while the samples load: the first bar starts once they're in
   const now = A.ctx.currentTime;
-  if (D.next < now) D.next = now + .03;
+  // after a stall (a slow frame, a background tab) the missed steps are counted off silently: the grid keeps its phase,
+  // so demo chords, the arranger and the bass (all pinned to it) stay on the beat. Re-anchoring to "now" shifted everything for good.
+  if (D.next < now - 30) { const sd = stepDur(beat()); D.next += Math.floor((now - D.next) / sd / beat().len) * beat().len * sd; }   // minutes away: skip whole bars
   while (D.next < now + .12) {
     if (D.i % beat().len === 0 && !barStart()) break;
     const b = beat(), i = D.i % b.len, sd = stepDur(b), at = D.next + (i % 2 ? swingOf(b) * sd : 0);
+    if (D.next < now - .005) { D.i++; D.next += sd; continue; }          // gone already: don't play it late
     for (const [name, pat] of Object.entries(D.lanes)) {
       let c = pat[i]; if (!c || c === ".") continue;
       if (c === "?") { if (Math.random() > .3) continue; c = "x"; }       // "?" = sometimes (scratches, ghost notes)
@@ -2280,7 +2354,7 @@ function markStep(i) {
 }
 async function toggleDrums(on = !D.on) {
   if (on === D.on) return;
-  if (!on) { D.on = false; D.pending = null; arrOff(); D.secNext = null; D.fillQ = D.buildQ = D.endQ = D.stopAfter = false; D.ui = []; markStep(-1); render(); return; }
+  if (!on) { D.on = false; D.pending = null; D.bpmNext = null; arrOff(); D.secNext = null; D.fillQ = D.buildQ = D.endQ = D.stopAfter = false; D.ui = []; markStep(-1); render(); return; }
   ensureStart();
   D.on = true; D.wait = true; render(); $("dplay").classList.add("wait");
   await loadDrums();
@@ -2316,7 +2390,8 @@ function selectBeat(i) {
   if (D.on && i !== S.beat) D.pending = i; else { S.beat = i; D.pending = null; }
   flash("beat: " + BEATS[i].name + (D.pending !== null ? " · from the next bar" : "")); render();
 }
-function setChordLvl(x) { S.chordLvl = Math.max(0, Math.min(1.5, x)); if (A) A.chordBus.gain.setTargetAtTime(S.chordLvl, A.ctx.currentTime, .03); $("clvl").value = Math.round(S.chordLvl * 100); save(); }
+function setLeadLvl(x) { S.leadLvl = Math.max(0, Math.min(1.5, x)); if (A) applyMix(); $("ldlvl").value = Math.round(S.leadLvl * 100); save(); }
+function setChordLvl(x) { S.chordLvl = Math.max(0, Math.min(1.5, x)); if (A) applyMix(); $("clvl").value = Math.round(S.chordLvl * 100); save(); }
 function setLoopLvl(x) { S.loopLvl = Math.max(0, Math.min(1.5, x)); if (A) A.loopOut.gain.setTargetAtTime(S.loopLvl, A.ctx.currentTime, .03); $("llvl").value = Math.round(S.loopLvl * 100); save(); }
 function setDrumFx(room, phase) {
   S.drumRoom = Math.max(0, Math.min(1, room)); S.drumPhase = Math.max(0, Math.min(1, phase));
@@ -2612,9 +2687,9 @@ function recFile() {
     const d = new Date(), pad = x => String(x).padStart(2, "0");
     a.href = URL.createObjectURL(blob);
     a.download = `petal-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.${mr.mimeType.includes("mp4") ? "m4a" : "webm"}`;
-    a.click(); LP.mediaRec = null; try { A.master.disconnect(A.rec); } catch {} flash("recording saved to your downloads"); renderLoop();
+    a.click(); LP.mediaRec = null; try { A.safe.disconnect(A.rec); } catch {} flash("recording saved to your downloads"); renderLoop();
   };
-  A.master.connect(A.rec); mr.start(); flash("recording to a file · press again to save"); renderLoop();
+  A.safe.connect(A.rec); mr.start(); flash("recording to a file · press again to save"); renderLoop();
 }
 
 /* ───────────── song arranger ───────────── */
@@ -2997,12 +3072,12 @@ const S = {
   active: false,
   history: [],
   beat: 0, drumLvl: .8, beatEdits: {}, myBeats: [], lowDrums: false,   // drums
-  stick: false, jarp: null, jwide: false,                 // joystick: bend (false) or arp (true)
+  stick: false, stickDrv: false, jarp: null, jwide: false,                 // joystick: bend (false) or arp (true)
   cheat: false, eq: null, kit: "standard", padOver: {}, knobMode: "absolute", bassMove: "motown", swing: 0, human: .2, leadSound: 0, midiSend: {chords:true, bass:true, lead:true, drums:true}, midiCh: {}, leslie: false, lesFast: false,
   velCurve: 1,                                            // 0 light · 1 normal · 2 linear · 3 full (every note at 127)                                           // chord numbers (I ii iii…) on the keys
   split: false,                                           // keys split: below C4 = chords (key lock), C4 up = lead
   lead: false,                                            // keys play a gliding mono lead instead of chords
-  chordLvl: 1, loopLvl: 1, drumRoom: .25, drumPhase: 0,   // mixer + drum fx
+  chordLvl: 1, leadLvl: 1.25, cfxTo: "both", loopLvl: 1, drumRoom: .25, drumPhase: 0,   // mixer + drum fx
   vinyl: 0,                                               // vinyl crackle + dust (0–1)
   bassLvl: 1,                                             // bass volume (1 = 100%)
   arr: [{s:"intro",n:4},{s:"verse",n:8},{s:"chorus",n:8},{s:"verse",n:8},{s:"build",n:2},{s:"chorus",n:8},{s:"end",n:1}], vary: false, arrs: {},   // song arranger (+ saved songs) · natural variation
@@ -3043,8 +3118,10 @@ function refresh(retrigger) {
   const t = Math.max(A.ctx.currentTime + .005, atOverride ?? 0);
   if (retrigger || changed) blockOut(nv, retrigger, t);
 
-  const bn = bassNote(S.root), autoBass = S.bass && !S.bassManual;
-  const moving = !!BASS_MOVES[S.bassMove];
+  const moving = !!BASS_MOVES[S.bassMove], autoBass = S.bass && !S.bassManual;
+  // a moving line that would climb past B3 (octaves, sevenths off a high root) plays that chord an octave down, like a bassist would
+  let bn = bassNote(S.root);
+  if (moving) { const up = Math.max(0, ...BASS_MOVES[S.bassMove].split(" ").map(k => BM_REACH[k] ?? 0)); if (bn + up > 59 && bn - 12 >= 33) bn -= 12; }
   if (autoBass && (retrigger || (moving ? (!BM || BM.gone || BM.key !== chordKey()) : (!S.bassVoice || S.bassVoice.note !== bn)))) {
     stopVoice(S.bassVoice, t, .06); S.bassVoice = startVoice(bn, t, S.vel, "b:" + BASSES[S.bassSound]);
     if (BM && BM.key && BM.key !== chordKey()) WALK[BM.key] = {root: bn, bars: Math.max(1, Math.round((t - BM.at) / barSec()))};
@@ -3085,6 +3162,7 @@ function walkTarget() {
   const w = BM && WALK[BM.key]; if (!w) return null;
   return BM.bars + 1 >= w.bars ? w.root : BM.root;                        // last bar of the chord: head for the next one
 }
+const BM_REACH = {O:12, "7":12, "6":9, A:9, "5":8, "3":5};   // how far above the root each pattern step can go
 const BM_GATE = {"8ths":.55, pump:.75, "dotted 8th":.7, gallop:.6, "four floor":.5, offbeat:.45, bossa:.9, boogie:.8, motown:.8, reggae:.55, groove:.6};
 // patterns are one 4/4 bar: 8 steps (eighths) or 16 (sixteenths). Other meters get the pattern fitted to the bar:
 // the start of the pattern, then its last beat at the end of the bar (so walk's approach note still leads into the next bar)
@@ -3115,7 +3193,7 @@ function bassTone(tok, root) {
     let T = tg; while (T < root - 5) T += 12; while (T > root + 7) T -= 12;  // nearest copy of the next root
     return T >= fifth ? T + 1 : T > root ? T - 1 : T + 1;                // from above if it's up past the fifth, else from below
   }
-  if (tok === "7") return root + (has(11) ? 11 : 10);
+  if (tok === "7") return root + (has(10) || !has(11) ? 10 : 12);   // on a maj7 chord the bass's major 7th sat a minor 9th under the chord's root: the octave instead
   return root;
 }
 setInterval(() => {
@@ -3153,24 +3231,42 @@ const humV = v => { const h = cfxAmt("human"); return h ? Math.max(.1, Math.min(
 const seqQ = [];                                          // [voice, start] scheduled ahead, so a chord change can cancel them
 function queued(v, at) { if (!v) return; seqQ.push([v, at]); const now = A.ctx.currentTime; while (seqQ.length && seqQ[0][1] < now - .2) seqQ.shift(); }
 function killVoice(v) { try { (v.oscs || []).forEach(o => o.stop()); } catch {} if (v.out) try { v.out.gain.cancelScheduledValues(0); v.out.gain.value = 0; } catch {} if (v.mout) midiOff(v.mout, A.ctx.currentTime); v.dead = true; }
+// drums running: arp + pattern steps sit on a grid that starts over on every bar line, so a late start, a tempo change
+// or a new meter can't leave them off the beat (a step that doesn't divide the bar is cut short at the bar line)
+// sw: the drums' swing offset when the step lands on an off 16th of the grid (triplets and other off-grid steps stay straight)
+function seqSlot(t, step) {
+  const b = beat(); let sd = stepDur(b), bl = sd * b.len, b0 = D.next - (D.i % b.len) * sd;
+  if (D.bpmNext) { const nb = D.i % b.len ? b0 + bl : D.next, r = S.bpm / D.bpmNext;   // a tempo change waiting on the next bar line: steps past it are at the new tempo
+    if (t >= nb - 1e-6) { b0 = nb; sd *= r; bl *= r; step *= r; } }
+  const sw = at => { const g = (at - b0) / sd, gi = Math.round(g); return Math.abs(g - gi) < .02 && Math.abs(gi) % 2 ? swingOf(b) * sd : 0; };
+  const k = Math.floor((t - b0) / bl + 1e-6), w = t - b0 - k * bl, n = Math.max(1, Math.ceil(bl / step - 1e-3)), j = Math.round(w / step);
+  if (j >= n || bl - w < Math.abs(w - j * step)) { const t0 = b0 + (k + 1) * bl; return {t: t0, j: 0, n, sw: 0, nx: n > 1 ? t0 + step : t0 + bl}; }
+  const t0 = b0 + k * bl + j * step; return {t: t0, j, n, sw: sw(t0), nx: j + 1 < n ? t0 + step : b0 + (k + 1) * bl};   // nx: the next step, or the next bar line
+}
 setInterval(() => {
   if (!A || !S.active || !S.voicing) return;
   const pm = perf(); if (!isSeq(pm)) return;
-  const nv = S.voicing, step = stepSec(), now = A.ctx.currentTime;
+  const nv = S.voicing, step = stepSec(), now = A.ctx.currentTime, lock = D.on && !D.wait && !IMP.on;
   if (S.seq.next < now - .5) S.seq.next = now + .01;
   while (S.seq.next < now - .03) { S.seq.i++; S.seq.next += step; }
+  SEQ_ATK = Math.max(.008, Math.min(.03, step * .15));   // a pad or choir arp speaks on the step, not 100–250 ms behind it
+  try { seqRun(pm, nv, step, now, lock); } finally { SEQ_ATK = 0; }
+}, 25);
+function seqRun(pm, nv, step, now, lock) {
   while (S.seq.next < now + .12) {
+    const sl = lock ? seqSlot(S.seq.next, step) : null;
+    if (sl) { if (sl.t < now - .03) { S.seq.next = sl.nx; S.seq.i++; continue; } S.seq.next = sl.t; }   // a step already gone: skip it
     const i = S.seq.i; let at = Math.max(now, S.seq.next);
-    if (D.on) { const b = beat(), sd = stepDur(b), k = D.i + Math.round((S.seq.next - D.next) / sd); if (Math.abs(k) % 2) at += swingOf(b) * sd; }
+    if (sl) at += sl.sw;
+    else if (D.on) { const b = beat(), sd = stepDur(b), g = D.i + (S.seq.next - D.next) / sd, k = Math.round(g); if (Math.abs(g - k) < .02 && Math.abs(k) % 2) at += swingOf(b) * sd; }
     if (PATTERNS[pm]) {
-      const b = beat(), mi = D.on && b.len !== 16 ? Math.round(((D.i + Math.round((S.seq.next - D.next) / stepDur(b))) % b.len + b.len) % b.len * stepDur(b) / step) : i;   // other meters: the pattern starts over on each bar line
-      const c = PATTERNS[pm][mi % 16];
+      if (sl && (!i || !sl.j)) S.seq.bars = i ? (S.seq.bars || 0) + 1 : 0;
+      const c = PATTERNS[pm][(sl ? (beat().len === 16 ? ((S.seq.bars || 0) * sl.n + sl.j) : sl.j) : i) % 16];   // with drums: the pattern counts from the bar line (other meters: it starts over on each one)
       if (c !== ".") { const lt = c === "X" ? 0 : humT(); nv.forEach((n, k) => { const v = startVoice(n, at + lt + k * .006 + (k ? humT() * .3 : 0), humV(S.vel * (c === "X" ? 1 : .7))); queued(v, at); stopVoice(v, at + step * .8); }); }
     } else {
       const ns = pm === "up2" || (S.jarp && S.jwide) ? [...nv, ...nv.map(n => n + 12)] : [...nv, nv[0] + 12];
       // bar sync: the arp starts over on every downbeat, so a 10-step sweep doesn't drift across the beat and sound syncopated
-      const pb = Math.max(1, Math.round(barSec() / step)), bi = D.on ? ((D.i + Math.round((S.seq.next - D.next) / stepDur(beat()))) % beat().len + beat().len) % beat().len : -1;
-      const i = S.arpFree ? S.seq.i : bi >= 0 && pb > 1 ? Math.round(bi * stepDur(beat()) / step) % pb : S.seq.i % pb;
+      const pb = sl ? sl.n : Math.max(1, Math.round(barSec() / step)), i = S.arpFree ? S.seq.i : sl ? sl.j : S.seq.i % pb;
       let idx;
       if (pm === "up" || pm === "up2") idx = i % ns.length;
       else if (pm === "down") idx = ns.length - 1 - (i % ns.length);
@@ -3178,11 +3274,11 @@ setInterval(() => {
       else if (pm === "pong") { const j = i % ns.length; idx = j % 2 ? ns.length - 1 - (j - 1) / 2 : j / 2; }   // outside-in, bouncing low ↔ high
       else { const per = Math.max(1, ns.length * 2 - 2), m = i % per; idx = m < ns.length ? m : per - m; }
       const v = startVoice(ns[idx], at + (i % pb ? humT() * .6 : 0), humV(S.vel)); queued(v, at); stopVoice(v, at + step * .85);
-      if (pm === "pong" && v.out) { const pn = A.ctx.createStereoPanner(); pn.pan.value = i % 2 ? .9 : -.9; v.out.disconnect(); v.out.connect(pn); pn.connect(A.chordBus); }   // and left ↔ right
+      if (pm === "pong" && v.out) { const pn = A.ctx.createStereoPanner(); pn.pan.value = i % 2 ? .9 : -.9; v.out.disconnect(); v.out.connect(pn); pn.connect(v.sample ? A.cleanBus : A.chordBus); }   // and left ↔ right (a recording stays on the clean bus)
     }
-    S.seq.i++; S.seq.next += step;
+    S.seq.i++; S.seq.next = sl ? sl.nx : S.seq.next + step;
   }
-}, 25);
+}
 
 /* ───────────── actions ───────────── */
 let lockHeld = null; // {used:false} while the lock control is held
@@ -3249,11 +3345,14 @@ function setKnob(i, v) { queueMicrotask(explainModes);
   }
   if (i === 1 && bassHeld) { bassHeld.used = true; setBassLvl(Math.max(0, Math.min(127, v)) / 127 * 3); return; }
   if (i === 0 && bassHeld) { bassHeld.used = true; const z = zone(Math.max(0, Math.min(127, v)), BASSES.length); if (z !== S.bassSound || !S.bass) setBassSound(z); return; }
-  KNOBS[i].v = Math.max(0, Math.min(127, Math.round(v)));
+  const was = KNOBS[i].v; KNOBS[i].v = Math.max(0, Math.min(127, Math.round(v)));
   const name = KNOBS[i].name;
   if (name === "space" || name === "sound") applyFx();
-  if (name === "bright" && A) for (const vc of S.playing.values()) if (vc.filter && !vc.dead)
-    vc.filter.frequency.setTargetAtTime(Math.min(18000, cutoff(KNOBS[i].v) * (vc.sample ? 6 : 1)), A.ctx.currentTime, .03);
+  if (name === "bright" && A && was !== KNOBS[i].v) {         // sounding notes follow: chords, bass, lead
+    const r = cutoff(KNOBS[i].v) / cutoff(was), tt = A.ctx.currentTime, tilt = f => { f._u = (f._u ?? f.frequency.value) * r; f.frequency.setTargetAtTime(Math.max(40, Math.min(18000, f._u)), tt, .03); };   // _u: unclamped, so a round trip lands where it began
+    for (const vc of S.playing.values()) if (vc.filter && !vc.dead) tilt(vc.filter);
+    if (LEAD.v && !LEAD.v.dead && LEAD.v.lp) tilt(LEAD.v.lp);
+  }
   if (name === "voicing" && S.active) refresh(false);
   if (name === "perform" && S.active) refresh(true);
   if (name === "sound") { renderFx(); if (LSMP[currentSound()]) loadLocal(currentSound()); else prewarm(currentSound()); }   // sampled sounds load when picked
@@ -3335,7 +3434,7 @@ function eqGraph() {
   const kick = () => { if (!drawing && !$("mixpop").hidden) { drawing = true; requestAnimationFrame(draw); } };
   new MutationObserver(kick).observe($("mixpop"), {attributes:true, attributeFilter:["hidden"]}); kick();
 }
-function setBpm(b) { S.bpm = Math.max(40, Math.min(220, Math.round(b))); applyTempo(); render(); }
+function setBpm(b) { D.bpmNext = null; S.bpm = Math.max(40, Math.min(220, Math.round(b))); applyTempo(); render(); }
 function cycleSpread() { S.spread = (S.spread + 1) % 3; S.auto = null; if (S.active) refresh(false); else render(); }
 // bass: auto (follows chords) → manual (keys below middle C play it) → off
 const SPLIT = 60;
@@ -3392,7 +3491,7 @@ function setBend(cents) {
   for (const v of [...S.playing.values(), S.bassVoice, S.manBass]) if (v && !v.dead) for (const o of v.oscs) o.detune.setTargetAtTime(o.base + cents, t, .01);
   if (OUT) { const b = Math.max(0, Math.min(16383, Math.round(cents / 200 * 8192 + 8192))); for (const ch of new Set(["chords", "bass", "block"].map(mch))) if (ch >= 0) OUT.send([0xE0 | ch, b & 127, b >> 7]); }
 }
-const keyLabel = () => NN[S.tonic] + " " + MODES[modeOf(S.mode)][0];
+const keyLabel = () => keySpell(S.tonic, S.mode)[S.tonic] + " " + MODES[modeOf(S.mode)][0];
 let flashT;
 function flash(txt) { $("msg").textContent = txt; clearTimeout(flashT); flashT = setTimeout(() => { if (!learn && !demo) $("msg").textContent = ""; }, 1800); }
 
@@ -3575,6 +3674,7 @@ function onMidi(e) {
     if (S.leslie && !S.stick && (d1 === sc.up || d1 === sc.down)) {        // leslie stick: up / down = chorus
       lesChorus(d2 / 127); return;           // up / down adds chorus (the organ's scanner vibrato), back to centre = none
     }
+    if (S.stickDrv && !S.stick && (d1 === sc.up || d1 === sc.down)) { stickDrive(d2 / 127); return; }   // drive stick: up = drive
     if (S.stick && (d1 === sc.up || d1 === sc.down)) {           // arp stick, Y axis: up = arp up, down = arp down
       stickY = (d1 === sc.down && sc.down !== sc.up ? -1 : 1) * d2 / 127; return applyStick();
     }
@@ -3587,6 +3687,7 @@ function onMidi(e) {
   } else if (type === 0xE0) {
     const x = ((d2 << 7 | d1) - 8192) / 8192; mapHit("stick", 0, x);
     if (S.stick) { stickX = x; applyStick(); }
+    else if (S.stickDrv) stickBright(x);      // drive: sideways = bright
     else if (S.leslie) lesStick(x);          // leslie: sideways = rotor speed, centre = slow
     else setBend(x * 200);
   }
@@ -3621,7 +3722,7 @@ async function initMidi() {
 }
 
 /* ───────────── saved settings ───────────── */
-const SAVE_KEYS = ["lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","kbPos","padDrums","favBeats","favOnly","vol","bassLvl","vinyl","chordLvl","loopLvl","drumRoom","drumPhase","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode","bassMove","arr","vary","cfx","cfxPick","arrs","midiCh"];
+const SAVE_KEYS = ["lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","stickDrv","kbPos","padDrums","favBeats","favOnly","vol","bassLvl","vinyl","chordLvl","leadLvl","cfxTo","loopLvl","drumRoom","drumPhase","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode","bassMove","arr","vary","cfx","cfxPick","arrs","midiCh"];
 let saveT;
 function save() {
   if (demo) return;
@@ -3824,7 +3925,7 @@ const MODE_HELP = {
 let modeSnap = null;
 function explainModes() {
   const m = {keys:S.split ? "split" : S.lead ? "lead" : "chords", pads:S.padDrums ? "drums" : "chords", lock:S.lock, latch:S.latch,
-    bass:!S.bass ? "off" : S.bassManual ? "manual" : "auto", spread:S.spread, stick:S.stick ? "arp" : S.leslie ? "leslie" : "bend", low:S.lowDrums, cheat:S.cheat, vel:S.velCurve, perform:perf()};
+    bass:!S.bass ? "off" : S.bassManual ? "manual" : "auto", spread:S.spread, stick:S.stick ? "arp" : S.leslie ? "leslie" : S.stickDrv ? "drive" : "bend", low:S.lowDrums, cheat:S.cheat, vel:S.velCurve, perform:perf()};
   const prev = modeSnap; modeSnap = m;
   if (!prev || demo || learn) return;
   for (const k in m) if (m[k] !== prev[k]) { const h = MODE_HELP[k]?.[m[k]]; if (h) { $("msg").textContent = h; clearTimeout(flashT); flashT = setTimeout(() => { if (!learn && !demo) $("msg").textContent = ""; }, 4500); } }
@@ -3859,8 +3960,8 @@ function render() { queueMicrotask(explainModes);
     nm.style.fontSize = nn.length > 9 ? "36px" : nn.length > 6 ? "44px" : "";
     rm.textContent = S.lock ? romanFor(S.root, S.q, S.ext, S.tonic, S.mode) : "";
     const vs = vSteps(K("voicing"));
-    notes.innerHTML = S.voicing.map(n => `<b>${noteName(n)}</b>`).join(" ")
-      + (S.bass && !S.bassManual ? `  ·  <span class="bs">bass ${noteName(bassNote(S.root))} · ${BASSES[S.bassSound]}</span>` : "")
+    notes.innerHTML = S.voicing.map(n => `<b>${chordNote(n)}</b>`).join(" ")
+      + (S.bass && !S.bassManual ? `  ·  <span class="bs">bass ${chordNote(BM && !BM.gone ? BM.root : bassNote(S.root))} · ${BASSES[S.bassSound]}</span>` : "")
       + (S.bassManual && S.manBass ? `  ·  <span class="bs">✋ bass ${noteName(S.manBass.note)}</span>` : "");
   } else {
     nm.style.fontSize = "";
@@ -3899,7 +4000,7 @@ function render() { queueMicrotask(explainModes);
   }
   $("bpmbtn").textContent = (meterOf(beat()).sub % 3 ? "♩ " : "♩. ") + S.bpm;   // ♩. = the dotted quarter (6/8, 12/8)
   $("localbtn").classList.toggle("on", S.local); $("localbtn").hidden = !OUT;
-  $("stickbtn").textContent = S.stick ? "stick: arp" : S.leslie ? `stick: leslie ${Math.round((S.lesSpeed ?? (S.lesFast ? 1 : 0)) * 100)}%` : "stick: bend"; $("stickbtn").classList.toggle("on", S.stick || S.leslie);
+  $("stickbtn").textContent = S.stickDrv ? "stick: drive" : S.stick ? "stick: arp" : S.leslie ? `stick: leslie ${Math.round((S.lesSpeed ?? (S.lesFast ? 1 : 0)) * 100)}%` : "stick: bend"; $("stickbtn").classList.toggle("on", S.stick || S.leslie || S.stickDrv);
   renderFns(); renderDrums(); renderArr(); save();
 }
 function renderFx() {
@@ -3909,7 +4010,7 @@ function renderFx() {
   $("fxdriftl").classList.toggle("na", !!(SMP.on && SAMPLESETS[snd]));      // recordings don't drift
   const pk = CFX[S.cfxPick] ? S.cfxPick : "phaser";
   $("cfxpick").innerHTML = Object.keys(CFX).map(k => `<option value="${k}">${k}${cfxAmt(k) ? " " + Math.round(cfxAmt(k) * 100) : ""}</option>`).join("");
-  $("cfxpick").value = pk; $("cfxamt").value = Math.round(cfxAmt(pk) * 100); $("cfxl").title = CFX[pk] + " · numbers = on (all chord sounds, off at 0)";
+  $("cfxpick").value = pk; $("cfxamt").value = Math.round(cfxAmt(pk) * 100); $("cfxl").title = CFX[pk] + " · numbers = on (off at 0)"; $("cfxto").value = S.cfxTo || "both";
   $("cfxpick").classList.toggle("on", Object.keys(CFX).some(cfxAmt));
 }
 
@@ -3940,6 +4041,8 @@ addEventListener("keydown", e => {
   else if (k === "0") setVary(!S.vary);
   else if (k === "c") e.shiftKey ? loopUndo() : loopRec();
   else if (k === "m") stepBeat(e.shiftKey ? -1 : 1);
+  else if (S.stickDrv && !S.stick && k === "arrowup") { e.preventDefault(); stickDrive(e.shiftKey ? 1 : .6); }
+  else if (S.stickDrv && !S.stick && (k === "arrowleft" || k === "arrowright")) { e.preventDefault(); stickBright((k === "arrowright" ? 1 : -1) * (e.shiftKey ? 1 : .5)); }
   else if (S.stick && k.startsWith("arrow")) { e.preventDefault(); setStick((k === "arrowright" || k === "arrowup" ? 1 : -1) * (e.shiftKey ? .95 : .55)); }
   else if (k === "b") toggleBass();
   else if (k === "n") setBassSound(S.bassSound + 1);
@@ -3958,6 +4061,8 @@ addEventListener("keyup", e => {
   else if (k in PC_KEYS) keyOff(PC_KEYS[k]);
   else if (k === "z") lockUp();
   else if (S.stick && k.startsWith("arrow")) setStick(0);
+  else if (S.stickDrv && k === "arrowup") stickDrive(0);
+  else if (S.stickDrv && (k === "arrowleft" || k === "arrowright")) stickBright(0);
 });
 function ensureStart() { initAudio(); const s = $("start"); if (s) s.remove(); checkLatency(); }
 // how late the speakers are: Bluetooth adds 150–250 ms, which makes playing on the beat hard
@@ -3976,7 +4081,7 @@ for (const ev of ["pointerdown", "keydown"]) addEventListener(ev, e => { if ($("
 // seq: [step, seconds]; step = "root quality ext..." (no quality + lock = diatonic) or an "@command" (takes no time unless given)
 // @pop id|text puts a pop-over beside a control; drums run under the whole demo at 100 bpm (2.4 s a bar)
 const DEMO = [
-  {cap:"chords · one finger", knobs:{sound:"keys", strum:18, perform:"block", voicing:64, bright:80, release:50, space:45}, spread:0,
+  {cap:"chords · two fingers", knobs:{sound:"keys", strum:18, perform:"block", voicing:64, bright:80, release:50, space:45}, spread:0,
    seq:[["@drums bossa",0],["@pop padgrid|Hold a chord type (top row) and stack extensions (bottom row)…",0],
         ["D min m7 9",2.4],["G maj m7",2.4],["@pop chord|…then any key picks the root. Each chord moves to the nearest notes.",0],["C maj M7 9",2.4],["A min m7",2.4]]},
   {cap:"key lock", knobs:{sound:"vintage", strum:0, bright:65, release:70, space:60}, spread:1,
@@ -3996,7 +4101,7 @@ const DEMO = [
    seq:[["@drums dembow",0],["@pop fn5|Hold the bass pad (bank B) + turn knob 1 · 18 basses: upright, reese, 808…",0],
         ...["pick","upright","fretless","moog","reese","808","bowed","house","wobble"].map(b => BASSES.indexOf(b)).flatMap((i) => [["@bass " + i, 0], [["A min m7","D maj m7","G maj M7","C maj M7"][i % 4], 1.2]])]},
   {cap:"drums · song sections", knobs:{sound:"vintage", strum:14, bright:75, release:55, space:50}, spread:1,
-   seq:[["@drums rainmaker",0],["@pop dsel|28 beats, world meets modern, or build your own. Low keys or CC pads drive them.",0],["D min m7 9",2.4],["Bb maj M7",2.4],
+   seq:[["@drums rainmaker",0],["@pop dsel|40 beats, world meets modern, or build your own. Low keys or CC pads drive them.",0],["D min m7 9",2.4],["Bb maj M7",2.4],
         ["@sec chorus",0],["@pop dschorus|Chorus: busier, louder backbeat, tambourine",0],["F maj M7 9",2.4],["C sus m7",2.4],
         ["@fill",0],["@pop dsfill|Fill: one bar on the beat's own drums, then back",0],["D min m7 9",2.4],["Bb maj M7",2.4],
         ["@sec break",0],["@pop dsbreak|Break: kick and snare drop out",0],["G min m7",2.4],["A sus m7",2.4],
@@ -4030,6 +4135,7 @@ function demoStep(spec) {
   if (r === "@v") { setKnob(KI("voicing"), vValue(+ids[0])); return; }
   if (r === "@sound") { setKnob(0, soundValue(ids[0])); $("msg").textContent = "demo · sound: " + ids[0]; return; }
   if (r === "@bass") { S.bassSound = +ids[0]; S.bass = true; $("msg").textContent = "demo · bass: " + BASSES[S.bassSound]; render(); return; }
+  SPELL = {pc: PCN[r], name: r.replace("#", "♯").replace(/(.)b/, "$1♭")};   // the chord is named the way the song spells it
   S.pads = new Set(ids.map(padIdx));
   S.qOrder = [...S.pads].filter(i => PADS[i].kind === "q");
   S.keys = [];
@@ -4047,7 +4153,11 @@ function demoPop(id, text) {
 }
 function placePop() {
   const pop = $("pop"); if (!popEl || pop.hidden) return;
-  const r = popEl.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, vw = innerWidth;
+  const r = popEl.getBoundingClientRect(), lm = $("lmsg").getBoundingClientRect();
+  // phone (lite): the control it points at is hidden, so it sits on the status line, clear of the logo and the controls
+  pop.classList.toggle("flat", !r.width && !r.height && lm.width > 0);
+  if (pop.classList.contains("flat")) { pop.classList.remove("below"); pop.style.left = lm.left + "px"; pop.style.top = (lm.top + lm.height / 2 - pop.offsetHeight / 2) + "px"; return; }
+  const pw = pop.offsetWidth, ph = pop.offsetHeight, vw = innerWidth;
   const below = r.top < ph + 24;
   const x = Math.max(8, Math.min(vw - pw - 8, r.left + r.width / 2 - pw / 2));
   pop.style.left = x + "px"; pop.style.top = (below ? r.bottom + 12 : r.top - ph - 12) + "px";
@@ -4066,7 +4176,7 @@ const SONG_FX = {
   "dusty tape":{room:.2, human:.5, swing:.2}, "perreo":{room:.1, bassLvl:1.3}, "accra sunshine":{human:.35, room:.25},
   "havana":{room:.3, human:.45, leslie:true}, "desert road":{room:.55, phase:.25, human:.3}, "glass houses":{room:.4, phase:.2, human:.25},
   "sub drop":{room:.3, phase:.2, bassLvl:1.9, human:.05, lead:"acid"}, "80s & 90s mixtape":{room:.35, human:.25}, "producers' mixtape":{room:.3, human:.3},
-  "winter medley":{room:.4, human:.3, lead:"whistle"}, "odd times":{room:.3, human:.25}, "chop shop":{room:.2, human:.45, swing:.12}};
+  "winter medley":{room:.4, human:.3, lead:"whistle"}, "odd times":{room:.3, human:.25}, "chop shop":{room:.2, human:.45, swing:.12}, "slow cooker":{room:.25, human:.55, swing:.1, vary:true}, "suspicious":{room:.2, human:.5, swing:.06, vary:true}, "mirrorball":{room:.35, human:.2, vary:true}};
 const SONGS = [
   {name:"bristol rain", genre:"trip hop", beat:"trip hop", bpm:70, bass:"sub", spread:1, vinyl:.15,
    knobs:{sound:"organ", strum:38, perform:"slop", voicing:54, bright:44, release:88, space:80},
@@ -4077,10 +4187,10 @@ const SONGS = [
    v:"Am9 Dm9 G7 CM9", c:"FM9 G7 Em7 Am9", ck:{sound:"kalimba", perform:"p1"}},
   {name:"soweto sunday", genre:"amapiano", beat:"amapiano", bpm:113, bass:"sub", spread:1,
    knobs:{sound:"keys", strum:22, perform:"block", voicing:70, bright:70, release:60, space:55},
-   v:"Fm9 Bbm9 EbM9 AbM9", c:"DbM9 C7sus Fm9 Fm9", ck:{perform:"p2", rate:"1/16"}},
+   v:"Fm9 Bbm9 EbM9 AbM9", c:"DbM9 C7sus Fm9 Fm9", ck:{perform:"p2", rate:"1/16", bm:"dotted 8th"}},
   {name:"rainmaker", genre:"80s world pop", beat:"rainmaker", bpm:96, bass:"fifth", spread:1,
    knobs:{sound:"juno", strum:0, perform:"block", voicing:60, bright:85, release:55, space:70},
-   v:"D7sus BbM7 F Csus", c:"Gm7 Bb F C", ck:{sound:"pad", perform:"up", rate:"1/16"}},
+   v:"D7sus BbM7 F Csus", c:"Gm7 Bb F C", ck:{sound:"pad", perform:"up", rate:"1/16", mix:[4, 0, -2]}},   // the pad + arp chorus sat ~11 dB under the verse, leaving the kick on top
   {name:"ipanema blue", genre:"bossa nova", beat:"bossa", bpm:126, bass:"pick", spread:0,
    knobs:{sound:"grand", strum:16, perform:"p1", rate:"1/16", voicing:64, bright:72, release:45, space:45, bm:"bossa"},
    v:"DM9 DM9 E9 E9", c:"Em7 A7 DM9 Bm7", ck:{sound:"vibes", bm:"bossa"}},
@@ -4103,10 +4213,11 @@ const SONGS = [
    knobs:{sound:"glass", strum:0, perform:"updown", rate:"1/16", voicing:70, bright:78, release:55, space:65},
    v:"Am9 FM7 Fm6 E7sus", c:"CM7 G BbM7 F", ck:{sound:"choir", perform:"up2", rate:"1/16", bm:"motown"},
    extra:[   // three turns in the style of different Radiohead eras (progressions and textures, no melodies)
-     {sec:"break", cap:"after Kid A · electric piano, stuck in a loop", chords:"CM7 DbM7 Ebadd9 Fm9 CM7 DbM7 Ebadd9 Fm9", into:"fill", k:{sound:"keys", perform:"block", strum:0, voicing:60, bright:58, release:70, space:80}},
+     {sec:"break", cap:"after Kid A · electric piano, stuck in a loop", chords:"CM7 DbM7 Ebadd9 Fm9", into:"fill", k:{sound:"keys", perform:"block", strum:0, voicing:60, bright:58, release:70, space:80}},
+     {sec:"verse", firstBeat:true, cap:"after Kid A · the same loop, the beat comes in", chords:"CM7 DbM7 Ebadd9 Fm9", k:{sound:"keys", perform:"block", strum:0, voicing:60, bright:58, release:70, space:80}},
      {sec:"verse", cap:"after In Rainbows · plucked, on the beat", chords:"Am7 FM7 C G6 Am7 FM7 C Esus", k:{sound:"pluck", perform:"block", strum:10, rate:"1/8", voicing:66, bright:80, release:45, space:60}},
-     {sec:"chorus", cap:"after Weird Fishes · interlocking arps in threes, drifting over the beat", chords:"Em9 Em9 F#m7 F#m7 DM7 DM7 Bm7 Asus", into:"fill",
-      k:{sound:"pluck", perform:"up", rate:"1/16", free:true, bm:"root–5th", voicing:58, bright:76, release:60, space:70}},
+     {sec:"chorus", cap:"after Weird Fishes · interlocking arps, rippling over the beat", chords:"Em9 Em9 F#m7 F#m7 DM7 DM7 Bm7 Asus", into:"fill",
+      k:{sound:"pluck", perform:"up", rate:"1/16", bm:"root–5th", voicing:58, bright:76, release:60, space:70}},
      {sec:"chorus", cap:"after OK Computer · chiming, falling, huge", chords:"Am Em7 G6 Dsus Am Em7 FM7 E7sus", into:"build", k:{bm:"motown", sound:"huge", perform:"harp", strum:40, voicing:68, bright:84, release:80, space:85}},
    ]},
   {name:"desert road", genre:"arabic", beat:"maqsum", bpm:100, bass:"moog", spread:1,
@@ -4148,9 +4259,23 @@ SONGS.push({name:"producers' mixtape", genre:"psych-pop, lo-fi, neo-soul, city p
   {cap:"after Jacob Collier · harmony nerd finale", beat:"lo-fi", bpm:76, bass:"fretless", mix:[-3,6,0], room:.55, human:.25, chords:"DbM7 C7 Fm9 Bbm9 EbM9 AbM7 Gdim C7sus:2", knobs:{sound:"choir", strum:25, perform:"block", voicing:66, bright:70, release:90, space:85}},
 ]});
 // hip hop: soul-chop keys over a lazy, swung lo-fi beat (progressions and feel only)
-SONGS.push({name:"chop shop", genre:"hip hop · soul chops, after J Dilla", beat:"lo-fi", bpm:86, bass:"finger", spread:1, vinyl:.12,
-  knobs:{sound:"tine", strum:26, perform:"slop", voicing:60, bright:60, release:62, space:45, bm:"groove"},
+SONGS.push({name:"chop shop", genre:"hip hop · soul chops, after J Dilla", beat:"lo-fi", bpm:86, bass:"round", spread:1, vinyl:.12,
+  knobs:{sound:"tine", strum:26, perform:"slop", voicing:60, bright:60, release:62, space:45, bm:"bossa"},
   v:"EbM9 Dm7 Gm9 C9", c:"AbM9 Gm7 Fm9 Bb7sus", ck:{sound:"vibes", perform:"block", strum:14, bright:68, bm:"motown"}, bk:{sound:"juno", release:80, space:65}});
+// slow cooker: chill 70s funk. clav chops over a popping bass, a loose Rhodes chorus; human, swing and variation all up. progressions and feel only
+SONGS.push({name:"slow cooker", genre:"70s funk · slow and greasy, after Bill Withers", beat:"70s funk", bpm:94, bass:"pick", spread:1, vinyl:.08,
+  knobs:{sound:"vintage", strum:10, perform:"p3", rate:"1/16", voicing:58, bright:62, release:30, space:35, bm:"groove"},
+  v:"Em9 Em9 A9 A9", c:"CM7 Bm7 Am9 D7sus", ck:{sound:"keys", perform:"slop", strum:22, bright:60, release:70, space:55, bm:"motown"}, bk:{sound:"organ", perform:"block", release:80, space:60}});
+// suspicious: clav funk after Stevie Wonder's Superstition era. the chords move on the half and quarter bar; the chorus slides down a half step; horn stabs in the break. progressions and feel only
+SONGS.push({name:"suspicious", genre:"clav funk · after Stevie Wonder", beat:"clav funk", bpm:100, bass:"moog", bassLo:38, spread:1,
+  knobs:{sound:"clav", strum:4, perform:"p3", rate:"1/16", voicing:56, bright:66, release:22, space:30, bm:"pump"},
+  v:"Ebm7:1.5 Ab9:.5 Ebm7:1.5 Bb7sus:.25 Bb7:.25", c:"B7:.5 Bb7:.5 Ebm7 B7:.5 Bb7:.5 Ebm7:.5 Bb7sus:.5",
+  ck:{sound:"harpejji", perform:"p1", strum:12, bright:70, release:55, space:45, bm:"8ths"}, bk:{sound:"synbrass", perform:"p2", strum:0, release:30, space:50}});
+// mirrorball: 70s disco-pop after ABBA. rolled piano in the verse, 16th string runs over a falling chorus, an "aah" choir break, octave disco bass. progressions and feel only
+SONGS.push({name:"mirrorball", genre:"70s disco-pop · after ABBA", beat:"disco", bpm:104, bass:"pick", bassLo:38, spread:1,
+  knobs:{sound:"grand", strum:40, perform:"harp", voicing:60, bright:76, release:50, space:55, bm:"disco"},
+  v:"A:.5 D:.5 A:.5 D:.5 E:.5 D:.5 A", c:"F#m:.5 B7:.5 E:.5 A:.5 D:.5 C#m:.5 Bm7:.5 E7sus:.5",
+  ck:{sound:"ensemble", perform:"up2", rate:"1/16", bright:80, release:60, space:65, bm:"disco"}, bk:{sound:"choir", perform:"block", strum:20, release:90, space:75, bm:"root"}});
 // odd times: the meter changes every section (each segment's beat sets it; chords count in that meter's bars). progressions and feel only
 SONGS.push({name:"odd times", genre:"prog & jazz · 4/4, 7/8, 5/4, 6/8, 3/4 and home", mix:true, beat:"art rock", bpm:100, bass:"fretless", spread:1,
   knobs:{sound:"tine", strum:6, perform:"p2", rate:"1/8", voicing:62, bright:66, release:55, space:60}, segs:[
@@ -4202,10 +4327,11 @@ function leadOn(n, vel = .8) {
     const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), vib = ctx.createOscillator(), vd = ctx.createGain();
     for (const [x, w] of [[o, L[1]], [o2, L[2]]]) if (WAVEFN[w] || WAVEH[w]) x.setPeriodicWave(wave(ctx, w)); else x.type = w;
     g2.gain.value = L[4]; o2.connect(g2); g2.connect(lp); o.connect(lp);
-    lp.type = "lowpass"; lp.frequency.value = L[5]; lp.Q.value = L[6];
+    const lf = Math.min(18000, L[5] * BR() / cutoff(80));   // the bright knob tilts the lead too (1× at its default)
+    lp.type = "lowpass"; lp.frequency.value = lf; lp.Q.value = L[6];
     if (L[11]) { const ws = ctx.createWaveShaper(); ws.curve = driveCurve(L[11]); ws.oversample = "2x"; lp.connect(ws); ws.connect(g); } else lp.connect(g);
-    g.connect(A.chordBus);
-    if (L[0] === "acid" || L[0] === "brass") { lp.frequency.setValueAtTime(L[5] * .4, t); lp.frequency.linearRampToValueAtTime(L[5] * 2.2, t + .05); lp.frequency.setTargetAtTime(L[5], t + .05, .2); }
+    g.connect(A.leadBus);
+    if (L[0] === "acid" || L[0] === "brass") { lp.frequency.setValueAtTime(lf * .4, t); lp.frequency.linearRampToValueAtTime(Math.min(18000, lf * 2.2), t + .05); lp.frequency.setTargetAtTime(lf, t + .05, .2); }
     vib.frequency.value = 5.6; vib.connect(vd); vd.connect(o.detune); vd.connect(o2.detune);
     o.frequency.setValueAtTime(f, t); o2.frequency.setValueAtTime(f * L[3], t); g.gain.setValueAtTime(0, t); vd.gain.setValueAtTime(0, t);
     for (const x of [o, o2, vib]) x.start(t);
@@ -4246,7 +4372,7 @@ function songParts(song) {
     : [{sec:"intro", chords:song.v}, {sec:"verse", chords:song.v + " " + song.v}, {sec:"chorus", chords:song.c + " " + song.c, into:"fill"},
        ...(song.extra ? [] : [{sec:"verseB", chords:song.v + " " + song.v}]),          // a second verse, in a different colour (songs with extra sections are long enough)
        {sec:"break", chords:song.v}, {sec:"chorus", chords:song.c + " " + song.c, into:"build"}];
-  if (song.extra) parts.splice(parts.length - 2, 0, ...song.extra.map(p => p.sec === "verse" ? {...p, sec:"verseB"} : p));   // before the break, the build and the last chorus
+  if (song.extra) parts.splice(parts.length - 2, 0, ...song.extra.map(p => p.sec === "verse" && !p.firstBeat ? {...p, sec:"verseB"} : p));   // firstBeat: keep the first verse's drums   // before the break, the build and the last chorus
   return parts;
 }
 // …and the arrangement the drums follow: bars counted from the chords; a fill / build takes the last bar before its section, end the last bar of all
@@ -4276,8 +4402,8 @@ async function playSong(song) {
   setVinyl(song.vinyl || 0);
   const X = SONG_FX[song.name] || {};
   setDrumFx(X.room ?? .25, X.phase ?? 0); setGroove(X.swing ?? 0, X.human ?? .2); setBassLvl(X.bassLvl ?? 1); demoMix(song.name);
-  S.leadSound = Math.max(0, LEAD_SOUNDS.findIndex(l => l[0] === (X.lead || "glide"))); S.leslie = !!X.leslie; applyLeslie(); setLeslieFast(!!X.fast);
-  S.spread = song.spread; S.bassSound = BASSES.indexOf(song.bass); S.bass = true; S.lock = false;
+  S.vary = !!X.vary; S.leadSound = Math.max(0, LEAD_SOUNDS.findIndex(l => l[0] === (X.lead || "glide"))); S.leslie = !!X.leslie; applyLeslie(); setLeslieFast(!!X.fast);
+  S.spread = song.spread; S.bassSound = BASSES.indexOf(song.bass); S.bass = true; S.lock = false; BASS_LO = song.bassLo ?? 40;
   S.beat = beatI; D.sec = "verse";
   S.arr = demoArr(song); AR.on = true; AR.pos = 0; AR.blk = 0; AR.bb = -1; AR.snap = null;   // the song's arrangement drives the drums (yours comes back when it stops)
   render();
@@ -4291,14 +4417,17 @@ async function playSong(song) {
     const seg = k => {
       if (!demo) return;
       const sg = song.segs[k]; if (!sg) { demoPop("dsend", `${song.name} · end`); return dTimer(stopDemo, 4000); }   // the end block plays its fill, then stops
-      setBpm(sg.bpm); if (k) selectBeat(BEATS.findIndex(x => x.name === sg.beat)); S.swing = sg.swing || 0;
+      if (k && D.on) D.bpmNext = sg.bpm; else setBpm(sg.bpm);   // the new tempo starts on the segment's downbeat, not a beat early
+      if (k) selectBeat(BEATS.findIndex(x => x.name === sg.beat)); S.swing = sg.swing || 0;
       S.leslie = !!sg.leslie; applyLeslie(); setLeslieFast(false); if (sg.lesSpeed) setLesSpeed(sg.lesSpeed, true);
       if (sg.room != null) setDrumFx(sg.room, S.drumPhase); setGroove(sg.swing || 0, sg.human ?? S.human); setVinyl(sg.vinyl || 0);
-      for (const [n, v] of Object.entries(sg.knobs)) setKnobBy(n, v); demoBass(sg.knobs.bm); segFx(sg); S.bassSound = BASSES.indexOf(sg.bass); S.bass = true;
       $("msg").textContent = `demo · ${song.name} · ${sg.cap} · ${sg.bpm} bpm`; demoPop("dsel", `${sg.cap} · ${sg.beat} · ${sg.knobs.sound} · ${sg.bass} bass`); render();
       const cb = beat(), sd = stepDur(cb), nm = meterOf(BEATS[D.pending ?? S.beat]), bar = 60 / sg.bpm / nm.sub * nm.n, ahead = (cb.len - D.i % cb.len) % cb.len;   // the next downbeat (in the bar playing now), then bars of the segment's beat
       const t0 = D.next + ahead * sd, wall = demoNow() - (A.ctx.currentTime - t0) * 1000;
       const at = (b, fn) => dTimer(fn, wall + b * bar * 1000 - demoNow());
+      at(-.09 / bar, () => {                            // the segment's sound, arp and bass land on its first downbeat (just ahead of its first chord)
+        atOverride = t0 + dShift(); for (const [n, v] of Object.entries(sg.knobs)) setKnobBy(n, v); atOverride = null;
+        demoBass(sg.knobs.bm); segFx(sg); S.bassSound = BASSES.indexOf(sg.bass); S.bass = true; render(); });
       let b = 0;
       for (const tok of sg.chords.split(" ")) { const [spec, len] = chordSpec(tok), bb = b; at(bb - .08 / bar, () => { atOverride = t0 + dShift() + bb * bar; demoStep(spec); atOverride = null; }); b += len; }
       if (sg.fastAt) at(sg.fastAt, () => { setLeslieFast(true); demoPop("stickbtn", "leslie: fast · the rotor spins up"); });
@@ -4315,7 +4444,7 @@ async function playSong(song) {
     song.medley.forEach((sg, k) => {
       const b0 = b;
       if (k) at(b - .3, () => selectBeat(BEATS.findIndex(x => x.name === sg.beat)));      // the fill before it is in the arrangement
-      at(b, () => { for (const [n, v] of Object.entries(sg.knobs)) setKnobBy(n, v); demoBass(sg.knobs.bm); segFx(sg); S.bassSound = BASSES.indexOf(sg.bass); S.bass = true;
+      at(b - .035, () => { atOverride = t0 + dShift() + b0 * bar; for (const [n, v] of Object.entries(sg.knobs)) setKnobBy(n, v); atOverride = null; demoBass(sg.knobs.bm); segFx(sg); S.bassSound = BASSES.indexOf(sg.bass); S.bass = true;
         $("msg").textContent = `demo · ${song.name} · ${sg.cap}`; demoPop("dsel", `${sg.cap} · ${sg.beat} · ${sg.knobs.sound}`); render(); });
       for (const tok of sg.chords.split(" ")) { const [r, len] = tok.split(":"); rootAt(b, r); b += +(len || 1); }
       let q = b0;
@@ -4344,8 +4473,9 @@ async function playSong(song) {
   let b = song.melody ? 1 : 0, looping = false;
   for (const {sec, chords, into, rec, loop, k: xk, cap} of parts) {
     const k = xk ? {...song.knobs, ...xk} : sec === "chorus" ? song.ck : sec === "break" ? {...song.knobs, ...(song.bk || {})} : song.knobs, b0 = b;
-    at(b, () => {
-      for (const [n, v] of Object.entries(k)) setKnobBy(n, v);
+    at(b - .09 / bar, () => {                          // just ahead of the section's first chord, pinned to its bar line: an arp or pattern starts on the downbeat
+      atOverride = t0 + dShift() + b0 * bar; for (const [n, v] of Object.entries(k)) if (n !== "mix") setKnobBy(n, v); atOverride = null;
+      const [mc, mb, md] = k.mix || [0, 0, 0]; setChordLvl(demo.lv.c * dbg(mc)); setBassLvl(demo.lv.b * dbg(mb)); setDrumLvl(demo.lv.d * dbg(md));   // a section's own trim (dB) on the song's mix
       if (!k.bm) demoBass(/^(verse|verseB|intro)$/.test(sec) && !xk ? song.knobs.bm : "root");
       if (!k.free) S.arpFree = false;
       $("msg").textContent = `demo · ${song.name} · ${cap || song.genre} · ${SECNAME[sec] || sec}${loop ? " · loop + live lead" : ""}`;
@@ -4381,8 +4511,8 @@ async function playSong(song) {
 const demoBass = m => { S.bassMove = BASS_MOVES.hasOwnProperty(m) ? m : "root"; $("bassmove").value = S.bassMove; };   // takes effect on the next chord
 const setKnobBy = (n, v) => n === "bm" ? demoBass(v) : n === "free" ? (S.arpFree = !!v) : setKnob(KI(n), typeof v !== "string" ? v : n === "sound" ? soundValue(v) : n === "perform" ? perfValue(v) : divValue(v));
 // demos run on factory settings; everything you had comes back when the demo closes
-const DEMO_FRESH = ["cfx","vary","bassMove","leslie","swing","human","drumRoom","drumPhase","vinyl","chordLvl","bassLvl","loopLvl","drumLvl","leadSound","padDrums","lowDrums","lock","latch","spread","bass","bassManual","split","lead","stick","drift","fx","beatEdits"];
-function applyLevels() { applyCfx(); setDrumFx(S.drumRoom, S.drumPhase); setGroove(S.swing, S.human); setVinyl(S.vinyl); setChordLvl(S.chordLvl); setBassLvl(S.bassLvl); setLoopLvl(S.loopLvl); setDrumLvl(S.drumLvl); }
+const DEMO_FRESH = ["cfx","vary","bassMove","leslie","stickDrv","swing","human","drumRoom","drumPhase","vinyl","chordLvl","leadLvl","cfxTo","bassLvl","loopLvl","drumLvl","leadSound","padDrums","lowDrums","lock","latch","spread","bass","bassManual","split","lead","stick","drift","fx","beatEdits"];
+function applyLevels() { applyCfx(); setDrumFx(S.drumRoom, S.drumPhase); setGroove(S.swing, S.human); setVinyl(S.vinyl); setChordLvl(S.chordLvl); setLeadLvl(S.leadLvl); setBassLvl(S.bassLvl); setLoopLvl(S.loopLvl); setDrumLvl(S.drumLvl); }
 // demo transport: a pausable clock. Paused time is subtracted, the audio engine is suspended (drums, arps and bass freeze in place),
 // and pending demo steps are held, then re-armed on resume
 const demoNow = () => performance.now() - (demo?.pausedMs || 0) - (demo?.pauseAt != null ? performance.now() - demo.pauseAt : 0);
@@ -4413,13 +4543,16 @@ function demoPause() {
   render(); renderTransport();
 }
 function demoRewind() { if (!demo || !demoFn) return; const f = demoFn, n = demoName; stopDemo(); demoName = n; demoFn = f; f(); }
-function renderTransport() { $("dtrans").hidden = !demo; if (demo) { const p = demo.pauseAt != null; $("dpause").textContent = p ? "▶" : "❚❚"; $("dpause").title = p ? "resume (space)" : "pause (space)"; $("dpause").classList.toggle("on", p); } }
+function renderTransport() { for (const b of $("dtrans").children) b.disabled = !demo;   // always there, just inactive without a demo, so nothing jumps
+  if (!demo) { $("dpause").textContent = "❚❚"; $("dpause").classList.remove("on"); }
+  if (demo) { const p = demo.pauseAt != null; $("dpause").textContent = p ? "▶" : "❚❚"; $("dpause").title = p ? "resume (space)" : "pause (space)"; $("dpause").classList.toggle("on", p); } }
 const dbg = d => Math.pow(10, (d || 0) / 20);
 // demo mix, in dB [chords, bass, drums] on top of the defaults: metered so every song sits near chords -24, bass -25, drums -17 dB
 const SONG_MIX = {"bristol rain":[-6,-3,-2], "lagos night":[-1,-3,-4], "soweto sunday":[-5,-7,-6], "rainmaker":[-4,-4,-5], "ipanema blue":[-4,-5,-9],
-  "night trap":[-5,-3,-9], "dusty tape":[-2,4,-5], "chop shop":[-2,2,-4], "perreo":[-1,-6,-5], "accra sunshine":[-1,-2,-5], "havana":[-6,2,-1], "glass houses":[3,-2,-3],
+  "night trap":[-5,-3,-9], "dusty tape":[-2,4,-5], "chop shop":[-2,0,-4], "slow cooker":[-4,0,-3], "suspicious":[-2,-2,-3], "mirrorball":[-7,0,-3], "perreo":[-1,-6,-5], "accra sunshine":[-1,-2,-5], "havana":[-6,2,-1], "glass houses":[3,-2,-3],
   "desert road":[-4,-2,7], "sub drop":[-5,-9,-11], "80s & 90s mixtape":[-2,-4,-5], "producers' mixtape":[-2,-4,-5], "winter medley":[-4,-4,-5]};
-function demoMix(name) { const [c, b, d] = SONG_MIX[name] || [-4, -4, -5]; demo.lv = {c: dbg(c), b: S.bassLvl * dbg(b), d: dbg(d)}; setChordLvl(demo.lv.c); setBassLvl(demo.lv.b); setDrumLvl(demo.lv.d); }
+const DEMO_DRUM_UP = 3, DEMO_TRIM = -2;   // dB: demo drums were mixed a touch shy; the whole demo comes down a little so the louder drums keep their peaks clean
+function demoMix(name) { const [c, b, d] = SONG_MIX[name] || [-4, -4, -5]; demo.lv = {c: dbg(c + DEMO_TRIM), b: S.bassLvl * dbg(b + DEMO_TRIM), d: dbg(d + DEMO_DRUM_UP + DEMO_TRIM)}; setChordLvl(demo.lv.c); setBassLvl(demo.lv.b); setDrumLvl(demo.lv.d); }
 function segFx(sg) {                                    // mixtape sections: own delay length and level trims (mix: [chords, bass, drums] dB)
   S.dly = sg.dly || null; applyTempo();
   const [c, b, d] = sg.mix || [0, 0, 0]; setChordLvl(demo.lv.c * dbg(c)); setBassLvl(demo.lv.b * dbg(b)); setDrumLvl(demo.lv.d * dbg(d));
@@ -4467,7 +4600,8 @@ function startDemo() {
   }
   at(t + 1.2, stopDemo);
 }
-function stopDemo() {
+function stopDemo(...a) { BASS_LO = 40; SPELL = null; return stopDemo0(...a); }
+function stopDemo0() {
   if (!demo) return; S.arpFree = false; S.dly = null; applyTempo();
   if (demo.pauseAt != null && A) A.ctx.resume();
   demo.timers.forEach(clearTimeout);
@@ -4487,13 +4621,13 @@ $("smpnagload").onclick = () => { ensureStart(); if (!SMP.on) toggleSamples(); $
 $("smpnagx").onclick = () => { sessionStorage.setItem("petal.smpnag", "x"); $("smpnag").hidden = true; };
 renderSmp();
 /* offline: a service worker keeps the page and every file it has used; "save offline" fetches the rest now */
-if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("../sw.js").catch(() => {});
 async function saveOffline() {
   if (!("caches" in window)) return flash("this browser can't save for offline");
-  const urls = ["index.html", "guide.html", "manifest.webmanifest", "favicon.svg", "icon-192.png",
-    ...["spacemono-400", "spacemono-700", "shrikhand-400", "inter-var"].map(f => `fonts/${f}.woff2`),
-    ...[...new Set(Object.values(DI).flatMap(d => d.s ? [].concat(d.s) : []))].map(n => `drums/${n}.mp3`),
-    ...Object.entries(LSMP).flatMap(([set, L]) => L.notes.map(n => `samples/${set}/${n}.mp3`))];
+  const urls = ["./", "../", "../guide.html", "../manifest.webmanifest", "../favicon.svg", "../icon-192.png",
+    ...["spacemono-400", "spacemono-700", "shrikhand-400", "inter-var"].map(f => `../fonts/${f}.woff2`),
+    ...[...new Set(Object.values(DI).flatMap(d => d.s ? [].concat(d.s) : []))].map(n => `../drums/${n}.mp3`),
+    ...Object.entries(LSMP).flatMap(([set, L]) => L.notes.map(n => `../samples/${set}/${n}.mp3`))];
   const ext = Object.values(SAMPLESETS).flatMap(def => [2, 3, 4, 5, 6].flatMap(o => def.names.map(nm => def.url(nm + o))));
   const [assets, smp] = await Promise.all([caches.open("petal-assets"), caches.open("petal-samples")]);
   let done = 0, failed = 0; const all = urls.length + ext.length, b = $("offbtn");
@@ -4505,7 +4639,7 @@ async function saveOffline() {
 }
 $("offbtn").onclick = saveOffline;
 addEventListener("offline", () => flash(localStorage.getItem("petal.offline") ? "offline · playing from the saved copy" : "offline · only what you've already played is saved"));
-$("drew").onclick = demoRewind; $("dpause").onclick = demoPause; $("dstopb").onclick = stopDemo;      // the picker opens while a demo plays too: pick another to switch, or ■ stop on the one playing
+renderTransport(); $("drew").onclick = demoRewind; $("dpause").onclick = demoPause; $("dstopb").onclick = stopDemo;      // the picker opens while a demo plays too: pick another to switch, or ■ stop on the one playing
 $("demox").onclick = () => { $("demos").hidden = true; };
 $("demos").onclick = e => { if (e.target.id === "demos") $("demos").hidden = true; };
 
@@ -4519,7 +4653,7 @@ const TUT = [
   {t:"Hold min + m7, press a key.", x:"Bottom row stacks extensions.", hl:["pad5","pad1"],
    ok:"Minor seventh.", done:e => e === "key" && S.q === "min" && S.ext.has("m7")},
   {t:"Go big: maj + M7 + 9.", hl:["pad6","pad2","pad3"],
-   ok:"Major ninth. Five notes, one finger.", done:e => e === "key" && S.q === "maj" && S.ext.has("M7") && S.ext.has("9")},
+   ok:"Major ninth. Five notes: one hand on the colour, one finger on the root.", done:e => e === "key" && S.q === "maj" && S.ext.has("M7") && S.ext.has("9")},
   {t:"Hold min + m7 and play A, D, G.", x:"Watch the keyboard: each chord moves to the nearest notes.", hl:["pad5","pad1","kb"],
    ok:"That's voice leading — no jumping around.", done:e => { if (e !== "key" || !held("min","m7")) return false; (TUT.seen ||= new Set()).add(S.root); return TUT.seen.size >= 3; }},
   {t:"Hold a key, then change pads while it rings.", x:"Shared notes keep sounding.", hl:["padgrid"],
@@ -4551,7 +4685,7 @@ const TUT = [
   {t:"Click 'stick: bend' (top) to make it 'stick: arp', then hold a chord and push the joystick.", x:"Up = arp up, down = arp down (left/right too); further = faster. Arrow keys work too.", hl:["stickbtn"],
    ok:"Let go and the arp stops.", done:e => e === "stick"},
   {t:"Hold the tap pad (bank B) for a second.", x:"Drums start. Hold tap + turn knob 1 to change beat, knob 2 for level. Or Enter / M.", hl:["fn7","drums"],
-   ok:"37 beats in 7 meters. Click the grid to edit one, or clear it and save your own.", done:e => e === "drums"},
+   ok:"40 beats in 7 meters. Click the grid to edit one, or clear it and save your own.", done:e => e === "drums"},
   {t:"Press ▶ in the song arranger (loop card), or 9.", x:"The drums follow the song, block by block: intro, verse, chorus… edit opens the timeline.", hl:["arplay"],
    ok:"A whole song. 9 again stops it; vary (0) lets the drummer breathe.", done:() => AR.on},
   {t:"Pick a chord effect under the knobs and raise its slider.", x:"phaser, flanger, drive, filter, human. Several can be on at once.", hl:["cfxl"],
@@ -4594,13 +4728,15 @@ function tutEvent(e, d) {
   if (st.done.length === 0) {                  // a setting: it has to stay right for a moment (no passing through it on the way)
     if (e !== "poll") return;
     if (!st.done()) { if (tut.since) { tut.since = 0; $("tuttext").textContent = st.x || ""; $("tuttext").classList.remove("almost"); } return; }
-    if (!tut.since) { tut.since = performance.now(); $("tuttext").textContent = "✓ … leave it there"; $("tuttext").classList.add("almost"); return; }
-    if (performance.now() - tut.since < 900) return;
+    if (tut.auto !== tut.i) {
+      if (!tut.since) { tut.since = performance.now(); $("tuttext").textContent = "✓ … leave it there"; $("tuttext").classList.add("almost"); return; }
+      if (performance.now() - tut.since < 900) return;
+    }
     $("tuttext").classList.remove("almost");
   } else if (!st.done(e, d)) return;
   tut.wait = true;
   const tx = $("tuttext"); tx.textContent = "✓ " + st.ok; tx.classList.add("ok");
-  setTimeout(() => { if (!tut) return; tut.wait = false; tut.i++; tutShow(); }, 2200);
+  setTimeout(() => { if (!tut) return; tut.wait = false; tut.i++; tutShow(); }, tut.auto === tut.i ? 600 : 2200);
 }
 function tutNext() { if (!tut) return; if (tut.steps[tut.i].end) return tutEnd(); tut.wait = false; tut.i++; tutShow(); }
 // panic: everything stops now, no fills
@@ -4625,7 +4761,10 @@ function tutHush() {
   S.keys = []; S.pads.clear(); refresh(false); render();
 }
 function tutClear() { (TUT.timers || []).forEach(clearTimeout); TUT.timers = []; }
-$("tutdo").onclick = () => { const st = tut?.steps[tut.i]; if (!st?.doit) return; ensureStart(); tutClear(); st.doit(); };
+$("tutdo").onclick = () => { const st = tut?.steps[tut.i]; if (!st?.doit) return; ensureStart(); tutClear();
+  const i = tut.i; tut.auto = i; st.doit();
+  // do it for me also moves on: as soon as the step registers, or now if it was instant (timed ones, like recording, finish first)
+  setTimeout(() => { if (tut && tut.i === i && !tut.wait && !TUT.timers.length) tutNext(); }, 1500); };
 // play chords one a bar, the way you would (pads + key)
 function tutPlay(chords, then) {
   const bar = 240 / S.bpm * 1000; let t = 0;
@@ -4659,11 +4798,11 @@ function songTut(sg) {
      done:() => perf() === K.perform && (!seq || DIVS[zone(K_("rate"), DIVS.length)][0] === K.rate), doit:() => { setKnobBy("perform", K.perform); if (seq) setKnobBy("rate", K.rate); }},
     {t:`Hold the bass pad and turn knob 1 to ${sg.bass}.`, x:"Or scroll on the bass pad, or N.", hl:["fn5","knob0"], ok:"Bass set.",
      done:() => S.bass && !S.bassManual && BASSES[S.bassSound] === sg.bass, doit:() => { S.bassManual = false; setBassSound(BASSES.indexOf(sg.bass)); }},
-    {t:"Play the verse, one chord a bar.", x:sg.v.split(" ").map(howTo).join(" · "), hl:["padgrid"], keys:rootKeys(sg.v), start:() => { ROOTS.length = 0; },
+    {t:/:/.test(sg.v) ? "Play the verse. Some chords last half a bar or less." : "Play the verse, one chord a bar.", x:sg.v.split(" ").map(howTo).join(" · "), hl:["padgrid"], keys:rootKeys(sg.v), start:() => { ROOTS.length = 0; },
      ok:"Verse.", done:e => e !== "poll" ? false : playedRoots(roots(sg.v)), doit:() => tutPlay(sg.v + " " + sg.v)},
     {t:"Chorus: press chorus, then play the chorus chords.", x:"chorus (or 2) · " + sg.c.split(" ").map(howTo).join(" · "), hl:["dschorus","padgrid"], keys:rootKeys(sg.c),
      start:() => { ROOTS.length = 0; }, ok:"Chorus.", done:e => e === "poll" && D.sec === "chorus" && playedRoots(roots(sg.c)),
-     doit:() => { drumCmd("chorus"); for (const [n, v] of Object.entries(sg.ck || {})) setKnobBy(n, v); tutPlay(sg.c + " " + sg.c); }},
+     doit:() => { drumCmd("chorus"); for (const [n, v] of Object.entries(sg.ck || {})) if (n !== "mix") setKnobBy(n, v); tutPlay(sg.c + " " + sg.c); }},
     {t:"Break, then build back in.", x:"break (3) drops the kick and snare. build (5): a snare roll into the chorus.", hl:["dsbreak","dsbuild"], ok:"Tension, release.",
      done:e => e === "poll" && (D.kind === "build" || D.buildQ), doit:() => { drumCmd("break"); tutPlay(sg.v, () => drumCmd("build")); }},
     {t:"End it.", x:"end (6): a fill, a final hit, stop.", hl:["dsend"], ok:"Fin.", done:e => e === "end", doit:() => { drumCmd("end"); tutPlay(sg.v.split(" ")[0]); }},
@@ -4681,6 +4820,11 @@ function tutStart(steps, name) { if (demo) stopDemo(); ensureStart(); TUT.seen =
 $("tutbtn").onclick = () => tut ? tutEnd() : tutStart(TUT, "tutorial");
 $("songtut").onclick = () => tutStart(SONG_TUT, "first song");
 $("start")?.addEventListener("click", () => { if (location.hash === "#firstsong") setTimeout(() => tutStart(SONG_TUT, "first song"), 60); });
+// app/#demo=bristol-rain: the sound-on button becomes "play bristol rain" and starts it (browsers need that one click)
+{ const m = /^#demo=(.+)/.exec(location.hash), slug = x => x.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const song = m && SONGS.find(g => slug(g.name) === slug(decodeURIComponent(m[1])));
+  if (song && $("start")) { $("start").textContent = "▶ play " + song.name;
+    $("start").addEventListener("click", () => setTimeout(() => { playSong(song); history.replaceState(null, "", location.pathname); }, 60), {once:true}); } }
 setInterval(() => tutEvent("poll"), 300);                  // state-based steps check themselves
 // first song: bristol rain, by hand
 const SONG_TUT = [
@@ -4739,6 +4883,7 @@ $("fxdly").oninput = e => fxSet("dly", e.target.value / 100);
 $("fxdrift").oninput = e => { S.drift = e.target.value / 100; save(); };
 $("fxvinyl").oninput = e => setVinyl(e.target.value / 100);
 $("fxreset").onclick = () => { delete S.fx[currentSound()]; S.drift = 1; S.cfx = {}; applyFx(); renderFx(); save(); };
+$("cfxto").onchange = e => { S.cfxTo = e.target.value; applyCfx(); save(); e.target.blur(); flash("effects on " + (S.cfxTo === "both" ? "chords and lead" : S.cfxTo)); };
 $("cfxpick").onchange = e => { S.cfxPick = e.target.value; renderFx(); save(); e.target.blur(); };
 $("cfxamt").oninput = e => { const k = S.cfxPick in CFX ? S.cfxPick : "phaser", v = e.target.value / 100; S.cfx = {...S.cfx, [k]: v}; if (!v) delete S.cfx[k];
   applyCfx(); const o = $("cfxpick").selectedOptions[0]; if (o) o.textContent = k + (v ? " " + e.target.value : ""); $("cfxpick").classList.toggle("on", Object.keys(CFX).some(cfxAmt)); save(); };
@@ -4746,17 +4891,17 @@ function setVol(v) { S.vol = Math.max(0, Math.min(1.25, v)); if (A) A.master.gai
 $("vol").oninput = e => setVol(e.target.value / 100);
 function setBassLvl(v) { S.bassLvl = Math.max(0, Math.min(3, v)); if (A) A.bassBus.gain.setTargetAtTime(S.bassLvl, A.ctx.currentTime, .03); $("bvol").value = Math.round(S.bassLvl * 100); $("bvol").title = `bass volume ${Math.round(S.bassLvl * 100)}% (hold bass pad + knob 2)`; save(); }
 $("bvol").oninput = e => setBassLvl(e.target.value / 100);
-$("clvl").oninput = e => setChordLvl(e.target.value / 100);
+$("clvl").oninput = e => setChordLvl(e.target.value / 100); $("ldlvl").oninput = e => setLeadLvl(e.target.value / 100);
 $("llvl").oninput = e => setLoopLvl(e.target.value / 100);
-[["clvl", setChordLvl, 1], ["bvol", setBassLvl, 1], ["dlvl", setDrumLvl, 1], ["llvl", setLoopLvl, 1], ["fxvinyl", setVinyl, 0], ["vol", setVol, 1]]
+[["clvl", setChordLvl, 1], ["ldlvl", setLeadLvl, 1.25], ["bvol", setBassLvl, 1], ["dlvl", setDrumLvl, 1], ["llvl", setLoopLvl, 1], ["fxvinyl", setVinyl, 0], ["vol", setVol, 1]]
   .forEach(([id, fn, d]) => $(id).ondblclick = () => fn(d));
 $("vol2").oninput = e => setVol(e.target.value / 100); $("vol2").ondblclick = () => setVol(1);
 // mute / solo: applied on top of each channel's level, never changes the saved level
-const MS = {clvl:{m:0,s:0}, bvol:{m:0,s:0}, dlvl:{m:0,s:0}, llvl:{m:0,s:0}, fxvinyl:{m:0,s:0}};
+const MS = {clvl:{m:0,s:0}, ldlvl:{m:0,s:0}, bvol:{m:0,s:0}, dlvl:{m:0,s:0}, llvl:{m:0,s:0}, fxvinyl:{m:0,s:0}};
 function applyMix() {
   if (!A) return; const t = A.ctx.currentTime, solo = Object.values(MS).some(c => c.s);
   const on = id => !MS[id].m && (!solo || MS[id].s) ? 1 : 0;
-  A.chordBus.gain.setTargetAtTime(S.chordLvl * on("clvl"), t, .03); A.bassBus.gain.setTargetAtTime(S.bassLvl * on("bvol"), t, .03);
+  A.chordBus.gain.setTargetAtTime(S.chordLvl * on("clvl"), t, .03); A.cleanBus.gain.setTargetAtTime(S.chordLvl * on("clvl"), t, .03); A.leadBus.gain.setTargetAtTime(S.leadLvl * on("ldlvl"), t, .03); A.bassBus.gain.setTargetAtTime(S.bassLvl * on("bvol"), t, .03);
   A.drumBus.gain.setTargetAtTime(S.drumLvl * on("dlvl"), t, .03); A.cymBus.gain.setTargetAtTime(S.drumLvl * on("dlvl"), t, .03); A.loopOut.gain.setTargetAtTime(S.loopLvl * on("llvl"), t, .03);
   A.vinylG.gain.setTargetAtTime(on("fxvinyl"), t, .1);
   for (const id in MS) { const l = $(id).closest("label"); l.classList.toggle("muted", !on(id)); l.querySelectorAll(".ms button").forEach(b => b.classList.toggle("on", !!MS[id][b.dataset.k])); }
@@ -4768,8 +4913,8 @@ for (const id in MS) { const l = $(id).closest("label"), d = document.createElem
     MS[id][k] ^= 1; applyMix(); };
   l.appendChild(d); }
 for (const f of ["setChordLvl","setBassLvl","setDrumLvl","setLoopLvl","setVinyl"]) { const o = window[f]; window[f] = function (...a) { const r = o.apply(this, a); if (Object.values(MS).some(c => c.m || c.s)) applyMix(); return r; }; }
-function mixOut() { for (const id of ["clvl","bvol","dlvl","llvl","fxvinyl","vol2"]) $(id + "o").textContent = $(id).value + "%"; }
-for (const id of ["clvl","bvol","dlvl","llvl","fxvinyl","vol","vol2"]) $(id).addEventListener("input", mixOut);
+function mixOut() { for (const id of ["clvl","ldlvl","bvol","dlvl","llvl","fxvinyl","vol2"]) $(id + "o").textContent = $(id).value + "%"; }
+for (const id of ["clvl","ldlvl","bvol","dlvl","llvl","fxvinyl","vol","vol2"]) $(id).addEventListener("input", mixOut);
 $("mixbtn").onclick = e => { e.stopPropagation(); const open = $("mixpop").hidden; $("mixpop").hidden = !open; sleepFx(); $("mixbtn").classList.toggle("on", open); $("mixbtn").setAttribute("aria-expanded", open); mixOut(); };
 $("mixpop").onclick = e => e.stopPropagation();
 // channel meters: peak, dB scale (−48…0), fast attack, slow fall; only drawn while the mixer is open
@@ -4810,7 +4955,7 @@ $("stickbtn").onclick = e => {           // bend → arp → leslie → bend · 
   ensureStart();
   if (S.leslie && e.shiftKey) { setLeslieFast(!S.lesFast); return; }
   stickX = stickY = 0; if (S.stick) setStick(0);
-  if (!S.stick && !S.leslie) S.stick = true; else if (S.stick) { S.stick = false; S.leslie = true; } else S.leslie = false;
+  if (S.stickDrv) { S.stickDrv = false; stickDrive(0); stickBright(0); } else if (!S.stick && !S.leslie) S.stick = true; else if (S.stick) { S.stick = false; S.leslie = true; } else { S.leslie = false; S.stickDrv = true; flash("stick: drive · ← → bright, push up for drive" + (S.cfxTo === "both" ? "" : " (on " + S.cfxTo + ")")); }
   applyLeslie(); render(); };
 // starting point: "set start" saves the current settings; reset = tap for your start, double-tap for factory
 $("startbtn").onclick = () => { clearTimeout(saveT); localStorage.setItem("petal.start", JSON.stringify(snapshot())); flash("saved as your starting point"); };
@@ -4843,7 +4988,7 @@ function drawMap() {
   $("maptabs").querySelectorAll("button").forEach(b => b.onclick = () => { mapBank = b.dataset.t; drawMap(); });
   const knobs = `<div class="mknobs">${KNOBS.map((k, i) => `<div class="mknob" id="mk${i}"><i style="--a:${-135 + k.v / 127 * 270}deg"></i><span>${i + 1} · ${k.name}</span></div>`).join("")}</div>`;
   const sc = MAP.stick ?? STICK_DEFAULT;
-  const stick = S.stick ? `↑ arp up · ↓ arp down<br>(→ / ← too) · further = faster<br><small>up = CC${sc.up}, down = CC${sc.down}: the factory MPK sends CC1 both ways, so set Y− to CC${sc.down} in Akai's editor (or use learn)</small>` : "← → pitch bend<br>↑↓ vibrato<br><small>arp mode: 'stick' button</small>";
+  const stick = S.stick ? `↑ arp up · ↓ arp down<br>(→ / ← too) · further = faster<br><small>up = CC${sc.up}, down = CC${sc.down}: the factory MPK sends CC1 both ways, so set Y− to CC${sc.down} in Akai's editor (or use learn)</small>` : S.stickDrv ? "← → bright<br>↑ drive<br><small>back to centre = your settings</small>" : "← → pitch bend<br>↑↓ vibrato<br><small>arp mode: 'stick' button</small>";
   const lowLabel = S.split ? "chords (split · key lock)" : S.lead ? "lead" : S.bass && S.bassManual ? "manual bass" : S.lowDrums ? "drum controls" : "chord roots";
   $("mapbody").innerHTML = `
     <div class="mpk">
@@ -4949,7 +5094,7 @@ $("fngrid").addEventListener("wheel", e => { const el = e.target.closest(".fn");
   e.preventDefault(); setBassSound(S.bassSound + (e.deltaY > 0 ? 1 : -1)); }, {passive:false});
 $("leadsnd").innerHTML = LEAD_SOUNDS.map((l, i) => `<option value="${i}">lead: ${l[0]}</option>`).join("");
 $("leadsnd").onchange = e => { S.leadSound = +e.target.value; save(); e.target.blur();
-  if (!LEAD.held.length && A) { const n = 72 + S.tonic; leadOn(n, .8); setTimeout(() => { leadOn(n + 7, .8); leadOff(n); }, 260); setTimeout(() => leadOff(n + 7), 700); } };
+  if (!LEAD.held.length && A) { const n = 72 + S.tonic; leadOn(n, .8); setTimeout(() => leadOff(n), 450); } };   // one note to audition it
 { const parts = [["chords","chords","as played: strums, arps, patterns"],["block","block chord","the held chord, plain"],["bass","bass",""],["lead","lead",""],["drums","drums","GM kit"]],
     flags = [["clock","clock out","24 ppqn + start/stop with the drums"],["follow","follow clock in","tempo + start/stop from a DAW"]];
   const chSel = k => `<select data-ch="${k}" aria-label="${k} channel">` + Array.from({length:16}, (_, i) => `<option value="${i + 1}">ch ${i + 1}</option>`).join("") + `</select>`;
@@ -4995,7 +5140,7 @@ function applyPreset(d) {
   for (const k of PRESET_KEYS) if (k in d) S[k] = structuredClone(d[k]);
   S.auto = null; S.jarp = null; stickX = stickY = 0; D.pending = null; D.shown = null;
   KNOBS.forEach((_, i) => renderKnob(i));
-  applyFx(); applyTempo(); renderFx(); setDrumLvl(S.drumLvl); setVol(S.vol); setBassLvl(S.bassLvl); setVinyl(S.vinyl); setChordLvl(S.chordLvl); setLoopLvl(S.loopLvl); setDrumFx(S.drumRoom, S.drumPhase); layoutMain(); render();
+  applyFx(); applyTempo(); renderFx(); setDrumLvl(S.drumLvl); setVol(S.vol); setBassLvl(S.bassLvl); setVinyl(S.vinyl); setChordLvl(S.chordLvl); setLeadLvl(S.leadLvl); setLoopLvl(S.loopLvl); setDrumFx(S.drumRoom, S.drumPhase); layoutMain(); render();
 }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 // slots for PROG CHANGE pads: your presets (A–Z), then the starters
@@ -5110,7 +5255,7 @@ $("kitpick").onchange = e => { setKit(e.target.value); e.target.blur(); };
 $("basspick").onchange = e => { ensureStart(); S.bassManual = false; setBassSound(+e.target.value); e.target.blur(); };
 if (localStorage.getItem("petal.samples") === "1") { SMP.on = true; const go = () => loadSamples(); addEventListener("pointerdown", go, {once:true}); addEventListener("keydown", go, {once:true}); }
 renderSmp(); renderLoop(); $("vol").value = $("vol2").value = Math.round(S.vol * 100); $("bvol").value = Math.round(S.bassLvl * 100);
-  $("clvl").value = Math.round(S.chordLvl * 100); $("llvl").value = Math.round(S.loopLvl * 100); $("fxvinyl").value = Math.round(S.vinyl * 100);
+  $("clvl").value = Math.round(S.chordLvl * 100); $("ldlvl").value = Math.round(S.leadLvl * 100); $("llvl").value = Math.round(S.loopLvl * 100); $("fxvinyl").value = Math.round(S.vinyl * 100);
   $("droom").value = Math.round(S.drumRoom * 100); $("dphase").value = Math.round(S.drumPhase * 100);
   $("dswing").value = Math.round(S.swing * 100); $("dhuman").value = Math.round(S.human * 100); mkSync();
 { const m = localStorage.getItem("petal.flash"); if (m) { localStorage.removeItem("petal.flash"); flash(m); } }

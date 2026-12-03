@@ -1,7 +1,7 @@
 // petal offline cache. Pages: network first, falling back to the cache. Files: cache first, refreshed in the background.
 // Sampled Rhodes/grand live in the page's own "petal-samples" cache; this worker only reads them.
-const SHELL = "petal-shell-v1", ASSETS = "petal-assets";
-const CORE = ["./", "index.html", "guide.html", "manifest.webmanifest", "favicon.svg", "favicon-32.png", "icon-192.png",
+const SHELL = "petal-shell-v2", ASSETS = "petal-assets";
+const CORE = ["./", "index.html", "app/", "guide.html", "manifest.webmanifest", "favicon.svg", "favicon-32.png", "icon-192.png",
   "fonts/spacemono-400.woff2", "fonts/spacemono-700.woff2", "fonts/shrikhand-400.woff2", "fonts/inter-var.woff2"];
 
 self.addEventListener("install", e => {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(timeout(fetch(r), 4000).then(res => {
       if (res.ok) { const c = res.clone(); caches.open(SHELL).then(s => s.put(r, c)); }
       return res;
-    }).catch(async () => (await caches.match(r, {ignoreSearch:true})) || (await caches.match("index.html")) || Response.error()));
+    }).catch(async () => (await caches.match(r, {ignoreSearch:true})) || (new URL(r.url).pathname.includes("/app") && await caches.match("app/")) || (await caches.match("index.html")) || Response.error()));
     return;
   }
   if (same) {
