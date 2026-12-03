@@ -1,7 +1,8 @@
 {
+  "id": "/app/",
   "name": "petal · chord machine",
   "short_name": "petal",
-  "description": "A chord machine for MIDI keyboards and iPad: voice-led chords with two fingers, 42 sounds, 16 scales, arps, bass lines, 40 drum beats in 7 meters, a song arranger, a looper and demo songs. Works offline.",
+  "description": "A chord machine for MIDI keyboards, iPad and phones: voice-led chords with two fingers, 42+ sounds, 16 scales, arps, bass lines with movement, 40+ drum beats in 7 meters, human feel and swing, a song arranger, a looper and 19+ demo songs. Works offline.",
   "start_url": "app/",
   "scope": "./",
   "display": "standalone",
@@ -43,14 +44,36 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "petal playing a chord with key lock and drums"
+      "label": "petal playing the mirrorball demo"
     },
     {
       "src": "screenshot-phone.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "petal on a phone"
+      "label": "pocket petal on a phone, playing the suspicious demo"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play",
+      "url": "app/",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Guide",
+      "url": "guide.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
