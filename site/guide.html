@@ -103,7 +103,8 @@
   <h3>the screen</h3>
   <table>
     <tr><td>top</td><td>the <b>display</b> (chord, notes, bass), then the <b>pads</b>: bank A (chord types + extensions) beside bank B (the eight knob pages). The bank you last played on the MPK is outlined.</td></tr>
-    <tr><td>middle</td><td>the 8 <b>knobs</b>, the <b>drums</b>, and a panel that shows <b>loop · song</b> or the <b>key</b> picker (its tabs, top right).</td></tr>
+    <tr><td>middle</td><td>the 8 <b>knobs</b>, the <b>drums</b>, and the <b>loop</b> card with the song underneath.</td></tr>
+    <tr><td>pop-outs</td><td>a button with <b>↗</b> opens one: the mixer (<b>mix ↗</b>), the <b>key</b> picker (the chip at the top right of the chord display), the <b>song arranger</b> and the drum mixer. They float above the page, stay open until × or <kbd>Esc</kbd>; the mixers and the arranger drag by their title.</td></tr>
     <tr><td>bottom</td><td>the <b>keys</b>, taking whatever height is left. Drag the keys card by its title to put it above the rest.</td></tr>
   </table>
   <p>Phones and narrow windows stack the cards in one column.</p>
@@ -166,9 +167,9 @@
   <h3>voice leading</h3>
   <p>Each chord moves to the nearest notes of the last one, so changes sound smooth. Note names are spelled for the key and chord: D♭ major, not C♯; G♯ in C♯m. <b>Knob 5 · voicing</b> walks the same chord up or down; <kbd>,</kbd> <kbd>.</kbd> nudge it a step. <b>spread</b> (hold <b>key</b> + knob 4) opens the voicing: close, open, wide.</p>
   <h3>key lock</h3>
-  <p>Turn on <b>key lock</b> and every key plays the chord that fits the key, with no theory needed. Pick the key in the <b>key</b> panel (its tab sits beside loop · song), or hold the <b>key</b> pad (bank B) and press a key. Tap the key pad to lock. Pads still override.</p>
+  <p>Turn on <b>key lock</b> and every key plays the chord that fits the key, with no theory needed. Pick the key in the <b>key</b> pop-out (the chip at the top right of the chord display), or hold the <b>key</b> pad (bank B) and press a key. Tap the key pad to lock. Pads still override.</p>
   <h3>scales</h3>
-  <p>16 of them, in the menu in the key panel (or hold <b>key</b> + knob 3):</p>
+  <p>16 of them, in the menu in the key pop-out (or hold <b>key</b> + knob 3):</p>
   <table>
     <tr><td>basic</td><td>major · minor</td></tr>
     <tr><td>modes</td><td>dorian · phrygian · lydian · mixolydian · locrian · harmonic minor · melodic minor</td></tr>
@@ -407,26 +408,30 @@
 
 <section id="loop" data-t="loop · song">
   <h2>loop &amp; record</h2>
-  <p class="lead">The loop · record card: a looper, a file recorder and, under them, the song arranger.</p>
+  <p class="lead">The loop · record card: a looper, a file recorder and, under them, the song.</p>
   <h3>looper</h3>
   <table>
-    <tr><td>● rec</td><td>record from the next bar (if the drums run); press again to close the loop. Its length snaps to whole bars.</td></tr>
+    <tr><td>● rec</td><td>it says when it starts: <b>next bar</b> while the drums run (the length then snaps to whole bars), <b>now</b> without them. Press again to close the loop.</td></tr>
     <tr><td>overdub</td><td>press ● again while it plays to add a layer on the next pass</td></tr>
     <tr><td>▶ / ■</td><td>play / stop the loop, in time with the drums</td></tr>
     <tr><td>↶ · ✕</td><td>undo the last layer · clear</td></tr>
     <tr><td>slots</td><td>10 loop slots, kept in this browser: <b>save to</b> a slot, <b>load</b> one back (it plays in time with the drums), or <b>delete</b> it. Layers are kept, so ↶ still works after loading</td></tr>
     <tr><td>● rec file</td><td>record everything you hear and download it as an audio file</td></tr>
   </table>
-  <p>The loop records chords, bass and lead (not drums, which keep running live). <kbd>C</kbd> records / overdubs, <kbd>⇧C</kbd> undoes.</p>
+  <p>The loop records audio: chords, bass and lead, not drums, which keep running live. <kbd>C</kbd> records / overdubs, <kbd>⇧C</kbd> undoes.</p>
   <div class="tip">Try it: record a 4-bar verse, switch to <b>keys: lead</b> and play a melody over it. That's what the bristol rain demo does.</div>
+  <h3>the song strip</h3>
+  <p>Under the looper, the whole song to scale: each section as wide as its bars, a playhead, and where you are (<b>chorus · 3/8 · 0:52 / 2:06</b>). <b>Click a section to jump there</b>: it starts on the next bar line, so the groove doesn't stumble. Stopped, it starts the song from that section. <b>▶</b> (<kbd>9</kbd>) plays from the top.</p>
   <h3 id="song">song arranger</h3>
-  <p>Lay out a song as blocks, each a section and a length in bars: <b>intro 4 · verse 8 · chorus 8 · verse B 8 · build 2 · chorus 8 · end</b>. Sections: intro, verse, verse B, chorus, break, fill, build, end. <b>▶</b> (<kbd>9</kbd>) plays it: the drums follow it bar by bar, and the current block lights up as it plays. Without an <b>end</b> it goes round again.</p>
+  <p><b>arranger ↗</b> opens it. Lay out a song as blocks, each a section and a length in bars: <b>intro 4 · verse 8 · chorus 8 · verse B 8 · build 2 · chorus 8 · end</b>. Sections: intro, verse, verse B, chorus, break, fill, build, end. <b>▶</b> (<kbd>9</kbd>) plays it: the drums follow it bar by bar, and the current block lights up as it plays. Without an <b>end</b> it goes round again.</p>
   <ul>
-    <li>Tap a section below the strip to add it. Click a block to change its bars (1 · 2 · 4 · 8 · 16). <b>×</b> or long-press removes it; drag to move it.</li>
-    <li><b>edit</b> pops it out: a bigger timeline with blocks sized by their bars, <b>− +</b> for bars, and big buttons for iPad. Save and load named songs there. Close it (Esc) and the song keeps playing.</li>
+    <li>Tap <b>+ section</b> to add one. <b>− +</b> sets its bars, × removes it, drag its name to move it, <b>double-click</b> to jump there. <b>clear</b> empties the song.</li>
+    <li><b>chords</b>: type a progression on a block, in chord names: <b>Dm7 BbM7 F C</b>. Each chord is a bar; <b>C:2</b> holds two, <b>G:.5</b> half. It repeats to fill the block, plays in the block's sound, and lands on the bar lines. A fill or build left empty carries on the progression before it; a section left empty is yours to play. A name petal doesn't know turns the field red.</li>
+    <li>Save and load named songs at the bottom. Close it (Esc) and the song keeps playing.</li>
+    <li><b>key</b>: a song keeps its key (tonic, scale, key lock). It's saved with the song and set when the song loads or ▶ starts it; <b>key · …</b> in the header takes the key you're in now. Each block can have <b>its own key</b> (the menu under its sound): it changes on the block's first bar, and the next block without one goes back to the song's key. The strip shows it (<b>chorus · E</b>).</li>
     <li><b>a preset per block</b>: in the pop-out, a block can switch to one of your presets (or a starter) as it starts: sound, knobs, fx, beat, bass. The song's tempo wins. A block with no preset keeps what's playing, and your own setup comes back when the song stops.</li>
     <li>Pressing a section by hand (not fill) takes over from the song.</li>
-    <li>Demos play on their own arrangements here; <b>copy to my songs</b> keeps one.</li>
+    <li><b>copy song</b> (demo list) makes a demo your own: its beat, tempo, sounds, knobs, effects and mix become your setup, and its arrangement lands here with the demo's chords and section sounds on the blocks: ▶ plays the whole song, and you can play lead over it or change any block.</li>
     <li>The song is saved with your settings and with presets.</li>
   </ul>
   <h3 id="midi">practise with a MIDI file</h3>

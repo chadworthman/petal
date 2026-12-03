@@ -237,14 +237,18 @@
   main:not(.bankb) #padgrid,main.bankb #fngrid{outline-color:color-mix(in srgb,var(--accent) 55%,transparent)} main.bankb #pads .banklabel{color:var(--accent)}
   /* layout C */
   main.lc.lc{grid-template-columns:minmax(0,.78fr) minmax(0,1.12fr) minmax(0,.8fr)}
-  main.lc :is(#loop,#key){grid-area:panel} main.lc :is(#loop,#key):not(.panelon){display:none}
+  main.lc #loop{grid-area:panel}
+  /* key: a pop-out in the wide layout, opened from the chip on the chord display */
+  #keychip,#keyx{display:none} main.lc #chord{position:relative}
+  main.lc #keychip{display:block;position:absolute;top:7px;right:10px;font-size:11px;padding:1px 9px;height:22px;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  main.lc #keychip.lk{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 60%,transparent)} main.lc #keychip.on{background:linear-gradient(var(--on1),var(--on2));color:var(--ont);border-color:var(--onb)}
+  main.lc #key{position:fixed;z-index:9;width:440px;height:auto!important;min-height:0!important;max-height:none!important;display:none;justify-content:flex-start;gap:10px;padding:12px 14px 14px;border:1px solid var(--rule2);border-radius:var(--r);background:linear-gradient(var(--plate),var(--plate2));box-shadow:var(--menush,0 24px 50px rgba(0,0,0,.45))}
+  main.lc #key.kpop{display:flex} main.lc #keyx{display:block;position:absolute;top:8px;right:10px;padding:0 8px;height:22px}
   main.lc .dknobs{position:absolute;top:4px;left:72px;right:10px;margin:0;display:flex;align-items:center;gap:8px} main.lc .dknobs select{height:22px;line-height:18px;font-size:10.5px;padding:0 4px;flex:none}
   main.lc .dknobs label{font-size:10px;gap:3px;flex:1 1 0;min-width:0;display:flex;align-items:center} main.lc .dknobs input[type=range]{width:auto;flex:1 1 0;min-width:24px}   /* room/swing/human/phase share the title row */
   #fngrid .fn.pg{box-shadow:inset 0 0 0 2px var(--accent),0 0 10px color-mix(in srgb,var(--accent) 45%,transparent)} #fngrid .fn.pg b{color:var(--accent)}
-  #paneltabs{display:none} main.lc #paneltabs{grid-area:panel;align-self:start;justify-self:end;display:flex;gap:3px;margin:6px 10px 0 0;z-index:3}
-  #paneltabs button{font-size:10.5px;padding:1px 8px;height:20px;border-radius:5px;border-bottom-width:2px} #paneltabs button.on{background:linear-gradient(var(--on1),var(--on2));color:var(--ont);border-color:var(--onb)}
   main.lc #pads{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start} main.lc #pads>.banklabel{display:none} main.lc #padgrid{grid-column:1;grid-row:1} main.lc #fngrid{grid-column:2;grid-row:1}
-  main.lc #pads .pad,main.lc #pads .fn{min-height:0} main.lc #key{justify-content:flex-start;padding-top:40px}
+  main.lc #pads .pad,main.lc #pads .fn{min-height:0}
   .bassline{display:none} #knobs:not([data-page="fx"]) #fxrow{display:none}
   main.lc :is(#drums,#loop,#key,#knobs){height:var(--panelh,284px);overflow:hidden auto} main.lc #knobgrid{gap:4px 8px} main.lc .knob{padding:1px 2px}
   main.lc.lc #kb{height:clamp(130px, calc(100vh - var(--kbrest,646px)), 300px)}
@@ -312,7 +316,7 @@
   #loop{grid-area:loop;display:flex;flex-direction:column;gap:12px;justify-content:center}
   .lprow{display:flex;gap:6px}
   .lprow button{font-size:15px;padding:6px 12px}
-  .lpbig{flex:1;font-weight:700;font-size:13px!important}
+  .lpbig{flex:1;font-weight:700;font-size:13px!important} .lpbig small{font-weight:400;opacity:.72;margin-left:5px;font-size:11.5px}
   button.rec{background:linear-gradient(#e2473a,#bb2d22);color:#fff3ea;border-color:#8c1f17;animation:blink 1s steps(2) infinite}
   @keyframes blink{50%{filter:brightness(1.25)}}
   .lptrack{height:10px;border-radius:5px;background:var(--glass);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
@@ -323,7 +327,14 @@
   .arr{display:flex;flex-direction:column;gap:6px}
   .arr>.arlabel{display:flex;align-items:center;gap:10px;margin:0 0 3px;line-height:10px}   /* the label is the divider: no extra height */
   .arr>.arlabel::after{content:"";flex:1;border-top:1px dashed var(--rule)}
-  .arrow{display:flex;gap:6px;align-items:center}
+  .arhead{display:flex;gap:8px;align-items:center;margin-top:2px} .arhead .banklabel{margin:0} .arhead .sp{flex:1}
+  #arpos{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums} #arpos b{color:var(--ink)}
+  .arhead button{font-size:11.5px;padding:3px 10px;flex:none}
+  #arstrip{position:relative;display:flex;gap:2px;height:44px;border-radius:7px;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  #arstrip:empty::before{content:"no song yet · arranger ↗ to build one";margin:auto;font-size:11px;color:var(--faint)}
+  #arstrip>b{flex:var(--bars) 1 0;min-width:6px;background:color-mix(in srgb,var(--c,var(--ext)) 50%,var(--plate2,#2b2f35));color:#fff;font-size:11px;font-weight:500;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:clip;transition:background .2s}
+  #arstrip>b:hover{background:color-mix(in srgb,var(--c,var(--ext)) 72%,var(--plate2,#2b2f35))} #arstrip>b.on{background:var(--c,var(--ext));font-weight:700}
+  #arph{position:absolute;top:0;bottom:0;left:0;width:2px;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.7);pointer-events:none;opacity:0}
   #arplay{font-size:13px;padding:4px 10px;flex:none}
   #arlist{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 1px;height:32px}
   #arlist::-webkit-scrollbar{display:none}
@@ -358,7 +369,9 @@
   .sgn{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--dim)} .sgn:empty{min-height:34px}
   .sgn button{width:38px;height:34px;padding:0;font-size:17px;line-height:1} .sgn em{font-style:normal;font-weight:700;min-width:24px;text-align:center;font-size:13px}
   .sgx{position:absolute;top:4px;right:4px;width:34px;height:34px;padding:0;font-size:15px}
-  .sgpre{font:11px var(--font);min-height:32px;max-width:100%;position:relative;z-index:1}
+  .sgch{font:12px var(--mono,ui-monospace,monospace);min-height:32px;width:100%;padding:4px 7px;border-radius:6px;border:1px solid var(--rule2);background:var(--well,rgba(0,0,0,.15));color:var(--ink);position:relative;z-index:1}
+  .sgch.bad{border-color:#e8473f;box-shadow:0 0 0 2px rgba(232,71,63,.25)} .sgch::placeholder{color:var(--faint)}
+  .sgpre,.sgkeysel{font:11px var(--font);min-height:32px;max-width:100%;position:relative;z-index:1}
   .sgblk i{position:absolute;left:0;top:0;bottom:0;width:0;background:color-mix(in srgb,var(--c) 16%,transparent);pointer-events:none}
   .sgblk.on{box-shadow:0 0 0 2px var(--c)} .sgblk.on i{border-right:2px solid var(--c)}
   .sgblk.drag{opacity:.4} .sgblk.over{outline:2px dashed var(--c);outline-offset:2px}
@@ -701,6 +714,15 @@
     #fxrow{flex-wrap:wrap;row-gap:8px} #fxrow label{flex:1 1 40%} #fxrow .fxl{flex-basis:100%}
     #tut{left:8px;right:8px;width:auto;bottom:8px}
   }
+  /* pop-outs: lifted clear of the page (lighter surface, accent edge, deep shadow); every button that opens one shares one look: accent outline + ↗ */
+  html.modern :is(#mixpop:not(.docked),#dmix,#songpop,main.lc #key.kpop){background:linear-gradient(color-mix(in srgb,var(--menu,var(--plate)) 85%,#fff 15%),var(--menu,var(--plate)));
+    border:1px solid color-mix(in srgb,var(--accent) 50%,var(--rule2));border-top:3px solid var(--accent);
+    box-shadow:0 0 0 1px rgba(0,0,0,.35),0 30px 80px rgba(0,0,0,.62),0 0 0 6px color-mix(in srgb,var(--accent) 13%,transparent)}
+  :is(#mixpop:not(.docked),#dmix,#songpop,main.lc #key.kpop){animation:popin .16s ease-out}
+  @keyframes popin{from{opacity:0;translate:0 6px}} @media (prefers-reduced-motion:reduce){:is(#mixpop,#dmix,#songpop,#key){animation:none!important}}
+  html.modern .popbtn{border-color:color-mix(in srgb,var(--accent) 60%,var(--rule2));color:var(--accent)}
+  .popbtn::after{content:"↗";margin-left:4px;font-size:.9em;opacity:.85}
+  html.modern .popbtn.on{background:linear-gradient(var(--on1),var(--on2));color:var(--ont);border-color:var(--onb)}
 </style>
 <style id="themecss">
   /* themes: retro is the base stylesheet above; html.modern + html.theme-graphite (the default) override it (I flips, ⋯ menu picks) */
@@ -940,13 +962,13 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
   <div class="maphead"><b>presets</b><button id="prx">✕</button></div>
   <div class="prsave"><input id="prname" placeholder="name this setup" maxlength="40"><button id="prsavebtn" class="on">save</button></div>
   <div id="prlist"></div>
-  <div class="keyhint" style="margin:-4px 0 8px">load a preset here · or give each song block its own (song arranger → edit)</div>
+  <div class="keyhint" style="margin:-4px 0 8px">load a preset here · or give each song block its own (arranger ↗)</div>
   <div class="prfoot"><button id="prexport">⤓ export all</button><label class="primp"><input type="file" id="primport" accept=".json,application/json" hidden><span>⤒ import</span></label><span class="keyhint">loading a preset keeps your MIDI device</span></div>
 </div></div>
 <div id="map" hidden><div class="mapcard"><div class="maphead"><b>MPK mini → petal</b><span class="maptabs" id="maptabs"></span><button id="mapprint" title="every layer, a page each: print it or save as PDF">print / PDF</button><button id="mapx">✕</button></div><div id="mapbody"></div></div></div>
 <div id="printmap"></div>
 <div id="songpop" hidden role="dialog" aria-label="song arranger">
-  <div class="sghead" id="sghead"><b>song</b><small>drag to move</small><span class="sp"></span><span id="sginfo"></span><button id="sgplay" title="play / stop the song (9)">▶</button><button id="sgvary" title="natural variation: dynamics drift, ghost notes and accents breathe, now and then a kick moves (0)">vary</button><button id="sgx" title="close (Esc) · the song keeps playing">×</button></div>
+  <div class="sghead" id="sghead"><b>song</b><small>drag to move</small><span class="sp"></span><span id="sginfo"></span><button id="sgplay" title="play / stop the song (9)">▶</button><button id="sgkey" title="the song's key: saved with the song, set when it plays or loads · click to use the key you're in now"></button><button id="sgclr" title="clear the song">clear</button><button id="sgvary" title="natural variation: dynamics drift, ghost notes and accents breathe, now and then a kick moves (0)">vary</button><button id="sgx" title="close (Esc) · the song keeps playing">×</button></div>
   <div id="sgline"></div>
   <div class="sgadd" id="sgadd"></div>
   <div class="sgprac" id="sgprac" hidden><b id="sgpname"></b><small id="sgpnote"></small><span class="sp"></span><label title="slower to practise: the tempo drops, the pitch doesn't">speed<select id="sgspeed"><option value="1">100%</option><option value="0.95">95%</option><option value="0.9">90%</option><option value="0.85">85%</option><option value="0.8">80%</option><option value="0.75">75%</option><option value="0.7">70%</option><option value="0.6">60%</option><option value="0.5">50%</option></select></label><button id="sgloop" title="loop the picked block (click a block first)">loop</button><button id="sgcount" title="one bar of clicks before it starts">count-in</button><button id="sgexit" title="leave the midi track: your own song and beat come back">my song</button></div>
@@ -958,7 +980,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
     <span><i class="dot" id="mididot"></i><b id="midiname">…</b></span>
     <span id="lastmsg">—</span>
   </div>
-  <div class="mvol"><canvas id="meter" width="220" height="16" title="output level"></canvas><div class="vrow">out<input type="range" id="vol" min="0" max="125" aria-label="master volume"><button id="mixbtn" aria-expanded="false" title="mixer">mix</button></div>
+  <div class="mvol"><canvas id="meter" width="220" height="16" title="output level"></canvas><div class="vrow">out<input type="range" id="vol" min="0" max="125" aria-label="master volume"><button id="mixbtn" class="popbtn" aria-expanded="false" title="mixer">mix</button></div>
   <div id="mixpop" hidden><b id="mixhead">mixer <small>drag to move</small><button id="mixclose" title="close (Esc)">×</button></b><label title="chords"><span>chords</span><input type="range" id="clvl" min="0" max="150" aria-label="chords level"><output id="clvlo"></output></label><label title="lead (keys: lead or split)"><span>lead</span><input type="range" id="ldlvl" min="0" max="150" aria-label="lead level"><output id="ldlvlo"></output></label><label title="hold the bass pad + knob 2"><span>bass</span><input type="range" id="bvol" min="0" max="300" aria-label="bass level"><output id="bvolo"></output></label><label title="hold tap + knob 2"><span>drums</span><input type="range" id="dlvl" min="0" max="150" aria-label="drums level"><output id="dlvlo"></output></label><label title="looper playback"><span>loop</span><input type="range" id="llvl" min="0" max="150" aria-label="loop level"><output id="llvlo"></output></label><label title="vinyl crackle and pops"><span>vinyl</span><input type="range" id="fxvinyl" min="0" max="100" aria-label="vinyl level"><output id="fxvinylo"></output></label><label title="master compressor · glues the mix and evens out peaks. Higher = louder and denser, 0 = nearly off"><span>comp</span><input type="range" id="comp" min="0" max="100" aria-label="master compression"><output id="compo"></output></label><label title="master"><span>master</span><input type="range" id="vol2" min="0" max="125" aria-label="master level"><output id="vol2o"></output></label><canvas id="eqcv" title="master EQ · drag a dot (left/right = frequency, up/down = boost/cut) · double-click = flat"></canvas><small>double-click a fader or EQ dot to reset</small></div></div>
   <div class="hbtns">
     <span class="hgrp"><button id="hushbtn" title="hush · stop everything now (Esc)">■ hush</button><button id="demobtn">▶ demo</button><span id="dtrans"><button id="drew" title="back to the start">⏮</button><button id="dpause" title="pause (space)">❚❚</button><button id="dstopb" title="stop the demo (Esc)">■</button></span></span>
@@ -975,12 +997,13 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
 <div id="smpnag" hidden><span>petal sounds much better with samples: a real Rhodes and grand piano</span><button id="smpnagload">load samples</button><button id="smpnagx" title="not now">×</button></div>
 <main id="main">
   <section class="box" id="chord"><h2>chord</h2>
+    <button id="keychip" class="popbtn" title="key, scale and key lock">C major</button>
     <div class="nameline"><div id="name" class="idle">—</div><div id="roman"></div></div>
     <div id="notes">hold a pad + press a key</div>
     <div id="history"></div>
   </section>
 
-  <section class="box" id="key"><h2>key</h2>
+  <section class="box" id="key"><h2>key</h2><button id="keyx" title="close (Esc)">×</button>
     <div class="keyrow">
       <div id="keystate" class="off">C major</div>
       <button id="lockbtn" title="lock on: every key plays the chord that fits · pads override">lock</button>
@@ -993,7 +1016,6 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
     </div>
   </section>
 
-  <div id="paneltabs" role="tablist" aria-label="panel"><button data-x="loop">loop · song</button><button data-x="key">key</button></div>
   <section class="box" id="pads"><h2>pads</h2><button id="padmode" class="pmode" title="pads play chord types or drums (/)">pads: chords</button><select id="kitpick" class="pmode bpick" title="drum kit for bank A · right-click (or long-press) a pad to choose its drum" hidden></select>
     <div class="padgrid" id="padgrid"></div>
     <div class="banklabel">bank B</div>
@@ -1032,7 +1054,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
     <div class="dsec" id="dsec"></div>
     <div id="dgrid"></div>
     <div id="dmix" hidden></div>
-    <div id="dtools"><button id="dmixbtn" title="drum mixer: a level and mute for each drum (kept across beats)">mix</button><select id="daddlane" title="add an instrument lane to this beat"></select><button id="dclear" title="clear every step so you can start from scratch (↺ brings the beat back)">clear</button><button id="dsaveas" title="save this beat, with your edits, as a new beat of your own">save as…</button><button id="ddel" title="delete this beat of yours" hidden>delete</button></div>
+    <div id="dtools"><button id="dmixbtn" class="popbtn" title="drum mixer: a level and mute for each drum (kept across beats)">mix</button><select id="daddlane" title="add an instrument lane to this beat"></select><button id="dclear" title="clear every step so you can start from scratch (↺ brings the beat back)">clear</button><button id="dsaveas" title="save this beat, with your edits, as a new beat of your own">save as…</button><button id="ddel" title="delete this beat of yours" hidden>delete</button></div>
   </section>
 
   <section class="box" id="mixer" hidden><h2>mix</h2></section>
@@ -1041,9 +1063,8 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
     <div class="lptrack"><div id="lpbar"></div></div>
     <div class="lpfoot"><span id="lpinfo">empty</span><select id="lpslot" title="loop slots: save this loop, or load a saved one (kept in this browser)" aria-label="loop slots"></select><button id="recfile" title="record everything you hear to an audio file">● rec file</button></div>
     <div class="arr" id="arr">
-      <div class="banklabel arlabel">song arranger</div>
-      <div class="arrow"><button id="arplay" title="play the song: the drums follow it bar by bar (9)">▶</button><div id="arlist" title="click = bars · × or long-press = remove · drag = move"></div><button id="arpop" class="vk" title="open the song arranger: timeline, presets per section, saved songs">edit</button><button id="arvary" class="vk" title="natural variation: the same beat, played like a drummer: dynamics drift, ghost notes and accents breathe, now and then a kick moves (0)">vary</button><button id="arclr" class="vk" title="clear the song">✕</button></div>
-      <div class="aradd" id="aradd"><span class="sp" id="arinfo"></span></div>
+      <div class="arhead"><span class="banklabel">song</span><span id="arpos"></span><span class="sp"></span><button id="arplay" title="play the song: the drums follow it bar by bar (9)">▶</button><button id="arpop" class="popbtn" title="open the song arranger: add, size and move blocks, presets, saved songs, midi tracks">arranger</button></div>
+      <div id="arstrip" title="click a section to jump there · it starts on the next bar"></div>
     </div>
   </section>
 
@@ -1675,8 +1696,13 @@ function renderKnobLayer() {
   $("knobs").querySelector("h2").textContent = "knobs · " + (p ? PAGES[p].label : "sound");
   KNOBS.forEach((_, i) => renderKnob(i)); if ($("fn0")) renderFns();
 }
-function showPanel(id) { if (!$("main").classList.contains("lc")) return; if (id !== "key") id = "loop"; for (const x of ["loop", "key"]) $(x).classList.toggle("panelon", x === id); S.panel = id;
-  for (const b of $("paneltabs").children) b.classList.toggle("on", b.dataset.x === id); }
+// key: a pop-out in the wide layout, anchored under the chip on the chord display; stays open until × or Esc
+const keyOpen = () => $("key").classList.contains("kpop");
+function keyPop(open = !keyOpen()) {
+  if (!$("main").classList.contains("lc")) open = false;
+  const k = $("key"); k.classList.toggle("kpop", open); $("keychip").classList.toggle("on", open);
+  if (open) { const r = $("keychip").getBoundingClientRect(); k.style.left = Math.max(8, Math.min(innerWidth - 448, r.right - 440)) + "px"; k.style.top = (r.bottom + 6) + "px"; }
+}
 // sweep: the filter runs along a curve each time a chord (or lead note) starts. amount = how far it travels (and how much it rings)
 const SWEEP_CURVES = {fall:"fall: the classic wah · natural attack, then the filter talks its way down", rise:"rise: natural attack, then it dips and opens back up (a reverse wah)", swell:"swell: after the attack, opens then closes", dip:"dip: after the attack, closes then opens"};
 const SWEEP_LENS = {"1/8":.5, "1/4":1, "1/2":2, "1 bar":0, "2 bars":-1};   // beats; 0 / -1 = one or two bars, whatever the meter
@@ -2974,11 +3000,12 @@ function loopUi() { if (curPage() === "loop" && $("knob0")) KNOBS.forEach((_, i)
 }
 function renderLoop() {
   const st = LP.state, b = $("lprec");
-  b.textContent = st === "rec" ? "■ close" : st === "dub" ? "● dubbing" : st === "closing" ? "…" : LP.layers.length ? "● overdub" : "● rec";
+  // the button says what pressing it will do: recording starts on the next bar while the drums play, at once without them
+  b.innerHTML = st === "rec" ? "■ close loop" : st === "dub" ? "● overdubbing" : st === "closing" ? "…" : LP.layers.length ? "● overdub <small>next pass</small>" : `● rec <small>${D.on ? "starts next bar" : "starts now"}</small>`;
   b.classList.toggle("rec", st === "rec" || st === "dub");
   $("lpplay").textContent = st === "play" || st === "dub" ? "■" : "▶"; $("lpplay").disabled = !LP.layers.length;
   $("lpundo").disabled = !LP.layers.length && st !== "dub"; $("lpclear").disabled = !LP.layers.length;
-  $("lpinfo").textContent = !LP.layers.length ? (st === "rec" ? "recording…" : "empty") :
+  $("lpinfo").textContent = !LP.layers.length ? (st === "rec" ? "recording…" : "audio · chords, bass, lead · no drums") :
     `${LP.layers.length} layer${LP.layers.length > 1 ? "s" : ""} · ` + (LP.bars ? `${Math.round(LP.len / barSec())} bar` + (Math.round(LP.len / barSec()) > 1 ? "s" : "") : LP.len.toFixed(1) + "s");
   $("recfile").textContent = LP.mediaRec ? "■ save file" : "● rec file"; $("recfile").classList.toggle("rec", !!LP.mediaRec);
   if (st === "play" || st === "dub") requestAnimationFrame(loopUi);
@@ -3053,6 +3080,19 @@ const ARLAB = {intro:"intro", verse:"verse", verseB:"verse B", chorus:"chorus", 
 const ARDEF = {intro:4, verse:8, verseB:8, chorus:8, break:4, fill:1, build:1, end:1};
 const ARBARS = [1, 2, 4, 8, 16];
 const arrLen = x => !x ? 1 : x.s === "end" ? 1 : x.n;
+// chords per block, in the demos' notation: "Dm7 BbM7:2 F C" (a chord, :bars if not one), cycled to fill the block.
+// a fill, build or end block without its own carries on the progression before it
+const arrChOk = t => { const m = t.match(/^([A-G][#b]?)([^:]*)(?::(\d*\.?\d+))?$/); return !!m && m[2] in CQ && +(m[3] || 1) > 0; };
+function arrChords(str) {
+  const toks = (str || "").trim().split(/\s+/).filter(Boolean); if (!toks.length || !toks.every(arrChOk)) return null;
+  let at = 0; const list = toks.map(t => { const [spec, len] = chordSpec(t), o = {spec, at}; at += len; return o; }); return {list, len:at};
+}
+function arrChordBar(k, p) {
+  let off = p;
+  while (k > 0 && !S.arr[k].ch && /^(fill|build|end)$/.test(S.arr[k].s)) { k--; off += arrLen(S.arr[k]); }
+  const pr = S.arr[k]?.ch && arrChords(S.arr[k].ch); return pr ? [pr, off] : [null, 0];
+}
+function arrChordsRelease() { if (!AR.chOn) return; AR.chOn = false; S.keys = []; S.pads.clear(); S.qOrder = []; SPELL = null; refresh(false); render(); }
 function arrTick() {
   const total = S.arr.reduce((a, x) => a + arrLen(x), 0);
   if (!total) { AR.on = false; return; }                // (settings come back when the drums stop)
@@ -3060,6 +3100,17 @@ function arrTick() {
   let p = AR.pos++, k = 0; while (p >= arrLen(S.arr[k])) p -= arrLen(S.arr[k++]);
   AR.blk = k; AR.bb = p;
   const s = S.arr[k].s, d = p === 0 && presetByName(S.arr[k].p);
+  const [pr, off] = arrChordBar(k, p), bs = barSec(), t0 = D.next;
+  if (pr) { AR.chOn = true;
+    for (let c = Math.floor(off / pr.len); c * pr.len < off + 1; c++) for (const x of pr.list) { const st = c * pr.len + x.at;
+      if (st >= off - 1e-6 && st < off + 1 - 1e-6) { const at = t0 + (st - off) * bs;
+        setTimeout(() => { if (!AR.on) return; atOverride = at; demoStep(x.spec); atOverride = null; render(); }, Math.max(0, (at - A.ctx.currentTime) * 1000 - 80)); } } }
+  else if (AR.chOn && SECS.includes(S.arr[k].s)) setTimeout(arrChordsRelease, Math.max(0, (t0 - A.ctx.currentTime) * 1000 - 20));   // a section with no chords: they're yours again
+  const pd = p === 0 && S.arr[k].pd;
+  if (pd) setTimeout(() => { if (!AR.on) return; for (const [n, v] of Object.entries(pd.knobs)) if (n !== "mix") setKnobBy(n, v);   // a copied demo's section sound and levels
+    if (pd.lv) { setChordLvl(pd.lv[0]); setBassLvl(pd.lv[1]); setDrumLvl(pd.lv[2]); } if (!pd.knobs.bm && pd.vbm === false) demoBass("root"); render(); }, Math.max(0, (D.next - A.ctx.currentTime) * 1000 - 90));
+  if (p === 0) { const kk = S.arr[k].k ? {...(S.arrKey || curKey()), ...S.arr[k].k} : S.arrKey;      // a block's own key, else the song's: lands on this bar line
+    if (kk && JSON.stringify({...kk, mode:modeOf(kk.mode)}) !== JSON.stringify({...curKey(), mode:modeOf(S.mode)})) setTimeout(() => { if (AR.on) { songKey(kk); flash("key: " + keyName(kk)); } }, Math.max(0, (D.next - A.ctx.currentTime) * 1000)); }
   if (d) {                                               // a block with a preset: its beat lands on this bar line, its sound with it
     if (typeof d.beat === "number" && BEATS[d.beat] && d.beat !== S.beat) { S.beat = d.beat; D.pending = null; D.i = 0; }
     setTimeout(() => { if (AR.on) songPreset(d); }, Math.max(0, (D.next - A.ctx.currentTime) * 1000));
@@ -3069,19 +3120,20 @@ function arrTick() {
   else if (s === "build") D.buildQ = true;
   else if (s === "end") D.fillQ = D.endQ = true;
 }
-function arrPlay() {
+function arrPlay(from = 0) {
   if (IMP.on) { ensureStart(); return toggleDrums(true); }   // a MIDI track: ▶ plays it (from the looped or picked block)
   if (!S.arr.length) return flash("song: tap sections to add them first");
   ensureStart();
   if (!AR.snap && S.arr.some(x => presetByName(x.p)))   // presets in the song: remember your own setup, it comes back when the song stops
     AR.snap = {S: JSON.parse(JSON.stringify(Object.fromEntries(SNAP_KEYS().filter(k => !SONG_KEEP.has(k)).map(k => [k, S[k]])))), knobs: KNOBS.map(k => k.v)};
-  AR.on = true; AR.pos = 0; AR.blk = 0; AR.bb = -1;
+  if (S.arrKey && JSON.stringify(S.arrKey) !== JSON.stringify(curKey())) { songKey(S.arrKey); flash("song key: " + keyName(S.arrKey)); }
+  AR.on = true; AR.pos = from; AR.blk = 0; AR.bb = -1;
   D.secNext = null; D.fillQ = D.buildQ = D.endQ = D.stopAfter = false;
   if (!D.on) toggleDrums(true); else flash("song · from the next bar");
   render();
 }
 // presets per block: tempo stays the song's (a preset's bpm is ignored); library things (your beats, mappings, saved songs) are never touched
-const SONG_KEEP = new Set(["arr","arrs","vary","bpm","beatEdits","myBeats","favBeats","favOnly","kbPos","padOver","knobMode","midiSend","midiCh","lowDrums","padDrums","outName","local","keys"]);
+const SONG_KEEP = new Set(["arr","arrs","arrKey","arrsKey","vary","bpm","beatEdits","myBeats","favBeats","favOnly","kbPos","padOver","knobMode","midiSend","midiCh","lowDrums","padDrums","outName","local","keys"]);
 const presetByName = n => !!n && (userPresets()[n] || STARTERS[n]) || null;
 function songPreset(d) {
   d.knobs?.forEach((v, i) => { if (KNOBS[i] && typeof v === "number") setKnob(i, Math.max(0, Math.min(127, v))); });
@@ -3090,7 +3142,7 @@ function songPreset(d) {
   applyFx(); applyTempo(); applyLevels(); applyLeslie(); renderFx(); setVol(S.vol); $("bassmove").value = S.bassMove; render();
 }
 function arrOff() {
-  AR.on = false;
+  AR.on = false; arrChordsRelease();
   const sn = AR.snap; if (!sn) return; AR.snap = null;
   const {beat: b, ...rest} = JSON.parse(JSON.stringify(sn.S));
   Object.assign(S, rest); sn.knobs.forEach((v, i) => setKnob(i, v));
@@ -3101,30 +3153,34 @@ function arrToggle() { if (AR.on || IMP.on && D.on) toggleDrums(false); else arr
 function setVary(on) { S.vary = !!on; save(); flash(S.vary ? "natural variation on" : "natural variation off"); render(); }
 function arrEdit(f) { if (IMP.on) impExit(); f(S.arr); AR.shown = null; save(); renderArr(); }   // editing your song leaves the MIDI track
 function renderArr() { if (curPage() === "song" && $("knob0")) KNOBS.forEach((_, i) => renderKnob(i));
-  const list = $("arlist"), big = $("sgline"), arr = IMP.on ? IMP.t.blocks : S.arr, len = IMP.on ? x => x.n : arrLen;
+  const big = $("sgline"), arr = IMP.on ? IMP.t.blocks : S.arr, len = IMP.on ? x => x.n : arrLen;
   const key = IMP.on ? "midi:" + IMP.t.name : JSON.stringify(S.arr);
   $("songpop").classList.toggle("imp", IMP.on); $("arr").classList.toggle("imp", IMP.on);
   if (AR.shown !== key && IMP.on) {                      // a MIDI track's sections: read-only, click one to pick it (then loop)
     AR.shown = key; AR.pgk = null;
-    list.innerHTML = arr.map((x, k) => `<span class="archip a-${x.s}" data-k="${k}"><b>${esc(x.lbl)}</b><em>${x.n}</em><i></i></span>`).join("");
     big.innerHTML = arr.map((x, k) => `<div class="sgblk a-${x.s}" data-k="${k}" style="--bars:${x.n}" title="pick · then loop"><b>${esc(x.lbl)}</b><span class="sgn"><em>${x.n}</em>bars · ${x.at + 1}–${x.at + x.n}</span><i></i></div>`).join("");
   }
   if (AR.shown !== key) {
     AR.shown = key; AR.pgk = null;
     const pre = presetSlots().map(([n]) => n), has = x => x.p && pre.includes(x.p);      // a deleted preset: the block just keeps the current sound
-    list.innerHTML = S.arr.map((x, k) => `<span class="archip a-${x.s}" draggable="true" data-k="${k}"><b>${ARLAB[x.s]}</b>${x.s === "end" ? "" : `<em>${x.n}</em>`}${has(x) ? `<small>${esc(x.p)}</small>` : ""}<u>×</u><i></i></span>`).join("");
-    const opts = x => `<option value="">same sound</option>` + pre.map(n => `<option${n === x.p ? " selected" : ""}>${esc(n)}</option>`).join("");
+    const kv = k => k ? k.tonic + ":" + modeOf(k.mode) : "", keyOpts = x => `<option value="">song key</option>` +
+      ["maj", "min"].flatMap(m => NN.map((_, t) => `<option value="${t}:${m}"${kv(x.k) === t + ":" + m ? " selected" : ""}>${keyName({tonic:t, mode:m})}</option>`)).join("");
+    const opts = x => (x.pd ? `<option value="@pd" selected>${esc(x.pd.name)}</option>` : "") + `<option value="">same sound</option>` + pre.map(n => `<option${n === x.p ? " selected" : ""}>${esc(n)}</option>`).join("");
     big.innerHTML = S.arr.map((x, k) => `<div class="sgblk a-${x.s}" data-k="${k}" style="--bars:${arrLen(x)}"><b class="sggrip" title="drag to move">${ARLAB[x.s]}</b>` +
       (x.s === "end" ? `<span class="sgn"></span>` : `<span class="sgn"><button data-d="-1" aria-label="fewer bars">−</button><em>${x.n}</em><button data-d="1" aria-label="more bars">+</button>bars</span>`) +
       (x.s === "end" ? "" : `<select class="sgpre" title="switch to a preset when this block starts">${opts(x)}</select>`) +
+      (x.s === "end" ? "" : `<input class="sgch${x.ch && !arrChords(x.ch) ? " bad" : ""}" value="${esc(x.ch || "")}" placeholder="${/^(fill|build)$/.test(x.s) ? "chords: carry on" : "chords: Dm7 Bb F C"}" spellcheck="false" autocomplete="off" title="chords for this block: Dm7 BbM7 F C · C:2 = two bars, G:.5 = half · they repeat to fill the block · empty = you play">`) +
+      (x.s === "end" ? "" : `<select class="sgkeysel" title="this block's key: the song's, or its own (it changes on the block's first bar)">${keyOpts(x)}</select>`) +
       `<button class="sgx" aria-label="remove">×</button><i></i></div>`).join("");
   }
   const bars = arr.reduce((a, x) => a + len(x), 0), sec = Math.round(bars * barSec()), going = AR.on || IMP.on && D.on;
-  $("arinfo").textContent = $("sginfo").textContent = bars ? `${bars} bars · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "";
+  renderStrip(arr, len, bars, sec, going);
+  $("sginfo").textContent = bars ? `${bars} bars · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}` : "";
   for (const id of ["arplay", "sgplay"]) { $(id).textContent = going ? "■" : "▶"; $(id).classList.toggle("on", going); }
-  if (IMP.on) { impRenderPrac(); for (const box of [list, big]) for (const c of box.children) { c.classList.toggle("sel", +c.dataset.k === IMP.sel); c.classList.toggle("loop", +c.dataset.k === IMP.loop); } }
+  if (IMP.on) { impRenderPrac(); for (const c of big.children) { c.classList.toggle("sel", +c.dataset.k === IMP.sel); c.classList.toggle("loop", +c.dataset.k === IMP.loop); } }
   $("sgprac").hidden = !IMP.on; $("sgadd").hidden = IMP.on;
-  for (const id of ["arvary", "sgvary"]) $(id).classList.toggle("on", !!S.vary);
+  $("sgvary").classList.toggle("on", !!S.vary);
+  $("sgkey").textContent = S.arrKey ? "key · " + keyName(S.arrKey) : "key: set"; $("sgkey").classList.toggle("on", !!S.arrKey && JSON.stringify(S.arrKey) === JSON.stringify(curKey()));
   $("sgcopy").hidden = !demo;
   const names = Object.keys(S.arrs || {}).sort(), mids = Object.keys(impLib()).sort(), nk = names.join("\n") + "|" + mids.join("\n");
   if (AR.names !== nk) { AR.names = nk; $("sgload").innerHTML = `<option value="">load…</option>` + names.map(n => `<option>${esc(n)}</option>`).join("")
@@ -3133,7 +3189,7 @@ function renderArr() { if (curPage() === "song" && $("knob0")) KNOBS.forEach((_,
   const pk = going && AR.bb >= 0 ? AR.blk + ":" + AR.bb : null;
   if (AR.pgk === pk) return;
   const was = AR.pgk && +AR.pgk.split(":")[0], wasBar = AR.pgk ? +AR.pgk.split(":")[1] : -1;
-  for (const box of [list, big]) {
+  for (const box of [big]) {
     const els = box.children;
     for (const c of els) { const on = pk !== null && +c.dataset.k === AR.blk; c.classList.toggle("on", on);
       if (!on && c.lastChild.style.width) { c.lastChild.style.transition = "none"; c.lastChild.style.width = ""; } }
@@ -3141,49 +3197,63 @@ function renderArr() { if (curPage() === "song" && $("knob0")) KNOBS.forEach((_,
       const c = els[AR.blk], bar = c.lastChild, n = len(arr[AR.blk]);
       if (was === AR.blk && AR.bb < wasBar) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; }   // a loop came round: start the bar again
       bar.style.transition = `width ${barSec().toFixed(2)}s linear`; bar.style.width = ((AR.bb + 1) / n * 100) + "%";     // fills smoothly through the bar
-      if (box === list && was !== AR.blk) list.scrollTo({left: Math.max(0, c.offsetLeft - list.offsetLeft - 40), behavior: "smooth"});
     }
   }
   AR.pgk = pk;
 }
+// the panel's song strip: the whole song to scale, a playhead, click a section to jump there
+function renderStrip(arr, len, bars, sec, going) {
+  const st = $("arstrip"), key = (IMP.on ? "m:" + IMP.t.name : "") + arr.map(x => x.s + len(x) + (x.k ? x.k.tonic + x.k.mode : "")).join(),
+    kl = x => x.k ? " · " + keySpell(x.k.tonic, x.k.mode)[x.k.tonic] + (modeOf(x.k.mode) === "min" ? "m" : "") : "";
+  if (AR.sk !== key) { AR.sk = key; AR.spk = null;
+    st.innerHTML = arr.length ? arr.map((x, k) => `<b class="a-${x.s}" data-k="${k}" style="--bars:${len(x)}" title="${esc(IMP.on ? x.lbl : ARLAB[x.s])} · ${len(x)} bar${len(x) > 1 ? "s" : ""} · click to jump here">${esc(IMP.on ? x.lbl : ARLAB[x.s])}${kl(x)}</b>`).join("") + `<i id="arph"></i>` : ""; }
+  const mm = t => `${Math.floor(t / 60)}:${String(Math.round(t) % 60).padStart(2, "0")}`, cur = arr[AR.blk];
+  const at = going && cur && AR.bb >= 0 ? arr.slice(0, AR.blk).reduce((a, x) => a + len(x), 0) + AR.bb : -1;
+  $("arpos").innerHTML = !bars ? "" : at >= 0 ? `<b>${esc(IMP.on ? cur.lbl : ARLAB[cur.s])}</b> · ${AR.bb + 1}/${len(cur)} · ${mm(at * barSec())} / ${mm(sec)}` : `${bars} bars · ${mm(sec)}`;
+  for (const c of st.children) if (c.dataset.k) c.classList.toggle("on", at >= 0 && +c.dataset.k === AR.blk);
+  const ph = $("arph"); if (!ph) return;
+  const pk = at >= 0 ? at : null; if (AR.spk === pk) return;
+  const el = st.children[AR.blk], n = cur ? len(cur) : 1, x = f => el ? el.offsetLeft + f / n * el.offsetWidth : 0;   // inside the playing block, bar by bar
+  if (pk === null) { ph.style.transition = "none"; ph.style.opacity = 0; }
+  else { if (AR.spk === null || pk !== AR.spk + 1) { ph.style.transition = "none"; ph.style.transform = `translateX(${x(AR.bb)}px)`; void ph.offsetWidth; }
+    ph.style.opacity = 1; ph.style.transition = `transform ${barSec().toFixed(2)}s linear`; ph.style.transform = `translateX(${x(AR.bb + 1) - 2}px)`; }
+  AR.spk = pk;
+}
+function arrJump(k) {
+  if (IMP.on) return impPick(k);
+  if (demo) return flash("song: stop the demo first");
+  if (!S.arr[k]) return;
+  const at = S.arr.slice(0, k).reduce((a, x) => a + arrLen(x), 0);
+  if (!AR.on) arrPlay(at); else { AR.pos = at; D.fillQ = D.buildQ = D.endQ = false; flash(`song → ${ARLAB[S.arr[k].s]} · from the next bar`); }
+  AR.pgk = null; renderArr();
+}
+// copy a demo's song: saved, and put in the arranger (while a demo plays, in the arranger you get back when it stops)
+function copySong(n, arr) {
+  keepSong(n, arr, null); const c = structuredClone(arr);
+  if (demo?.full) { demo.full.arr = c; demo.full.arrKey = null; flash(`copied ${n} · it's in the arranger when the demo stops`); return; }
+  arrOff(); S.arrKey = null; arrEdit(a => a.splice(0, a.length, ...c)); $("sgload").value = n; songPop(true); flash(`copied ${n} into the arranger · ▶ or 9 plays it`);
+}
 // saved songs: during a demo they go into what comes back when it stops, so a copied demo song isn't lost
-function keepSong(n, arr) {
+// a song keeps its key (tonic, scale, lock): saved with it, set when it loads and when ▶ starts it
+const curKey = () => ({tonic:S.tonic, mode:S.mode, lock:S.lock});
+const keyName = k => keySpell(k.tonic, k.mode)[k.tonic] + " " + MODES[modeOf(k.mode)][0];
+function songKey(k) { if (!k) return; S.tonic = k.tonic; S.mode = modeOf(k.mode); S.lock = !!k.lock; if (S.active) refresh(false); render(); save(); }
+function keepSong(n, arr, key = S.arrKey || curKey()) {
+  S.arrsKey = {...(S.arrsKey || {})}; if (key) S.arrsKey[n] = {...key}; else delete S.arrsKey[n];
   const c = structuredClone(arr); S.arrs = {...(S.arrs || {}), [n]: c};
   if (demo?.full) demo.full.arrs = {...(demo.full.arrs || {}), [n]: structuredClone(c)};
   save(); renderArr(); flash(`saved song: ${n} · song arranger → load`);
 }
 function songPop(open =$("songpop").hidden) { $("songpop").hidden = !open; $("arpop").classList.toggle("on", open); if (open) { AR.pgk = null; AR.shown = null; renderArr(); } }
 function buildArrUI() {
-  const add = $("aradd"), info = $("arinfo");
-  for (const s of ["intro","verse","verseB","chorus","break","fill","build","end"]) {
-    const b = document.createElement("button"); b.className = "a-" + s; b.textContent = s === "verseB" ? "B" : s === "build" ? "build" : s;
-    b.title = `add ${ARLAB[s]}` + (s === "end" ? "" : ` · ${ARDEF[s]} bar${ARDEF[s] > 1 ? "s" : ""}`);
-    b.onclick = () => { if (S.arr.length >= 64) return; arrEdit(a => a.push({s, n:ARDEF[s]})); const l = $("arlist"); l.scrollTo({left: l.scrollWidth, behavior: "smooth"}); };
-    add.insertBefore(b, info);
-  }
   $("arplay").onclick = arrToggle;
-  $("arvary").onclick = () => setVary(!S.vary);
-  $("arclr").onclick = () => { if (IMP.on) return impExit(); if (S.arr.length && confirm("clear the song?")) { arrOff(); arrEdit(a => a.length = 0); } };
-  const list = $("arlist"), chipOf = e => e.target.closest(".archip");
-  let press = null, from = null;
-  list.onpointerdown = e => { const c = chipOf(e); if (!c || IMP.on) return; clearTimeout(press?.t);
-    press = {k: +c.dataset.k, used: false, t: setTimeout(() => { press.used = true; arrEdit(a => a.splice(press.k, 1)); }, 550)}; };
-  list.onpointerup = list.onpointercancel = list.onpointerleave = () => clearTimeout(press?.t);
-  list.onclick = e => { const c = chipOf(e); if (!c || press?.used && !IMP.on) return; const k = +c.dataset.k;
-    if (IMP.on) return impPick(k);
-    if (e.target.tagName === "U") return arrEdit(a => a.splice(k, 1));
-    arrEdit(a => { if (a[k].s !== "end") a[k].n = ARBARS[(ARBARS.indexOf(a[k].n) + 1) % ARBARS.length]; }); };
-  list.oncontextmenu = e => { if (chipOf(e)) e.preventDefault(); };
-  list.ondragstart = e => { clearTimeout(press?.t); const c = chipOf(e); if (!c) return; from = +c.dataset.k; c.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; };
-  list.ondragend = e => chipOf(e)?.classList.remove("drag");
-  list.ondragover = e => { if (from !== null) e.preventDefault(); };
-  list.ondrop = e => { e.preventDefault(); const c = chipOf(e); if (from === null) return; const to = c ? +c.dataset.k : S.arr.length - 1, f = from; from = null;
-    if (to !== f) arrEdit(a => a.splice(to, 0, a.splice(f, 1)[0])); };
+  $("arstrip").onclick = e => { const c = e.target.closest("b[data-k]"); if (c) arrJump(+c.dataset.k); };
   // the pop-out
   $("arpop").onclick = () => songPop();
   $("sgx").onclick = () => songPop(false);
   $("sgplay").onclick = arrToggle;
   $("sgvary").onclick = () => setVary(!S.vary);
+  $("sgclr").onclick = () => { if (IMP.on) return impExit(); if (S.arr.length && confirm("clear the song?")) { arrOff(); arrEdit(a => a.length = 0); } };
   for (const s of ["intro","verse","verseB","chorus","break","fill","build","end"]) {
     const b = document.createElement("button"); b.className = "a-" + s; b.textContent = "+ " + ARLAB[s];
     b.onclick = () => { if (S.arr.length < 64) arrEdit(a => a.push({s, n:ARDEF[s]})); }; $("sgadd").appendChild(b);
@@ -3193,7 +3263,16 @@ function buildArrUI() {
     if (IMP.on) return impPick(k);
     if (e.target.closest(".sgx")) arrEdit(a => a.splice(k, 1));
     else if (d) arrEdit(a => { a[k].n = Math.max(1, Math.min(32, a[k].n + +d.dataset.d)); }); };
-  line.onchange = e => { const c = blk(e); if (c && e.target.matches(".sgpre")) arrEdit(a => { if (e.target.value) a[+c.dataset.k].p = e.target.value; else delete a[+c.dataset.k].p; }); };
+  line.onkeydown = line.onkeyup = e => { if (!e.target.matches(".sgch")) return; e.stopPropagation(); if (e.type === "keydown" && (e.key === "Enter" || e.key === "Escape")) e.target.blur(); };
+  line.ondblclick = e => { const c = blk(e); if (c && !e.target.closest("button,select")) arrJump(+c.dataset.k); };
+  line.onchange = e => { const c = blk(e);
+    if (c && e.target.matches(".sgch")) { const v = e.target.value.trim().replace(/\s+/g, " ");
+      if (v && !arrChords(v)) { e.target.classList.add("bad"); return flash("chords: names like Dm7 BbM7 F C · C:2 = two bars"); }
+      return arrEdit(a => { if (v) a[+c.dataset.k].ch = v; else delete a[+c.dataset.k].ch; }); }
+    if (c && e.target.matches(".sgkeysel")) { const [t, m] = e.target.value.split(":");
+      return arrEdit(a => { if (e.target.value) a[+c.dataset.k].k = {tonic:+t, mode:m}; else delete a[+c.dataset.k].k; }); }
+    if (c && e.target.matches(".sgpre") && e.target.value !== "@pd") delete S.arr[+c.dataset.k].pd;
+    if (c && e.target.matches(".sgpre") && e.target.value !== "@pd") arrEdit(a => { if (e.target.value) a[+c.dataset.k].p = e.target.value; else delete a[+c.dataset.k].p; }); };
   let mv = null;                                                       // drag a block by its name (mouse or finger)
   line.onpointerdown = e => { if (!e.target.closest(".sggrip")) return; e.preventDefault(); const c = blk(e); mv = {from: +c.dataset.k, el: c, to: null}; c.classList.add("drag"); e.target.setPointerCapture(e.pointerId); };
   line.onpointermove = e => { if (!mv) return; const o = document.elementFromPoint(e.clientX, e.clientY)?.closest(".sgblk");
@@ -3203,11 +3282,13 @@ function buildArrUI() {
     if (to !== null && to !== from) arrEdit(a => a.splice(to, 0, a.splice(from, 1)[0])); };
   $("sgsave").onclick = () => { const n = $("sgname").value.trim(); if (!n) return $("sgname").focus();
     keepSong(n, S.arr); $("sgname").value = ""; $("sgload").value = n; };
-  $("sgcopy").onclick = () => demoName && keepSong(demoName, S.arr);
+  $("sgcopy").onclick = () => demoName && copySong(demoName, S.arr);
   $("sgname").onkeydown = e => { e.stopPropagation(); if (e.key === "Enter") $("sgsave").click(); if (e.key === "Escape") songPop(false); };
   $("sgname").onkeyup = e => e.stopPropagation();
   $("sgload").onchange = e => { const n = e.target.value; if (n.startsWith("midi:")) return impEnter(n.slice(5));
-    if (!n || !S.arrs?.[n]) return; arrEdit(a => a.splice(0, a.length, ...structuredClone(S.arrs[n]))); $("sgload").value = n; flash("song: " + n); };
+    if (!n || !S.arrs?.[n]) return; arrEdit(a => a.splice(0, a.length, ...structuredClone(S.arrs[n]))); $("sgload").value = n;
+    S.arrKey = S.arrsKey?.[n] ? {...S.arrsKey[n]} : null; songKey(S.arrKey); flash("song: " + n + (S.arrKey ? " · " + keyName(S.arrKey) : "")); };
+  $("sgkey").onclick = () => { S.arrKey = curKey(); save(); renderArr(); flash("song key: " + keyName(S.arrKey)); };
   $("sgdel").onclick = () => { const n = $("sgload").value; if (!n) return flash("pick a saved song to delete");
     if (n.startsWith("midi:")) return impDelete(n.slice(5));
     if (!confirm(`delete the song "${n}"?`)) return;
@@ -4091,7 +4172,7 @@ async function initMidi() {
 }
 
 /* ───────────── saved settings ───────────── */
-const SAVE_KEYS = ["lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","stickDrv","kbPos","padDrums","favBeats","favOnly","vol","comp","bassLvl","vinyl","chordLvl","leadLvl","cfxTo","loopLvl","drumRoom","drumPhase","drumMix","drumMute","drumNoRoom","drumNoPhase","kbFollow","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode","bassMove","arr","vary","cfx","cfxPick","panel","sweepCurve","sweepLen","arrs","midiCh"];
+const SAVE_KEYS = ["arrKey","arrsKey","lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","stickDrv","kbPos","padDrums","favBeats","favOnly","vol","comp","bassLvl","vinyl","chordLvl","leadLvl","cfxTo","loopLvl","drumRoom","drumPhase","drumMix","drumMute","drumNoRoom","drumNoPhase","kbFollow","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode","bassMove","arr","vary","cfx","cfxPick","panel","sweepCurve","sweepLen","arrs","midiCh"];
 let saveT;
 function save() {
   if (demo) return;
@@ -4164,6 +4245,7 @@ function buildUI() {
   buildDrumUI(); buildArrUI();
   layoutMain(); kbDrag(); WIDE.onchange = WIDE3.onchange = WIDEC.onchange = layoutMain;
   $("lockbtn").onclick = toggleLock;
+  $("keychip").onclick = () => keyPop(); $("keyx").onclick = () => keyPop(false);
   $("modepick").innerHTML = MODE_IDS.map((m, i) => (i === 2 ? '<option disabled>── modes</option>' : i === 9 ? '<option disabled>── exotic</option>' : "") + `<option value="${m}">${MODES[m][0]}</option>`).join("");
   $("modepick").onchange = e => { setMode(e.target.value); e.target.blur(); };
   $("learnbtn").onclick = () => {
@@ -4197,7 +4279,7 @@ function layoutMain() {
   const cols = ROWS[0].length, rows = ROWS.map(r => r.slice());
   rows.splice(kbSlot(), 0, Array(cols).fill("keys"));
   $("main").classList.toggle("w3", WIDE3.matches); $("main").classList.toggle("lc", WIDEC.matches);
-  if (WIDEC.matches) showPanel(S.panel || "loop"); else for (const x of ["drums", "loop", "key"]) $(x).classList.remove("panelon");
+  if (!WIDEC.matches) keyPop(false);
   $("main").style.gridTemplateAreas = WIDE.matches ? [`"${Array(cols).fill("stripe").join(" ")}"`, ...rows.map(r => `"${r.join(" ")}"`)].join(" ")
     : (o => ['"stripe"', ...o.slice(0, [0, 2, 4, 6][Math.min(S.kbPos, 3)]), "keys", ...o.slice([0, 2, 4, 6][Math.min(S.kbPos, 3)])])(ONE).map(a => a.startsWith('"') ? a : `"${a}"`).join(" ");
 }
@@ -4396,7 +4478,9 @@ function render() { queueMicrotask(explainModes); renderBassKnobs();
     else { const q = DIATONIC[S.mode][dg]; el.dataset.deg = q === "maj" ? ROMAN[dg] : q === "sus" ? ROMAN[dg] + "s" : ROMAN[dg].toLowerCase() + (q === "dim" ? "°" : ""); }
     el.classList.toggle("sc", !!sc && sc.has(nn % 12));
   }
+  if (LP.state === "empty" && $("lprec").dataset.d !== String(D.on)) { $("lprec").dataset.d = D.on; renderLoop(); }   // "starts next bar" ⇄ "starts now"
   const ks = $("keystate"); ks.textContent = keyLabel(); ks.classList.toggle("off", !S.lock);
+  $("keychip").textContent = (S.lock ? "lock · " : "key · ") + keyLabel(); $("keychip").classList.toggle("lk", S.lock);
   $("lockbtn").classList.toggle("on", S.lock); $("lockbtn").textContent = S.lock ? "lock on" : "lock";
   $("modepick").value = modeOf(S.mode); ks.classList.toggle("long", ks.textContent.length > 12);
   [...$("tonics").children].forEach((b, pc) => b.classList.toggle("sel", pc === S.tonic));
@@ -4440,6 +4524,7 @@ addEventListener("keydown", e => {
   if (e.key === "Escape" && !$("map").hidden) { $("map").hidden = true; return; }
   if (e.key === "Escape" && !$("presets").hidden) { $("presets").hidden = true; return; }
   if (e.key === "Escape" && !$("songpop").hidden) { songPop(false); return; }       // the song keeps playing
+  if (e.key === "Escape" && keyOpen()) { keyPop(false); return; }
   if (e.key === "Escape" && !$("demos").hidden) { $("demos").hidden = true; return; }
   if (e.key === "Escape" && !$("mixpop").hidden && !$("mixpop").classList.contains("docked")) { $("mixbtn").click(); return; }
   if (e.key === "Escape") { if (learn) learnEnd("mapping saved"); else if (tut) tutEnd(); else if (demo) stopDemo(); else hush(); return; }
@@ -4791,11 +4876,8 @@ function demoArr(song) {
   if (song.mix) arr.push({s:"end", n:1}); else into("end");
   return arr;
 }
-async function playSong(song) {
-  demoBegin(song.bpm);
-  scrBufs(A.ctx);                                        // one-off work up front, not mid-song
-  if (song.melody) await loopInit();
-  if (!demo) return;
+// a demo song's starting setup: beat, sounds, knobs, effects, mix, bass, groove (playSong runs it; copy song keeps it)
+function songSetup(song) {
   const beatI = BEATS.findIndex(b => b.name === song.beat);
   for (const [n, v] of Object.entries(song.knobs)) setKnobBy(n, v);
   setVinyl(song.vinyl || 0);
@@ -4805,6 +4887,32 @@ async function playSong(song) {
   S.vary = !!X.vary; S.leadSound = Math.max(0, LEAD_SOUNDS.findIndex(l => l[0] === (X.lead || "glide"))); S.leslie = !!X.leslie; applyLeslie(); setLeslieFast(!!X.fast);
   S.spread = song.spread; S.bassSound = BASSES.indexOf(song.bass); S.bass = true; S.lock = false; BASS_LO = song.bassLo ?? 40;
   S.beat = beatI; D.sec = "verse";
+  return beatI;
+}
+// copy song: everything as at the start of the demo, kept as your own setup; the arranger gets its arrangement,
+// with the demo's section sounds and levels (chorus, break, back to the verse) on the matching blocks
+function copyDemo(song) {
+  if (demo) stopDemo();
+  const follow = S.kbFollow;
+  demoBegin(song.bpm); songSetup(song);
+  const base = {knobs:{...song.knobs}, lv:[demo.lv.c, demo.lv.b, demo.lv.d]};
+  const pdOf = sec => { const k = sec === "chorus" ? {...song.knobs, ...(song.ck || {})} : sec === "break" ? {...song.knobs, ...(song.bk || {})} : song.knobs, [mc, mb, md] = k.mix || [0, 0, 0];
+    return {name: song.name + " · " + (sec === "chorus" ? "chorus" : sec === "break" ? "break" : "verse"), knobs: {...k}, lv: [base.lv[0] * dbg(mc), base.lv[1] * dbg(mb), base.lv[2] * dbg(md)], vbm: !/^(chorus|break)$/.test(sec)}; };
+  const parts = song.mix || song.medley || song.melody ? [] : songParts(song); let pi = 0;   // each section block is one of the demo's parts: its chords go on it
+  const arr = demoArr(song).map(x => { if (!SECS.includes(x.s) || x.s === "end") return x; const ch = parts[pi++]?.chords;
+    return {...x, pd: pdOf(x.s === "verseB" || x.s === "intro" ? "verse" : x.s), ...(ch ? {ch: ch.trim().replace(/\s+/g, " ")} : {})}; });
+  const d = demo; demo = null; d.timers.forEach(clearTimeout);            // keep the demo's setup: no restore
+  S.kbFollow = follow; S.arr = arr; S.arrKey = null; AR.on = false; AR.shown = null; demoName = null;
+  $("msg").textContent = ""; $("demobtn").textContent = "▶ demo"; $("demobtn").classList.remove("on"); $("demobtn").title = "";
+  keepSong(song.name, arr, null); applyLevels(); applyMix(); if (typeof renderFx === "function") renderFx(); save(); render(); renderTransport(); renderArr();
+  $("sgload").value = song.name; songPop(true); flash(`${song.name}: its sounds, beat, effects and mix are yours now · ▶ or 9 plays the arrangement`);
+}
+async function playSong(song) {
+  demoBegin(song.bpm);
+  scrBufs(A.ctx);                                        // one-off work up front, not mid-song
+  if (song.melody) await loopInit();
+  if (!demo) return;
+  const beatI = songSetup(song);
   S.arr = demoArr(song); AR.on = true; AR.pos = 0; AR.blk = 0; AR.bb = -1; AR.snap = null;   // the song's arrangement drives the drums (yours comes back when it stops)
   render();
   $("msg").textContent = `demo · ${song.name} · ${song.genre} · ${song.bpm} bpm`;
@@ -4987,8 +5095,8 @@ function demoPicker() {
     if (demo && demoName === name) { el.classList.add("now"); el.querySelector("button").textContent = "■ stop"; }
     el.onclick = () => { $("demos").hidden = true; const same = demo && demoName === name; if (demo) stopDemo(); if (!same) { demoName = name; demoFn = fn; fn(); } }; return el; };
   const songRow = sg => { const el = row(sg.name, sg.medley || sg.mix ? `${sg.genre} · ${sg.bpm} bpm` : `${sg.genre} · ${sg.bpm} bpm · ${sg.knobs.sound} + ${sg.bass} bass${sg.melody ? " + looped lead" : ""}`, () => playSong(sg), () => songTut(sg));
-    const cp = document.createElement("button"); cp.textContent = "copy song"; cp.title = "copy this demo's arrangement to your saved songs (song arranger → load)";
-    cp.onclick = e => { e.stopPropagation(); keepSong(sg.name, demoArr(sg)); }; el.appendChild(cp); return el; };
+    const cp = document.createElement("button"); cp.textContent = "copy song"; cp.title = "make this demo your setup: its beat, sounds, effects and mix, with its arrangement in the song arranger";
+    cp.onclick = e => { e.stopPropagation(); $("demos").hidden = true; copyDemo(sg); }; el.appendChild(cp); return el; };
   const head = t => { const h = document.createElement("div"); h.className = "dgenre"; h.textContent = t; return h; };
   const byName = n => SONGS.find(s => s.name === n), FIRST = byName(DEFAULT_SONG) || SONGS[0], seen = new Set(DEMO_GENRES.flatMap(g => g[1]));
   $("demolist").replaceChildren(songRow(FIRST), row("feature tour", "every control, with pop-overs · 3 min", startDemo),
@@ -5078,7 +5186,7 @@ const TUT = [
    ok:"No theory required. Pads still override.", done:e => { if (e !== "key" || !S.lock || S.pads.size) return false; (TUT.lk ||= new Set()).add(S.root); return TUT.lk.size >= 3; }},
   {t:"Hold key and press a key to change the key.", x:"Or hold key + turn knob 2.", hl:["fn4"],
    ok:"New key.", done:e => e === "tonic"},
-  {t:"Pick a scale in the key panel's menu.", x:"Dorian, lydian, phrygian dominant… key lock follows the scale.", hl:["modepick"],
+  {t:"Pick a scale in the key pop-out's menu.", x:"Dorian, lydian, phrygian dominant… key lock follows the scale.", hl:["modepick"],
    ok:"Same keys, a new colour.", done:e => e === "mode" && !["maj", "min"].includes(S.mode)},
   {t:"Hold a chord and turn knob 1.", x:"41 chord sounds in 7 families. Tap the name under it for the menu.", hl:["knob0"],
    ok:"Each sound has its own chorus + delay.", done:(e, i) => e === "knob" && i === 0 && S.active},
@@ -5098,7 +5206,7 @@ const TUT = [
    ok:"Let go and the arp stops.", done:e => e === "stick"},
   {t:"Tap the drums pad (bank B).", x:"Hold drums + knob 2 picks the beat, knob 3 the level. Or Enter / M.", hl:["fn7","drums"],
    ok:"40 beats in 7 meters. Click the grid to edit one, or clear it and save your own.", done:e => e === "drums"},
-  {t:"Press ▶ in the song arranger (loop card), or 9.", x:"The drums follow the song, block by block: intro, verse, chorus… edit opens the timeline.", hl:["arplay"],
+  {t:"Press ▶ on the song strip (under the looper), or 9.", x:"The drums follow the song, block by block. Click a section to jump there; arranger ↗ edits it.", hl:["arplay"],
    ok:"A whole song. 9 again stops it; vary (0) lets the drummer breathe.", done:() => AR.on},
   {t:"Hold the fx pad and turn a knob.", x:"chorus, delay, phaser, flanger, drive, filter, sweep (an auto-wah). Several can be on at once.", hl:["fn6"],
    ok:"↺ turns them all off.", done:() => Object.keys(CFX).some(cfxAmt)},
@@ -5111,7 +5219,7 @@ function tutShow() {
   const st = tut.steps[tut.i];
   $("tut").hidden = false; $("tutbtn").classList.add("on");
   $("tutname").textContent = tut.name; st.start?.();
-  for (const id of st.hl || []) { const el = $(id), pn = el?.closest("#key,#loop"); if (pn && !pn.classList.contains("panelon")) showPanel(pn.id); }   // the key menu lives behind its tab
+  if ((st.hl || []).some(id => $(id)?.closest("#key"))) keyPop(true);   // the key menu lives in its pop-out
   $("tutstep").textContent = `${tut.i + 1}/${tut.steps.length}`;
   $("tuttitle").textContent = st.t;
   const tx = $("tuttext"); tx.textContent = st.x || ""; tx.classList.remove("ok");
