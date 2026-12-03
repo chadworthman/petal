@@ -5,7 +5,7 @@ A browser chord machine (Web MIDI + Web Audio), built around the AKAI MPK mini 3
 ## Layout
 
 - `site/app/index.html` is the entire app (about 300 KB, one file), served at `/app/`. Edit it in place.
-- `site/index.html` is the marketing landing page. Its demo plays `site/audio/bristol-rain.m4a`, a recording of the app.
+- `site/index.html` is the marketing landing page. Its demo plays `site/audio/rainmaker.m4a`, a recording of the app (older recordings are in `drafts/demos/`).
 - `site/guide.html` is the user guide. Update it whenever a feature changes.
 - `site/drums/*.mp3` are drum samples. Cymbals and percussion come from VCSL (CC0); the kick, 808 and scratches are synthesised in code.
 - `petal-mpk-map.pdf` is the printable MPK map. It's generated from the page's print view, so regenerate it when the pads, knobs or modes change.

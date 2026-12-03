@@ -37,7 +37,7 @@ for (const [name, w, h, touch] of SIZES) {
       for (const ss of [i.getAttribute('srcset'), i.dataset.srcset]) (ss || '').split(',').forEach(x => add(x.trim().split(/\s+/)[0])); });
     document.querySelectorAll('link[href]').forEach(l => { if (!/canonical/.test(l.rel)) add(l.getAttribute('href')); });
     document.querySelectorAll('link[imagesrcset]').forEach(l => l.getAttribute('imagesrcset').split(',').forEach(x => add(x.trim().split(/\s+/)[0])));
-    add('audio/bristol-rain.m4a');
+    add('audio/rainmaker.m4a');
     return [...u].filter(x => x.startsWith(location.origin));
   });
   const hashes = await p.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => h.length > 1 && !document.getElementById(h.slice(1))));
