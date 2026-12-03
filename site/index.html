@@ -290,7 +290,7 @@
     <a class="btn pri lg" href="app/">Open petal</a>
     <button class="btn sec lg" id="hear" type="button" aria-live="polite"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg><span class="bars" aria-hidden="true"><b></b><b></b><b></b></span><span class="lbl">Play the demo</span><i class="prog" aria-hidden="true"></i></button>
   </div>
-  <p class="fine" id="nowp">bristol rain · a trip-hop demo, played in petal</p>
+  <p class="fine" id="nowp">rainmaker · an 80s world-pop demo, played in petal</p>
   <p class="fine">No install. No account. <span class="nw">Theory optional.</span></p>
   <div class="stage" id="stage">
     <figure class="shot">
@@ -459,19 +459,19 @@
   bs.forEach((b, j) => b.addEventListener("click", () => theme(j)));
   addEventListener("keydown", e => { if ((e.key === "i" || e.key === "I") && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) theme((t + 1) % ims.length); });
 
-  // the demo: bristol rain, recorded straight out of petal, played here
+  // the demo: rainmaker, recorded straight out of petal, played here
   const btn = document.getElementById("hear"), lbl = btn.querySelector(".lbl"), now = document.getElementById("nowp");
-  const SEC = [[0, "intro"], [3.4, "verse"], [17.1, "verse B"], [41.1, "fill"], [44.6, "chorus"], [72, "break"], [82.3, "build"], [85.7, "chorus"], [109.7, "outro"]];
+  const SEC = [[0, "intro"], [9.9, "verse"], [17.4, "fill"], [19.9, "chorus"], [29.9, "break"], [37.4, "build"], [39.9, "chorus"], [47.4, "fill"], [49.9, "outro"]];
   let au = null;
   const mmss = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
   const tick = () => { if (!au || au.paused) return; const t = au.currentTime, sec = SEC.filter(x => x[0] <= t).pop()[1];
     lbl.textContent = sec + " · " + mmss(t); btn.style.setProperty("--p", au.duration ? t / au.duration : 0); };
-  const reset = () => { btn.classList.remove("on"); lbl.textContent = "Play the demo"; btn.style.setProperty("--p", 0); now.textContent = "bristol rain · a trip-hop demo, played in petal"; };
+  const reset = () => { btn.classList.remove("on"); lbl.textContent = "Play the demo"; btn.style.setProperty("--p", 0); now.textContent = "rainmaker · an 80s world-pop demo, played in petal"; };
   btn.addEventListener("click", () => {
-    if (!au) { au = new Audio("audio/bristol-rain.m4a"); au.preload = "auto";
+    if (!au) { au = new Audio("audio/rainmaker.m4a"); au.preload = "auto";
       au.addEventListener("timeupdate", tick); au.addEventListener("ended", () => { au.currentTime = 0; reset(); });
       au.addEventListener("waiting", () => { lbl.textContent = "loading…"; }); }
-    if (au.paused) { au.play().catch(reset); btn.classList.add("on"); lbl.textContent = "loading…"; now.textContent = "bristol rain · organ, cello, sub bass and a trip-hop beat · tap to pause"; }
+    if (au.paused) { au.play().catch(reset); btn.classList.add("on"); lbl.textContent = "loading…"; now.textContent = "rainmaker · warm pad, a rising arp, fifth bass, congas and a gated snare · tap to pause"; }
     else { au.pause(); btn.classList.remove("on"); lbl.textContent = "paused · " + mmss(au.currentTime); }
   });
 })();
