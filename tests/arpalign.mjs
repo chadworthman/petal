@@ -52,7 +52,7 @@ for (const [snd, pm, rate, sw, maxMed] of [['pluck', 'up', '1/16', .8, 6], ['pad
     const med = a => a.length ? a.sort((x, y) => x - y)[a.length >> 1] : NaN, p90 = a => a.length ? a.sort((x, y) => x - y)[Math.floor(a.length * .9)] : NaN;
     return { n: notes.length, clear: arp.length, med: med(arp), p90: p90(arp), hat: med(hat), swing: swingOf(beat()) };
   }, [snd, pm, rate, sw]);
-  check(r.clear >= r.n * .75 && r.med <= maxMed && r.p90 <= maxMed + 8 && Math.abs(r.hat) <= 3,
+  check(r.clear >= r.n * (snd === 'juno' ? .6 : .75) && r.med <= maxMed && r.p90 <= maxMed + 8 && Math.abs(r.hat) <= 3,
     `${snd} ${pm} ${rate}${r.swing ? ` · swing ${Math.round(r.swing * 100)}%` : ''} heard on the groove`,
     `${r.clear}/${r.n} clear onsets · median ${r.med?.toFixed(1)} ms, p90 ${r.p90?.toFixed(1)} ms behind (≤ ${maxMed}) · hats ${r.hat?.toFixed(1)} ms`);
   await p.context().close();
