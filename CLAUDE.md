@@ -1,18 +1,20 @@
 # petal: notes for Claude
 
-A browser chord machine (Web MIDI + Web Audio), played from Chad's AKAI MPK mini 3. Plain HTML/CSS/JS, with no build step and no dependencies.
+A browser chord machine (Web MIDI + Web Audio), built around the AKAI MPK mini 3. Plain HTML/CSS/JS, with no build step and no dependencies.
 
 ## Layout
 
-- `site/index.html` is the entire app (about 280 KB, one file). Edit it in place.
+- `site/app/index.html` is the entire app (about 300 KB, one file), served at `/app/`. Edit it in place.
+- `site/index.html` is the marketing landing page. Its demo plays `site/audio/bristol-rain.m4a`, a recording of the app.
 - `site/guide.html` is the user guide. Update it whenever a feature changes.
 - `site/drums/*.mp3` are drum samples. Cymbals and percussion come from VCSL (CC0); the kick, 808 and scratches are synthesised in code.
 - `petal-mpk-map.pdf` is the printable MPK map. It's generated from the page's print view, so regenerate it when the pads, knobs or modes change.
 - `petal-v1…v4.html` are old snapshots, kept for reference. Don't edit them.
+- `drafts/landing/` holds the landing-page variants that weren't chosen. It sits outside `site/`, so it isn't published.
 
 ## Workflow
 
-- Test locally: `python3 -m http.server 8791 --bind 127.0.0.1 -d site`, then open http://127.0.0.1:8791/. Port 8765 is used by another project.
+- Test locally: `python3 -m http.server 8791 --bind 127.0.0.1 -d site`, then open http://127.0.0.1:8791/app/ (the landing page is at /). Port 8765 is used by another project.
 - Test headless with Playwright. Launch Chrome with `--autoplay-policy=no-user-gesture-required`, call `ensureStart()`, and drive the page with `onMidi({data:[status, d1, d2]})`.
 - Tests live in `tests/` (`cd tests && npm install` once). `node tests/run.mjs smoke` is the quick check; `node tests/run.mjs full` is the regression set. They hit `PETAL_URL` (default http://127.0.0.1:8791/) and write screenshots to `tests/out/`.
 - Run a quick targeted check per batch of changes. Run the full regression set only before a deploy. Keep new reusable checks in `tests/` (print `errors [...]`, and a `FAIL` line on a failed assertion).
@@ -41,8 +43,7 @@ A browser chord machine (Web MIDI + Web Audio), played from Chad's AKAI MPK mini
   - `guide.html`
 - **Demo songs:** use chord progressions and grooves "after" an artist, never their melodies. Don't use the Orchid name or branding.
 
-## Owner's preferences
+## Design conventions
 
 - Terse UI copy. Mid-tone dark/retro theme. Motion should be smooth, with no layout jumps.
-- Show mockups or screenshots before big layout changes, and keep the old layout until he decides.
-- His messages are short and often dictated, so read them for intent.
+- Show mockups or screenshots before big layout changes, and keep the old layout until one is chosen.

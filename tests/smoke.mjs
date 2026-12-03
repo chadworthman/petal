@@ -2,7 +2,7 @@
 // app + guide load clean, the page fits, a chord plays, drums run, the service worker registers,
 // every demo song starts and gets 2 arrangement blocks in (tempo pushed up), and your state comes back after each demo.
 import { chromium } from 'playwright';
-import { U, OUT } from './lib.mjs';
+import { U, ROOT, OUT } from './lib.mjs';
 
 const WORKERS = +(process.env.PETAL_SMOKE_WORKERS || 6);   // demo songs run in parallel pages
 const b = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -39,7 +39,7 @@ const main = async () => {
   check(sw, 'service worker registers');
   await p.screenshot({ path: OUT + 'smoke-1440.png' });
   const g = await page(1440, 900);
-  await g.goto(U + 'guide.html'); await g.waitForTimeout(500);
+  await g.goto(ROOT + 'guide.html'); await g.waitForTimeout(500);
   check(await g.evaluate(() => document.querySelectorAll('section').length > 0), 'guide loads');
 };
 
