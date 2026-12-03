@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { U, OUT } from './lib.mjs';
-const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:1512,height:855}});const e=[];p.on('pageerror',x=>e.push(x.message));
+const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required', '--mute-audio']});const p=await b.newPage({viewport:{width:1512,height:855}});const e=[];p.on('pageerror',x=>e.push(x.message));
 await p.goto(U);await p.waitForTimeout(900);
 const r=await p.evaluate(async()=>{ensureStart();const w=ms=>new Promise(r=>setTimeout(r,ms));await w(300);const bad=[],ok=[];
  for(let n=36;n<=96;n++){onMidi({data:[0x90,n,100]});await w(30);const a=!!S.active;const nm=$('chord').innerText.split('\n')[1];(a?ok:bad).push(n);onMidi({data:[0x80,n,0]});await w(20);}

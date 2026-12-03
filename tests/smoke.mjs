@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 import { U, ROOT, OUT } from './lib.mjs';
 
 const WORKERS = +(process.env.PETAL_SMOKE_WORKERS || 6);   // demo songs run in parallel pages
-const b = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required'] });
+const b = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const errors = [], consoleErrs = [];
 let fails = 0;
 const check = (ok, what, detail = '') => { if (!ok) fails++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${detail ? ' · ' + detail : ''}`); };

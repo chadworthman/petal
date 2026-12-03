@@ -15,7 +15,7 @@ A browser chord machine (Web MIDI + Web Audio), built around the AKAI MPK mini 3
 ## Workflow
 
 - Test locally: `python3 -m http.server 8791 --bind 127.0.0.1 -d site`, then open http://127.0.0.1:8791/app/ (the landing page is at /). Port 8765 is used by another project.
-- Test headless with Playwright. Launch Chrome with `--autoplay-policy=no-user-gesture-required`, call `ensureStart()`, and drive the page with `onMidi({data:[status, d1, d2]})`.
+- Test headless with Playwright. Launch Chrome with `--autoplay-policy=no-user-gesture-required --mute-audio` (unmuted runs play through the speakers), call `ensureStart()`, and drive the page with `onMidi({data:[status, d1, d2]})`.
 - Tests live in `tests/` (`cd tests && npm install` once). `node tests/run.mjs smoke` is the quick check; `node tests/run.mjs full` is the regression set. They hit `PETAL_URL` (default http://127.0.0.1:8791/) and write screenshots to `tests/out/`.
 - Run a quick targeted check per batch of changes. Run the full regression set only before a deploy. Keep new reusable checks in `tests/` (print `errors [...]`, and a `FAIL` line on a failed assertion).
 - Deploy only when asked, with `publish.sh`. It freezes `site/`, tests the copy on a temporary port, then publishes to https://petal.space.fast, commits just `site/`, and pushes:

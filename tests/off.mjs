@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { U, OUT } from './lib.mjs';
-const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
+const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required', '--mute-audio']});
 const c=await b.newContext({viewport:{width:1440,height:900}});const p=await c.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));
 await p.goto(U);await p.waitForFunction(()=>navigator.serviceWorker.controller||navigator.serviceWorker.ready,null,{timeout:10000});
 await p.reload();await p.waitForTimeout(800);

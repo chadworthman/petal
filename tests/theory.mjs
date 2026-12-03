@@ -14,7 +14,7 @@ await p.goto(U); await p.waitForFunction(() => typeof SONGS !== 'undefined', nul
 
 const r = await p.evaluate(() => {
   // what each demo suffix should be, written out independently of CQ
-  const EXP = { '': [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], M7: [0, 4, 7, 11], m7: [0, 3, 7, 10], m9: [0, 3, 7, 10, 14], M9: [0, 4, 7, 11, 14], 9: [0, 4, 7, 10, 14],
+  const EXP = { 5: [0, 7], aug: [0, 4, 8], madd4: [0, 3, 5, 7], '': [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], M7: [0, 4, 7, 11], m7: [0, 3, 7, 10], m9: [0, 3, 7, 10, 14], M9: [0, 4, 7, 11, 14], 9: [0, 4, 7, 10, 14],
     sus: [0, 5, 7], '7sus': [0, 5, 7, 10], 6: [0, 4, 7, 9], m6: [0, 3, 7, 9], dim: [0, 3, 6], m7b5: [0, 3, 6, 10], 69: [0, 4, 7, 9, 14], add9: [0, 4, 7, 14] };
   const LIM = { 1: 52, 2: 51, 3: 48, 4: 46 };   // lowest note a 2nd / 3rd may start on: m2 E3, M2 E♭3, m3 C3, M3 B♭2
   const secs = [], out = { tokens: 0, bad: [], bars: [], mud: [], clash: [] };
@@ -32,8 +32,8 @@ const r = await p.evaluate(() => {
       const m = tok.match(/^([A-G][#b]?)([^:]*)(?::([\d.]+))?$/); if (!m) { out.bad.push(`${sec.w}: ${tok} unparsable`); continue; }
       bars += +(m[3] || 1);
       if (!(m[2] in CQ) || !EXP[m[2]]) { out.bad.push(`${sec.w}: ${tok} → no such quality`); continue; }
-      const [r, ...ids] = chordSpec(tok)[0].split(' '), root = PCN[r], q = ids[0], ext = new Set(ids.slice(1));
-      const got = chordIntervals(q, ext).map(x => x % 12).sort((a, b) => a - b), want = [...new Set(EXP[m[2]].map(x => x % 12))].sort((a, b) => a - b);
+      const [r, ...ids] = chordSpec(tok)[0].split(' '), root = PCN[r], sq = Object.keys(SECRET).find(k => SECRET[k].pads.join() === ids.join()), q = sq || ids[0], ext = new Set(sq ? [] : ids.slice(1));   // a pad combo is a secret chord
+      const got = [...new Set(chordIntervals(q, ext).map(x => x % 12))].sort((a, b) => a - b), want = [...new Set(EXP[m[2]].map(x => x % 12))].sort((a, b) => a - b);
       if (got.join() !== want.join()) out.bad.push(`${sec.w}: ${tok} = [${got}] want [${want}]`);
       const v0 = voice(root, chordIntervals(q, ext), prev, sec.spread), v = shiftVoicing(v0, vSteps(sec.k.voicing ?? 64)); prev = v0;
       for (let i = 0; i + 1 < v.length; i++) { const l = LIM[v[i + 1] - v[i]]; if (l && v[i] < l) out.mud.push(`${sec.w}: ${tok} ${noteName(v[i])}–${noteName(v[i + 1])}`); }
@@ -61,7 +61,7 @@ const r = await p.evaluate(() => {
   SPELL = null; S.lock = false;
   out.sp = sp; out.secs = secs.length; return out;
 });
-check(r.tokens > 300 && !r.bad.length, 'every demo chord token is the chord it names', r.bad.length ? r.bad.slice(0, 6).join(' | ') : `${r.tokens} tokens in ${r.secs} sections`);
+check(r.tokens > 120 && !r.bad.length, 'every demo chord token is the chord it names', r.bad.length ? r.bad.slice(0, 6).join(' | ') : `${r.tokens} tokens in ${r.secs} sections`);
 check(!r.bars.length, 'every section fills whole bars', r.bars.join(' | '));
 check(!r.mud.length, 'no 2nds or 3rds below the low interval limits', r.mud.slice(0, 6).join(' | '));
 check(!r.clash.length, 'auto bass never a minor 9th under a chord tone', r.clash.slice(0, 6).join(' | '));

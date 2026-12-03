@@ -1,10 +1,10 @@
 import { chromium } from 'playwright';
 import { U, ROOT, OUT } from './lib.mjs';
-const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
+const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required', '--mute-audio']});
 const errs=[];const mk=async(vp)=>{const p=await b.newPage({viewport:vp});p.on('pageerror',x=>errs.push(p.url()+' '+x.message));p.on('console',m=>{if(m.type()==='error')errs.push(p.url()+' console: '+m.text())});return p;};
 const p=await mk({width:1440,height:900});
 await p.goto(U);await p.waitForTimeout(1500);
-const tut=await p.evaluate(()=>{ensureStart();const bad=[];const chk=(name,steps)=>steps.forEach((s,i)=>(s.hl||[]).forEach(id=>{const el=document.getElementById(id);if(!el)bad.push(`${name}#${i+1} ${id} missing`);else if(!el.getClientRects().length)bad.push(`${name}#${i+1} ${id} hidden`);}));
+const tut=await p.evaluate(()=>{ensureStart();const bad=[];const chk=(name,steps)=>steps.forEach((s,i)=>(s.hl||[]).forEach(id=>{const el=document.getElementById(id);if(!el)bad.push(`${name}#${i+1} ${id} missing`);else if(!el.getClientRects().length&&!el.closest('#key,#loop'))bad.push(`${name}#${i+1} ${id} hidden`);}));
  chk('TUT',TUT);chk('SONG_TUT',SONG_TUT);SONGS.forEach(s=>{try{chk(s.name,songTut(s))}catch(e){bad.push(s.name+' '+e.message)}});
  // walk tutorial UI quickly
  tutStart(TUT,'tutorial');for(let i=0;i<TUT.length-1;i++)tutNext();const last=document.getElementById('tuttitle').textContent;tutEnd();

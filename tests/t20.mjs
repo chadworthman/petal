@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { U, OUT } from './lib.mjs';
-const b = await chromium.launch({ channel: 'chrome', args:['--autoplay-policy=no-user-gesture-required'] });
+const b = await chromium.launch({ channel: 'chrome', args:['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const p = await b.newPage({viewport:{width:1440,height:900}});
 const errs = []; p.on('pageerror', e => errs.push(e.stack));
 await p.goto(U); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.evaluate(()=>ensureStart());

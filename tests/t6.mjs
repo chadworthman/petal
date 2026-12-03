@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { U, OUT } from './lib.mjs';
 import { readFileSync } from 'fs';
-const b = await chromium.launch({ channel: 'chrome', args:['--autoplay-policy=no-user-gesture-required'] });
+const b = await chromium.launch({ channel: 'chrome', args:['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
 const ctx = await b.newContext({viewport:{width:1280,height:1000}, acceptDownloads:true});
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.stack));

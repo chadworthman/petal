@@ -3,3 +3,6 @@
 .DS_Store
 tests/node_modules/
 tests/out/
+.spacefast/state.json
+.spacefast/.spacefast-*
+.spacefast/.space-link-*.tmp

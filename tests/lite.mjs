@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { U, OUT } from './lib.mjs';
-const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required']});
+const b=await chromium.launch({channel:'chrome',args:['--autoplay-policy=no-user-gesture-required', '--mute-audio']});
 const all=[];
 const sizes=[['phone-lite-portrait',390,844,'phone'],['phone-lite-landscape',844,390,'phone'],['ipad-trim-landscape',1180,820,'ipad'],['ipad-trim-portrait',820,1180,'ipad'],['desktop',1440,900,'desk'],['phone-lite-safari',390,664,'phone'],['phone-lite-landscape-safari',844,340,'phone']];
 for (const [n,w,h,kind] of sizes){

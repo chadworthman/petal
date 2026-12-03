@@ -2,7 +2,7 @@
 // the demo button plays, shows section · time and pauses, every internal link and image answers 200, and I flips the theme.
 import { chromium } from 'playwright';
 import { ROOT, OUT } from './lib.mjs';
-const b = await chromium.launch({channel:'chrome', args:['--autoplay-policy=no-user-gesture-required']});
+const b = await chromium.launch({channel:'chrome', args:['--autoplay-policy=no-user-gesture-required', '--mute-audio']});
 const errs = [], fail = m => { console.log('FAIL ' + m); errs.push(m); };
 const checked = new Map();   // url -> status, shared across sizes
 const SIZES = [['laptop', 1512, 855, false], ['ipad', 820, 1180, true], ['phone', 390, 844, true]];
@@ -47,11 +47,11 @@ for (const [name, w, h, touch] of SIZES) {
     if (checked.get(u) !== 200) fail(`${name}: ${checked.get(u)} ${u}`);
   }
 
-  // theme hotkey: I steps mpk -> studio -> retro -> mpk, buttons and pictures follow
+  // theme hotkey: I steps graphite -> retro -> graphite, buttons and pictures follow
   const th = async () => p.evaluate(() => [[...document.querySelectorAll('.seg button')].findIndex(x => x.getAttribute('aria-pressed') === 'true'),
     [...document.querySelectorAll('#stack img')].findIndex(x => x.classList.contains('on'))]);
   const t0 = await th(); await p.keyboard.press('i'); await p.waitForTimeout(1500); const t1 = await th();
-  await p.keyboard.press('i'); await p.waitForTimeout(1500); await p.keyboard.press('i'); await p.waitForTimeout(1500); const t3 = await th();
+  await p.keyboard.press('i'); await p.waitForTimeout(1500); const t3 = await th();
   if (t0.join() !== '0,0' || t1.join() !== '1,1' || t3.join() !== '0,0') fail(`${name}: theme hotkey ${JSON.stringify([t0, t1, t3])}`);
 
   // the demo: play, label shows "section · m:ss" and moves on, then pause holds still
