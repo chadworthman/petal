@@ -10,17 +10,15 @@ Inspired by one-finger chord instruments. petal is an independent hobby project,
 
 ## Screenshots
 
-![petal playing the suspicious demo in the default retro theme: an E♭m7 on the chord display, harpejji on knob 1, the song arranger in its chorus, a clav funk beat on the drum grid and the chord lit on the keyboard](site/img/retro-1200.webp)
+![petal in the default graphite theme playing the chorus of rainmaker: a B♭ chord on the display, the pads, knobs, a drum grid, the loop card with the song strip and the keyboard](site/img/guide/screen.webp)
 
-Three themes, switched with **I**: retro (above), mpk and studio.
+Two themes, switched with **I**: graphite (above) and retro.
 
-| mpk | studio |
-|---|---|
-| ![the mpk theme playing mirrorball: graphite panels with red and teal accents, a disco beat](site/img/mpk-1200.webp) | ![the studio theme playing slow cooker: light grey panels with blue accents, a 70s funk beat](site/img/studio-1200.webp) |
+![the retro theme: walnut sides, cream panels and an amber chord display](site/img/retro-1200.webp)
 
 | song arranger | pocket petal on a phone |
 |---|---|
-| ![the song arranger pop-out during mirrorball: intro, verse, fill, chorus, verse B, break, build, chorus and end blocks, each with a bar count and a preset](site/img/arranger-1200.webp) | <img src="site/img/phone.webp" width="240" alt="pocket petal on an iPhone playing suspicious: eight chord pads, one octave of keys, a demo picker and drums"> |
+| ![the arranger pop-out with rainmaker copied in: intro, verse, fill, chorus, break, build, chorus and end blocks, each with bars, a sound, its chords and a key](site/img/guide/arranger.webp) | <img src="site/img/phone.webp" width="240" alt="pocket petal on an iPhone playing suspicious: eight chord pads, one octave of keys, a demo picker and drums"> |
 
 ## What it does
 
@@ -116,11 +114,11 @@ A service worker (`site/sw.js`) caches the page and every file it uses. On iPad 
 | `site/sw.js` | service worker: offline cache for the page, drums, samples and fonts |
 | `site/drums/` | drum and cymbal samples (mp3) |
 | `site/samples/` | vibes, pizz and flute samples (mp3, named by MIDI note), loaded on demand |
-| `site/img/`, `site/audio/` | landing-page screenshots, setup illustration and the recorded demo |
+| `site/img/`, `site/audio/` | landing-page and guide screenshots (`img/guide/`, made by `tests/guideshots.mjs`), setup illustration and the recorded demo |
 | `site/fonts/` | Space Mono and Shrikhand (woff2), plus Inter for the mpk and studio themes |
 | `tests/` | Playwright checks (`node tests/run.mjs smoke` or `full`) |
 | `publish.sh` | deploy script: tests a frozen copy of `site/`, then publishes to Spacefast (reads the space from the local, untracked `.spacefast/space.json`) |
-| `petal-mpk-map.pdf` | printable map of the MPK mini 3 controls |
+| `petal-mpk-map.pdf` | printable map of the MPK mini 3 controls (`node tests/mappdf.mjs` regenerates it) |
 | `drafts/landing/` | unpublished landing-page drafts, kept for reference |
 
 ## Credits
