@@ -247,8 +247,8 @@
   main.lc .dknobs{position:absolute;top:4px;left:72px;right:10px;margin:0;display:flex;align-items:center;gap:8px} main.lc .dknobs select{height:22px;line-height:18px;font-size:10.5px;padding:0 4px;flex:none}
   main.lc .dknobs label{font-size:10px;gap:3px;flex:1 1 0;min-width:0;display:flex;align-items:center} main.lc .dknobs input[type=range]{width:auto;flex:1 1 0;min-width:24px}   /* room/swing/human/phase share the title row */
   #fngrid .fn.pg{box-shadow:inset 0 0 0 2px var(--accent),0 0 10px color-mix(in srgb,var(--accent) 45%,transparent)} #fngrid .fn.pg b{color:var(--accent)}
-  main.lc #pads{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-content:start} main.lc #pads>.banklabel{display:none} main.lc #padgrid{grid-column:1;grid-row:1} main.lc #fngrid{grid-column:2;grid-row:1}
-  main.lc #pads .pad,main.lc #pads .fn{min-height:0}
+  main.lc #pads{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-content:start} main.lc #pads>.banklabel{display:none} main.lc #padgrid{grid-column:1;grid-row:1} main.lc #fngrid{grid-column:2;grid-row:1}
+  main.lc #pads .pad,main.lc #pads .fn{min-height:0;min-width:0} main.lc #padgrid{grid-template-columns:repeat(4,minmax(0,1fr))}   /* the two banks split the card evenly at any width */
   .bassline{display:none} #knobs:not([data-page="fx"]) #fxrow{display:none}
   main.lc :is(#drums,#loop,#key,#knobs){height:var(--panelh,284px);overflow:hidden auto} main.lc #knobgrid{gap:4px 8px} main.lc .knob{padding:1px 2px}
   main.lc.lc #kb{height:clamp(130px, calc(100vh - var(--kbrest,646px)), 300px)}
@@ -440,7 +440,9 @@
   .wk.bs,.bk.bs{background:linear-gradient(180deg,#efbf4f,#d39516)}
   .wk.rt::after,.bk.rt::after{content:"";position:absolute;bottom:8px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#3a2a1f}
   .bk.rt::after{background:#f1e7d0}
-  #help{margin-top:10px;font-size:11px;color:var(--dim);line-height:2}
+  #help{margin-top:10px;font-size:11px;color:var(--dim);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:5px 24px;align-items:start}
+  #help dl{display:grid;grid-template-columns:max-content 1fr;gap:5px 10px;margin:0;align-items:center} #help dt{white-space:nowrap} #help dd{margin:0}
+  #help>.helplinks{grid-column:1/-1;justify-self:start;margin-top:4px} #help>.helplinks a{color:var(--dim)}
   #help kbd{font:inherit;color:var(--ink);border:1px solid var(--rule2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:#fbf5e8}
 
   footer{max-width:1120px;margin:0 auto;padding:0 16px 20px;font-size:10.5px;color:#c4af8f}
@@ -593,6 +595,20 @@
     .pbr{display:flex;margin-top:5px}
     .pbr div{border-top:2px solid #b99bff;text-align:center;padding-top:2px;font-size:8.5px;color:#c9b6ff;font-weight:700}
     .pbr div+div{border-color:#ff9f43;color:#ffb366;margin-left:4px}
+    #printmap.sheet .ppage{break-after:auto;height:109mm}
+    .pkeys{padding-top:3mm}
+    .pkmodes h2,.pkh,.pkgrid h2{margin:0 0 5px;font:700 8.5px/1 "Inter",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8862f}
+    .pkmodes table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9px}
+    .pkmodes th{width:42px;text-align:left;color:#5c636d;font-weight:700} .pkmodes td{border:1px solid #d5d9df;padding:3px 4px;vertical-align:top;line-height:1.25}
+    .pkmodes td small{color:#9aa1ab} .pkmodes td small small,.pkmodes td br{display:none}
+    .pkmodes p{margin:4px 0 0;font-size:9px;color:#5c636d} .pkmodes p b{color:#24272c}
+    .pkh,.pkmodes .pkh{margin-top:8px} .pkpages td{padding:2px 5px;color:#24272c} .pkpages tr:nth-child(odd) td{background:#f4f5f7}
+    .pkgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+    .pkgrid section{border:1px solid #d5d9df;border-radius:9px;padding:7px 10px 8px}
+    .pkgrid dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0;align-items:center;font-size:10.5px}
+    .pkgrid dt{white-space:nowrap} .pkgrid dd{margin:0;color:#24272c}
+    .pkgrid kbd{font:600 9.5px/1.45 "Inter",system-ui,sans-serif;color:#24272c;border:1px solid #9aa1ab;border-bottom-width:2px;border-radius:3px;padding:0 4px;background:#f4f5f7;margin-right:1px}
+    .pkfoot{margin:6px 0 0;color:#5c636d;font-size:8px}
   }
   /* wide desktop: three columns, full width */
   @media (min-width:1360px){
@@ -617,7 +633,7 @@
     .hbtns button,.hbtns select{font-size:11.5px;padding:4px 8px;white-space:nowrap}
     header .logo small{display:none}
     body{position:relative}
-    main.w3 #help{display:none} main.w3.showhelp #help{display:block;margin-top:4px;line-height:1.7}
+    main.w3 #help{display:none} main.w3.showhelp #help{display:grid;margin-top:4px}
     main.w3.showhelp #kb{height:96px}   /* make room for the shortcut strip instead of scrolling */
     main.w3 .kbhelp{display:inline-block}
     main.w3 #fxrow{flex-wrap:wrap;row-gap:6px} main.w3 #fxrow label{flex:1 1 40%} main.w3 #fxrow .fxl{flex-basis:100%}
@@ -988,7 +1004,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
     <span class="hgrp"><select id="midiout" title="send petal's parts to a DAW or synth: chords ch 1, bass ch 2, lead ch 3, drums ch 10 (change them in send ▾)"><option value="">midi out: none</option></select><span class="helpwrap"><button id="midiopt" title="which parts go out over MIDI, on which channels · MIDI clock" hidden>send ▾</button>
       <span id="midimenu" hidden></span></span><button id="localbtn" class="on" title="petal's own sound on/off while sending MIDI" hidden>local</button></span>
     <span class="hgrp"><button id="presetbtn" title="save, load, export and import setups">presets</button><button id="mapbtn" title="how the MPK mini maps to petal">map</button><button id="learnbtn">learn</button><span class="helpwrap"><button id="helpbtn" aria-expanded="false">? help</button>
-      <span id="helpmenu" hidden><button id="tutbtn">tutorial · try it on your controller</button><button id="songtut">first song · build bristol rain by hand</button><a href="../guide.html" target="_blank" rel="noopener">guide · every feature ↗</a><button id="helpmap">MPK map · print / PDF</button></span></span>
+      <span id="helpmenu" hidden><button id="tutbtn">tutorial · try it on your controller</button><button id="songtut">first song · build bristol rain by hand</button><a href="../guide.html" target="_blank" rel="noopener">guide · every feature ↗</a><button id="helpmap">MPK map · print / PDF</button><button id="helpkeys">cheat sheet · one page, print / PDF</button></span></span>
       <span class="helpwrap"><button id="morebtn" title="more: save offline · starting point · theme · knobs · controller">⋯</button><span id="moremenu" hidden><button id="offbtn" title="download every sound so petal works with no connection">save offline</button><button id="startbtn" title="save the current settings as your starting point">set start</button><button id="resetbtn" title="tap: back to your starting point · double-tap: factory default">reset</button><button id="themebtn" title="look: retro · mpk · studio (I)">theme: retro</button><button id="knobmode" title="knobs: absolute = the knob's position · relative = each turn nudges the value (no jumps, no dead ends) · set the MPK to match in Akai's editor">knobs: absolute</button><select id="ctrlpick" title="controller: picks the pad notes and knob CCs · auto = by device name · learn fixes anything that doesn't match"></select></span></span></span>
   </div>
 </header>
@@ -1074,12 +1090,11 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
     <div class="kbo"><button id="kbdn">‹ oct</button><span id="kboct"></span><button id="kbup">oct ›</button></div>
     <div id="kb"></div>
     <div id="help">
-      computer — chord <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd> <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd>
-      · root <kbd>G</kbd>–<kbd>'</kbd> + <kbd>Y</kbd><kbd>U</kbd><kbd>O</kbd><kbd>P</kbd><kbd>[</kbd>
-      · lock <kbd>Z</kbd> (hold + key = set key) · maj/min <kbd>X</kbd> · voicing <kbd>,</kbd><kbd>.</kbd>
-      · spread <kbd>V</kbd> · bass <kbd>B</kbd> sound <kbd>N</kbd> · tap tempo <kbd>T</kbd> · theme <kbd>I</kbd> · latch (demo: pause) <kbd>space</kbd>
-      · drums <kbd>enter</kbd> beat <kbd>M</kbd> · verse chorus break fill build end <kbd>1</kbd>–<kbd>6</kbd> intro <kbd>7</kbd> verse B <kbd>8</kbd> · song <kbd>9</kbd> vary <kbd>0</kbd> · loop <kbd>C</kbd> undo <kbd>⇧C</kbd> · arp stick <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
-      · pads: drums <kbd>/</kbd> · keys: lead <kbd>`</kbd> · scratch <kbd>\</kbd> chirp <kbd>⇧\</kbd> · <a href="../guide.html#keys" target="_blank">all keys ↗</a>
+      <dl><dt><kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd></dt><dd>dim · min · maj · sus</dd><dt><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd></dt><dd>6 · m7 · M7 · 9</dd><dt><kbd>G</kbd>–<kbd>'</kbd></dt><dd>roots, white keys</dd><dt><kbd>Y</kbd><kbd>U</kbd><kbd>O</kbd><kbd>P</kbd><kbd>[</kbd></dt><dd>roots, black keys</dd><dt><kbd>Z</kbd></dt><dd>key lock (hold + key = set key)</dd><dt><kbd>X</kbd></dt><dd>maj / min</dd></dl>
+      <dl><dt><kbd>,</kbd><kbd>.</kbd></dt><dd>voicing − / +</dd><dt><kbd>V</kbd></dt><dd>spread</dd><dt><kbd>B</kbd> <kbd>N</kbd></dt><dd>bass mode · bass sound</dd><dt><kbd>L</kbd></dt><dd>leslie on · slow ↔ fast</dd><dt><kbd>`</kbd></dt><dd>keys: chords → lead → split</dd><dt><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>arp stick</dd></dl>
+      <dl><dt><kbd>enter</kbd></dt><dd>drums ▶ / ■</dd><dt><kbd>M</kbd> <kbd>⇧M</kbd></dt><dd>next beat · back</dd><dt><kbd>T</kbd></dt><dd>tap tempo</dd><dt><kbd>/</kbd></dt><dd>pads: drums ⇄ chords</dd><dt><kbd>\</kbd> <kbd>⇧\</kbd></dt><dd>scratch · chirp</dd><dt><kbd>space</kbd></dt><dd>latch (demo: pause)</dd></dl>
+      <dl><dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>verse · chorus · break · fill · build · end</dd><dt><kbd>7</kbd> <kbd>8</kbd></dt><dd>intro · verse B</dd><dt><kbd>9</kbd> <kbd>0</kbd></dt><dd>song ▶ / ■ · vary</dd><dt><kbd>C</kbd> <kbd>⇧C</kbd></dt><dd>loop record · undo</dd><dt><kbd>I</kbd></dt><dd>theme: graphite ⇄ retro</dd><dt><kbd>esc</kbd></dt><dd>close · stop demo · hush</dd></dl>
+      <span class="helplinks"><a href="../guide.html#keys" target="_blank">all keys ↗</a> · <a href="#" id="keysprint">cheat sheet · print / PDF</a></span>
     </div>
   </section>
 </main>
@@ -5613,7 +5628,7 @@ function mapHit(kind, i, on) {
   }
 }
 $("mapbtn").onclick = () => { drawMap(); $("map").hidden = false; };
-function printMap() {
+function mapPages() {
   const sc = MAP.stick ?? STICK_DEFAULT, kit = S.padDrums;
   const btn = (phys, fn, on) => `<div class="pb${on ? " on" : ""}"><i></i><b>${phys}</b><span>${fn}</span></div>`;
   const padLab = (tab, i) => { const tmp = document.createElement("div"); tmp.innerHTML = mapPads(tab, false); return tmp.querySelectorAll(".mpad")[DISPLAY_ORDER.indexOf(i)].innerHTML; };
@@ -5647,14 +5662,34 @@ function printMap() {
   S.padDrums = true;
   const pDrums = page("note mode · drum pads", `'pads: drums' (pads card, / or CC bank B) · kit: ${S.kit} (kit menu; right-click a pad to change it) · velocity-sensitive · NOTE REPEAT rolls the hats`, "note", "A", "B");
   S.padDrums = pd;
-  $("printmap").innerHTML = pChords + pDrums +
-    page("CC mode", "press CC on the MPK · drum sections switch on the next bar", "cc", "CA", "CB") +
-    page("prog change mode", "press PROG CHANGE on the MPK · the pads play the drum kit (pick the kit in the pads card) · no velocity in this mode", "pc", "PC", "PCB");
+  return [pChords, pDrums,
+    page("CC mode", "press CC on the MPK · drum sections switch on the next bar", "cc", "CA", "CB"),
+    page("prog change mode", "press PROG CHANGE on the MPK · the pads play the drum kit (pick the kit in the pads card) · no velocity in this mode", "pc", "PC", "PCB")];
+}
+function printOut(html, cls) {
+  $("printmap").innerHTML = html; $("printmap").className = cls || "";
   document.body.classList.add("printing");
   const done = () => { document.body.classList.remove("printing"); removeEventListener("afterprint", done); };
   addEventListener("afterprint", done); print();
 }
 $("mapprint").onclick = printMap;
+function printMap() { printOut(mapPages().join("")); }
+// one sheet: the MPK in note mode, the other pad modes in brief, and the computer keys (taken from #help, so they never drift apart)
+function printSheet() {
+  const heads = ["chords", "sound · keys", "drums · pads", "song · loop"];
+  const cols = [...$("help").querySelectorAll("dl")].map((d, i) => `<section><h2>${heads[i] || ""}</h2>${d.outerHTML}</section>`).join("");
+  const padRow = (tab, lab) => { const t = document.createElement("div"); t.innerHTML = mapPads(tab, false);
+    const p = t.querySelectorAll(".mpad"); return `<tr><th>${lab}</th>${DISPLAY_ORDER.map(i => `<td><small>${i + 1}</small> ${p[DISPLAY_ORDER.indexOf(i)].innerHTML}</td>`).join("")}</tr>`; };
+  const pd = S.padDrums; S.padDrums = false; const note = mapPages()[0]; S.padDrums = pd;
+  printOut(`${note}<section class="pkeys">
+    <div class="pkmodes"><h2>other pad modes</h2><table>${padRow("CA", "CC · A")}${padRow("CB", "CC · B")}${padRow("PC", "PROG")}</table>
+    <p><b>/</b> or CC bank B 6: the pads play drums in note mode too · <b>PROG CHANGE</b> pads have no velocity</p>
+    <h2 class="pkh">knob pages · hold a bank B pad, turn knobs 1–8 · tap the pad: on/off</h2>
+    <table class="pkpages">${Object.entries(PAGES).map(([id, pg]) => `<tr><th>${pg.label}</th>${pg.slots.map(sl => `<td>${sl.none ? "" : sl.name}</td>`).join("")}</tr>`).join("")}</table></div>
+    <h2 class="pkh">computer keys</h2><div class="pkgrid">${cols}</div>
+    <p class="pkfoot">petal.space.fast · every feature: petal.space.fast/guide.html</p></section>`, "sheet");
+}
+$("keysprint").onclick = e => { e.preventDefault(); printSheet(); };
 $("padmode").onclick = togglePadDrums;
 // bass sound from the screen: scroll on the bass pad (or N); its tooltip says how
 $("fngrid").addEventListener("wheel", e => { const el = e.target.closest(".fn"); if (!el || FNS[+el.id.slice(2)]?.id !== "bass" || S.padDrums) return;
@@ -5685,6 +5720,7 @@ $("helpbtn").onclick = e => { e.stopPropagation(); const m = $("helpmenu"); m.hi
 $("helpmenu").onclick = () => { $("helpmenu").hidden = true; $("helpbtn").classList.remove("on"); };
 document.addEventListener("click", () => { if (!$("helpmenu").hidden) $("helpmenu").onclick(); });
 $("helpmap").onclick = () => printMap();
+$("helpkeys").onclick = () => printSheet();
 $("kbhelp").onclick = () => { $("main").classList.toggle("showhelp"); $("kbhelp").classList.toggle("on"); };
 $("mapx").onclick = () => { $("map").hidden = true; };
 $("map").onclick = e => { if (e.target.id === "map") $("map").hidden = true; };
