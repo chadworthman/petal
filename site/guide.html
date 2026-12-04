@@ -11,60 +11,69 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#5b4637">
+<meta name="theme-color" content="#26292e">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>petal · guide</title>
 <meta name="description" content="How to play petal, the browser chord machine: chords, scales, 42 sounds, bass lines, 40 drum beats in 7 meters, song arranger, looper, lead, MIDI out and the AKAI MPK mini 3 mapping.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/spacemono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/spacemono-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:"Space Mono";src:url(fonts/spacemono-400.woff2) format("woff2");font-weight:400;font-display:block}
-  @font-face{font-family:"Space Mono";src:url(fonts/spacemono-700.woff2) format("woff2");font-weight:700;font-display:block}
-  @font-face{font-family:"Shrikhand";src:url(fonts/shrikhand-400.woff2) format("woff2");font-display:block}
-  :root{--wood:#5b4637;--wood2:#4a382c;--plate:#f1e7d0;--plate2:#e7dbbf;--rule:#cdbb96;--ink:#3a2a1f;--dim:#7d6450;--faint:#a8927a;
-        --accent:#d9622b;--ext:#23877f;--glass:#16201e;--vfd:#9ff3cf;--font:"Space Mono",ui-monospace,Menlo,monospace}
+  @font-face{font-family:"Inter";src:url(fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:block}
+  /* graphite, as in the app: mid-grey panels, one warm accent, blue for extensions, violet for bass */
+  :root{--bg0:#2b2e34;--bg1:#24272c;--plate:#33373e;--plate2:#3a3f46;--rule:#40454d;--rule2:#4b515a;--ink:#eceef1;--dim:#a9b0ba;--faint:#7d848f;
+        --accent:#ff9f43;--ext:#5ab0ff;--bass:#b99bff;--glass:#16181b;--amber:#ffb366;
+        --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Space Mono",ui-monospace,Menlo,monospace}
   *{box-sizing:border-box}
-  html{background:var(--wood2)}
-  body{margin:0;color:var(--ink);font:14px/1.55 var(--font);-webkit-font-smoothing:antialiased;
-       background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px),linear-gradient(var(--wood),var(--wood2));min-height:100vh}
+  html{background:var(--bg1)}
+  body{margin:0;color:var(--ink);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;background:linear-gradient(180deg,var(--bg0),var(--bg1) 60%) fixed;min-height:100vh}
   .wrap{max-width:1080px;margin:0 auto;padding:22px 18px 40px}
-  header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-  header a.logo{font:400 34px "Shrikhand",var(--font);color:#f08a4b;text-decoration:none}
-  header .sub{color:#d9c7a7;letter-spacing:.18em;font-size:11px;text-transform:uppercase}
-  header .back{margin-left:auto;color:#ffd0a8;font-size:13px}
-  .stripe{height:8px;margin:10px 0 18px;border-radius:4px;background:linear-gradient(#d9622b 0 33%,#f2a13a 33% 66%,#f6c96a 66%)}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  header a.logo{display:flex;align-items:center;gap:9px;font:800 26px/1 var(--font);letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+  header a.logo img{width:30px;height:30px}
+  header .sub{color:var(--faint);letter-spacing:.16em;font-size:11px;text-transform:uppercase;font-weight:600}
+  header .back{margin-left:auto;color:var(--ont,#1f1307);background:linear-gradient(#ffac5a,#f28d2a);border:1px solid #a85a17;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600;text-decoration:none}
+  .stripe{height:3px;margin:12px 0 16px;border-radius:2px;background:linear-gradient(90deg,var(--accent) 0 72px,var(--rule2) 72px)}
   nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-  nav a{padding:6px 12px;border-radius:8px;background:var(--plate2);color:var(--ink);text-decoration:none;font-size:13px;border:1px solid var(--rule);box-shadow:0 2px 0 rgba(0,0,0,.25)}
-  nav a.on{background:var(--accent);color:#fff;border-color:#b24c1c}
-  section{display:none;background:var(--plate);border-radius:14px;padding:22px 24px;box-shadow:0 2px 0 rgba(0,0,0,.25),0 12px 30px rgba(0,0,0,.25)}
+  nav a{padding:6px 12px;border-radius:8px;background:linear-gradient(#40454d,#3a3f46);color:#e6e9ed;text-decoration:none;font-size:13px;border:1px solid #1d2024;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  nav a:hover{background:linear-gradient(#4a5059,#434950)}
+  nav a.on{background:linear-gradient(#ffac5a,#f28d2a);color:#1f1307;border-color:#a85a17;font-weight:600}
+  section{display:none;background:var(--plate);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:22px 26px;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 1px 2px rgba(0,0,0,.3),0 12px 28px rgba(0,0,0,.2)}
   section.on{display:block}
-  h2{margin:0 0 4px;font:400 26px "Shrikhand",var(--font);color:var(--accent)}
-  h3{margin:20px 0 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  h2{margin:0 0 4px;font:800 26px/1.2 var(--font);letter-spacing:-.03em;color:var(--ink)}
+  h2::after{content:"";display:block;width:40px;height:3px;border-radius:2px;background:var(--accent);margin-top:8px}
+  h3{margin:22px 0 6px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
   p{margin:6px 0}
+  a{color:var(--amber)}
+  b{font-weight:650}
   .lead{color:var(--dim);margin-bottom:12px}
   table{width:100%;border-collapse:collapse;margin:6px 0}
   td,th{text-align:left;vertical-align:top;padding:6px 10px 6px 0;border-bottom:1px solid var(--rule)}
-  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400}
-  td:first-child{white-space:nowrap;font-weight:700;width:1%}
-  kbd{font:inherit;font-size:12px;border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#fbf5e8}
+  th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  td:first-child{white-space:nowrap;font-weight:650;width:1%}
+  kbd{font:12px var(--mono);border:1px solid #1d2024;border-bottom-width:2px;border-radius:4px;padding:0 5px;background:#40454d;color:#e6e9ed}
   b.c{color:var(--ext)} b.a{color:var(--accent)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px}
-  .tip{background:var(--glass);color:var(--vfd);border-radius:10px;padding:10px 14px;margin:14px 0 4px;font-size:13px}
+  .tip{background:var(--glass);color:var(--amber);border:1px solid rgba(255,255,255,.05);border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;margin:14px 0 4px;font-size:14px}
   .pads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:420px;margin:8px 0}
-  .pads span{background:#fbf5e8;border:1px solid var(--rule);border-radius:7px;text-align:center;padding:8px 4px;font-weight:700;font-size:13px}
-  .pads span.x{color:var(--ext)} .pads span.q{color:var(--accent)}
-  ul{margin:6px 0;padding-left:20px} li{margin:3px 0}
-  footer{color:#d9c7a7;font-size:12px;margin-top:18px}
-  footer a{color:#ffd0a8}
+  .pads span{background:linear-gradient(#2b2e33,#26292d);border:1px solid #17191c;border-radius:7px;text-align:center;padding:8px 4px;font-weight:700;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .pads span.x{color:#8fc9ff} .pads span.q{color:#ffc189}
+  ul{margin:6px 0;padding-left:20px} li{margin:3px 0} li::marker{color:var(--faint)}
+  figure{margin:14px 0 10px}
+  figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #17191c;box-shadow:0 10px 26px rgba(0,0,0,.28);background:var(--bg1)}
+  figure.half{max-width:460px} figure.mid{max-width:660px} figure.wide{max-width:820px}
+  figcaption{color:var(--faint);font-size:12.5px;margin-top:6px}
+  footer{color:var(--faint);font-size:12px;margin-top:18px}
+  footer a{color:var(--dim)}
   @media (max-width:600px){section{padding:16px 14px}td:first-child{white-space:normal}.wrap{padding:16px 10px 30px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><a class="logo" href="./">petal</a><span class="sub">guide</span><a class="back" href="app/">← open petal</a></header>
+<header><a class="logo" href="./"><img src="favicon.svg" alt="">petal</a><span class="sub">guide</span><a class="back" href="app/">← open petal</a></header>
 <div class="stripe"></div>
 <nav id="tabs"></nav>
 
@@ -101,12 +110,14 @@
       <br><b>knobs</b> and <b>controller</b>: see <a href="#mpk">MPK mini</a>.</td></tr>
   </table>
   <h3>the screen</h3>
+  <figure class=""><img src="img/guide/screen.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="petal in the graphite theme playing the chorus of rainmaker: a B♭ chord on the display, the pads, knobs, a drum grid, the loop card with the song strip and the keyboard"><figcaption>rainmaker copied into the arranger, playing its first chorus</figcaption></figure>
   <table>
     <tr><td>top</td><td>the <b>display</b> (chord, notes, bass), then the <b>pads</b>: bank A (chord types + extensions) beside bank B (the eight knob pages). The bank you last played on the MPK is outlined.</td></tr>
     <tr><td>middle</td><td>the 8 <b>knobs</b>, the <b>drums</b>, and the <b>loop</b> card with the song underneath.</td></tr>
     <tr><td>pop-outs</td><td>a button with <b>↗</b> opens one: the mixer (<b>mix ↗</b>), the <b>key</b> picker (the chip at the top right of the chord display), the <b>song arranger</b> and the drum mixer. They float above the page, stay open until × or <kbd>Esc</kbd>; the mixers and the arranger drag by their title.</td></tr>
     <tr><td>bottom</td><td>the <b>keys</b>, taking whatever height is left. Drag the keys card by its title to put it above the rest.</td></tr>
   </table>
+  <figure class="half"><img src="img/guide/mixer.webp" width="900" height="681" loading="lazy" decoding="async" alt="the mixer pop-out: faders and meters for chords, lead, bass, drums, loop, vinyl, comp and master over a live EQ"><figcaption>a pop-out: mix ↗ opens the mixer</figcaption></figure>
   <p>Phones and narrow windows stack the cards in one column.</p>
   <div class="tip">Everything saves in your browser as you go: sound, beat, mixer, favourites, presets, keyboard position.</div>
 </section>
@@ -161,12 +172,14 @@
 <section id="chords" data-t="chords">
   <h2>chords</h2>
   <p class="lead">Pads pick the chord shape. Keys pick the root. Hold and stack.</p>
+  <figure class="half"><img src="img/guide/chord.webp" width="900" height="348" loading="lazy" decoding="async" alt="the chord display showing C sus4 with its notes and bass"></figure>
   <div class="pads"><span class="q">dim</span><span class="q">min</span><span class="q">maj</span><span class="q">sus</span><span class="x">6</span><span class="x">m7</span><span class="x">M7</span><span class="x">9</span></div>
   <p>Top row: chord type. Bottom row: extensions, stack as many as you like (<b class="c">m7</b>+<b class="c">9</b> = 9th chord). No pad held = major.</p>
   <p><b>Secret chords:</b> hold two types at once. <b class="c">dim</b>+<b class="c">min</b> = m(add4), <b class="c">dim</b>+<b class="c">maj</b> = augmented, <b class="c">dim</b>+<b class="c">min</b>+<b class="c">maj</b> = power chord. Extensions still stack (<b class="c">dim</b>+<b class="c">maj</b>+<b class="c">m7</b> = 7♯5).</p>
   <h3>voice leading</h3>
   <p>Each chord moves to the nearest notes of the last one, so changes sound smooth. Note names are spelled for the key and chord: D♭ major, not C♯; G♯ in C♯m. <b>Knob 5 · voicing</b> walks the same chord up or down; <kbd>,</kbd> <kbd>.</kbd> nudge it a step. <b>spread</b> (hold <b>key</b> + knob 4) opens the voicing: close, open, wide.</p>
   <h3>key lock</h3>
+  <figure class="half"><img src="img/guide/keypop.webp" width="900" height="199" loading="lazy" decoding="async" alt="the key pop-out: C major, a lock button, a scale menu and twelve root buttons"></figure>
   <p>Turn on <b>key lock</b> and every key plays the chord that fits the key, with no theory needed. Pick the key in the <b>key</b> pop-out (the chip at the top right of the chord display), or hold the <b>key</b> pad (bank B) and press a key. Tap the key pad to lock. Pads still override.</p>
   <h3>scales</h3>
   <p>16 of them, in the menu in the key pop-out (or hold <b>key</b> + knob 3):</p>
@@ -209,6 +222,7 @@
 <section id="sound" data-t="sound">
   <h2>sound</h2>
   <h3>knobs</h3>
+  <figure class="half"><img src="img/guide/knobs.webp" width="900" height="659" loading="lazy" decoding="async" alt="the knobs card: sound, strum, perform, rate, voicing, bright, release, space"></figure>
   <div class="grid">
     <table>
       <tr><td>1 sound</td><td>42 sounds in 7 families (below). Tap the name under the knob (▾) to pick from the family menu.</td></tr>
@@ -262,6 +276,7 @@
   <h2>lead</h2>
   <p class="lead">One voice on top of the chords: a melody, a hook, a solo.</p>
   <h3>keys mode</h3>
+  <figure class=""><img src="img/guide/keys.webp" width="1800" height="396" loading="lazy" decoding="async" alt="the keys card: a three-octave keyboard with the chord lit and buttons for chords: follow, velocity, cheat, keys mode and shortcuts"></figure>
   <p>The keys button (top right of the keys card, <kbd>`</kbd>, or the MPK's CC bank B pad 3) cycles:</p>
   <table>
     <tr><td>keys: chords</td><td>every key picks a chord root (normal)</td></tr>
@@ -352,6 +367,7 @@
 <section id="drums" data-t="drums">
   <h2>drums</h2>
   <p class="lead">40 beats, world meets modern, in 7 meters. Each beat's tag suggests a tempo.</p>
+  <figure class="mid"><img src="img/guide/drums.webp" width="1300" height="666" loading="lazy" decoding="async" alt="the drums card: meter, room, swing, human and phase sliders, the beat picker on rainmaker, section buttons and the step grid"></figure>
   <table>
     <tr><td>world</td><td>rainmaker, highlife, bossa, tumbao, maqsum, afrobeats, amapiano, dembow, cajón</td></tr>
     <tr><td>down tempo</td><td>trip hop, lo-fi, dub, half-time</td></tr>
@@ -404,6 +420,7 @@
     <li>Hold <b>drums</b> + <b>knob 1</b> to start or stop, <b>knob 2</b> to pick a beat, <b>knob 3</b> for drum level, <b>knob 4</b> for tempo.</li>
     <li><kbd>\</kbd> scratch · <kbd>⇧\</kbd> chirp.</li>
   </ul>
+  <figure class="half"><img src="img/guide/drummix.webp" width="900" height="533" loading="lazy" decoding="async" alt="the drum mixer pop-out: a fader, meter and mute for each drum in the beat"></figure>
 </section>
 
 <section id="loop" data-t="loop · song">
@@ -421,9 +438,11 @@
   <p>The loop records audio: chords, bass and lead, not drums, which keep running live. <kbd>C</kbd> records / overdubs, <kbd>⇧C</kbd> undoes.</p>
   <div class="tip">Try it: record a 4-bar verse, switch to <b>keys: lead</b> and play a melody over it. That's what the bristol rain demo does.</div>
   <h3>the song strip</h3>
+  <figure class="half"><img src="img/guide/loop.webp" width="900" height="509" loading="lazy" decoding="async" alt="the loop · record card: rec, play, undo and clear, slots and rec file, and the song strip with the chorus playing"></figure>
   <p>Under the looper, the whole song to scale: each section as wide as its bars, a playhead, and where you are (<b>chorus · 3/8 · 0:52 / 2:06</b>). <b>Click a section to jump there</b>: it starts on the next bar line, so the groove doesn't stumble. Stopped, it starts the song from that section. <b>▶</b> (<kbd>9</kbd>) plays from the top.</p>
   <h3 id="song">song arranger</h3>
   <p><b>arranger ↗</b> opens it. Lay out a song as blocks, each a section and a length in bars: <b>intro 4 · verse 8 · chorus 8 · verse B 8 · build 2 · chorus 8 · end</b>. Sections: intro, verse, verse B, chorus, break, fill, build, end. <b>▶</b> (<kbd>9</kbd>) plays it: the drums follow it bar by bar, and the current block lights up as it plays. Without an <b>end</b> it goes round again.</p>
+  <figure class="wide"><img src="img/guide/arranger.webp" width="1600" height="947" loading="lazy" decoding="async" alt="the arranger pop-out with rainmaker copied in: intro, verse, fill, chorus, break, build, chorus and end blocks, each with bars, a sound, its chords and a key"></figure>
   <ul>
     <li>Tap <b>+ section</b> to add one. <b>− +</b> sets its bars, × removes it, drag its name to move it, <b>double-click</b> to jump there. <b>clear</b> empties the song.</li>
     <li><b>chords</b>: type a progression on a block, in chord names: <b>Dm7 BbM7 F C</b>. Each chord is a bar; <b>C:2</b> holds two, <b>G:.5</b> half. It repeats to fill the block, plays in the block's sound, and lands on the bar lines. A fill or build left empty carries on the progression before it; a section left empty is yours to play. A name petal doesn't know turns the field red.</li>
@@ -451,6 +470,7 @@
 <section id="mpk" data-t="MPK mini">
   <h2>MPK mini 3</h2>
   <p class="lead">The pads have five layers. PAD BANK switches A/B; CC and PROG CHANGE switch the pad mode. Those buttons send no MIDI themselves, so petal follows whichever pads you hit.</p>
+  <figure class="wide"><img src="img/guide/map.webp" width="1600" height="690" loading="lazy" decoding="async" alt="the MPK map in the app: the joystick, the pads in bank A, the eight knobs and the keys"><figcaption>map in the header: it lights up as you play the MPK · print / PDF makes the printable map</figcaption></figure>
   <table>
     <tr><th>layer</th><th>pads</th></tr>
     <tr><td>note · bank A</td><td>chord types (top) + extensions (bottom) · with <b>pads: drums</b>: the kit</td></tr>
