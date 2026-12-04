@@ -118,7 +118,7 @@ A service worker (`site/sw.js`) caches the page and every file it uses. On iPad 
 | `site/fonts/` | Space Mono and Shrikhand (woff2), plus Inter for the mpk and studio themes |
 | `tests/` | Playwright checks (`node tests/run.mjs smoke` or `full`) |
 | `publish.sh` | deploy script: tests a frozen copy of `site/`, then publishes to Spacefast (reads the space from the local, untracked `.spacefast/space.json`) |
-| `petal-mpk-map.pdf` | printable map of the MPK mini 3 controls (`node tests/mappdf.mjs` regenerates it) |
+| `petal-mpk-map.pdf` | printable map of the MPK mini 3 controls (`node tests/mappdf.mjs` regenerates it, plus the one-page cheat sheet `site/petal-sheet.pdf`) |
 | `drafts/landing/` | unpublished landing-page drafts, kept for reference |
 
 ## Credits
