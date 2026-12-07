@@ -59,7 +59,7 @@ Two themes, switched with **I**: graphite (above) and retro.
   - A "local" switch turns petal's own sound on and off.
 - **Controller support:**
   - **MPK mini 3:** factory map, plus its CC and PROG CHANGE pad layers.
-  - **Other controllers:** profiles for Launchkey, MiniLab, KeyStep, Komplete Kontrol, Oxygen Pro Mini and nanoKEY Studio.
+  - **Other controllers:** profiles for Launchkey, MiniLab, KeyStep, Komplete Kontrol, Oxygen Pro Mini and nanoKEY Studio, and the Korg TRITON taktile 25 / 49 (sliders, F1–F8, touchpad and transport too; printable map: `site/petal-taktile-map.pdf`).
   - **Knobs and learn:** absolute or relative knobs, and a learn mode for anything else.
 - **Computer keyboard:** shortcuts for everything (see the guide).
 
@@ -118,7 +118,7 @@ A service worker (`site/sw.js`) caches the page and every file it uses. On iPad 
 | `site/fonts/` | Space Mono and Shrikhand (woff2), plus Inter for the mpk and studio themes |
 | `tests/` | Playwright checks (`node tests/run.mjs smoke` or `full`) |
 | `publish.sh` | deploy script: tests a frozen copy of `site/`, then publishes to Spacefast (reads the space from the local, untracked `.spacefast/space.json`) |
-| `petal-mpk-map.pdf` | printable map of the MPK mini 3 controls (`node tests/mappdf.mjs` regenerates it, plus the one-page cheat sheet `site/petal-sheet.pdf`) |
+| `petal-mpk-map.pdf` | printable map of the MPK mini 3 controls (`node tests/mappdf.mjs` regenerates it, plus the one-page cheat sheet `site/petal-sheet.pdf` and the taktile map `site/petal-taktile-map.pdf`) |
 | `drafts/landing/` | unpublished landing-page drafts, kept for reference |
 
 ## Credits

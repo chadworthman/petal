@@ -453,15 +453,16 @@
     <li><b>copy song</b> (demo list) makes a demo your own: its beat, tempo, sounds, knobs, effects and mix become your setup, and its arrangement lands here with the demo's chords and section sounds on the blocks: ▶ plays the whole song, and you can play lead over it or change any block.</li>
     <li>The song is saved with your settings and with presets.</li>
   </ul>
-  <h3 id="midi">practise with a MIDI file</h3>
-  <p>In the pop-out, <b>⤒ import midi</b> (or drop a <b>.mid</b> on it) loads a drum track, and the drums play it bar by bar, fills and all. Its markers (intro, verse, chorus…) become the blocks. With no markers, it's cut into 8-bar parts.</p>
+  <h3 id="midi">play along with a MIDI file</h3>
+  <p>In the pop-out, <b>⤒ import midi</b> (or drop a <b>.mid</b> on it) loads a whole song. The drums play it bar by bar, fills and all, and every other part plays through petal's sounds, with the chord name and keys following along. Its markers (intro, verse, chorus…) become the blocks. With no markers, it's cut into 8-bar parts.</p>
   <ul>
     <li><b>speed</b> 50–100% slows the tempo. Pitch doesn't change.</li>
     <li>Click a block, then <b>loop</b>, and the drums repeat that section. <b>▶</b> starts from the looped or picked block.</li>
     <li><b>count-in</b> plays one bar of clicks first.</li>
+    <li>Each part gets a row: pick its sound (any chord sound, a bass, or hand percussion for drum-like parts) or <b>mute</b> it, say the vocal line to play it yourself. Your picks are saved with the track.</li>
     <li>The grid shows each bar as it plays (read-only). Section buttons do nothing here.</li>
     <li>Tracks are kept in <b>load…</b> under <b>midi tracks</b>, and still there after a reload. <b>delete</b> removes one. <b>my song</b>, picking a beat or starting a demo leaves the track and brings back your own tempo and song.</li>
-    <li>Petal reads channel 10, or a track that looks like GM drums. It uses the first tempo and time signature (4/4, 3/4, 2/4, 5/4, 6/8, 7/8, 12/8). Other drum notes are skipped.</li>
+    <li>Tracks are saved in this browser only. Petal reads drums from channel 10, or a track that looks like GM drums. It uses the first tempo and time signature (4/4, 3/4, 2/4, 5/4, 6/8, 7/8, 12/8). Other drum notes are skipped.</li>
   </ul>
   <h3>vary</h3>
   <p><b>vary</b> (<kbd>0</kbd>) plays the beat like a drummer would: accents and ghost notes drift over a few bars, and at most once in four bars one kick moves, is added on a weak 16th, or picks up into the next phrase. Snares and hats never move. It works with or without the arranger and varies the same way each time.</p>
@@ -485,6 +486,7 @@
   <p>The MPK's knobs normally send their position (0–127), so after a reload the first turn jumps to wherever the knob physically is, and a knob already at its end sends nothing until you turn it back. Set the knobs to <b>Relative</b> in Akai's MPK mini 3 editor and petal switches by itself after a few turns (or ⋯ → <b>knobs: relative</b>): each turn then nudges the value from where it is.</p>
   <h3>other controllers</h3>
   <p>⋯ → <b>controller</b> sets the pad notes and knob numbers for Launchkey Mini / Launchkey, MiniLab 3, KeyStep / MiniLab mkII, Komplete Kontrol, Oxygen Pro Mini and nanoKEY Studio. <b>auto</b> picks by device name. Only the MPK is tested on hardware; <b>learn</b> fixes anything that doesn't match.</p>
+  <p><b>Korg TRITON taktile (25 / 49)</b>: knobs are petal's knobs, the 49's sliders are the mix levels (on the 25 they're the knobs), F1–F8 play the drum sections, the touchpad turns bright (↔) and space (↕), and the transport buttons run the drums and the looper. Set the pads to ch 10, notes 36–51, as the <a href="petal-taktile-map.pdf">taktile map (PDF)</a> shows, or press <b>learn</b>: on a taktile it starts with the pads. In the app: ? help → TRITON taktile map.</p>
   <p><b>vel:</b> (keys card) sets how hard you have to play: <b>light</b> reaches full volume with a medium touch, <b>normal</b>, <b>linear</b> (exactly what the MPK sends), or <b>full</b> (dynamics off, every note at 127).</p>
   <p><b>map</b> in the header shows all of this live, and <b>print / PDF</b> gives you a drawing of the MPK with every control labelled: chords, drum pads, CC and prog change, one page each.</p>
   <p>Another controller? Use <b>learn</b>.</p>

@@ -6,3 +6,6 @@ tests/out/
 .spacefast/state.json
 .spacefast/.spacefast-*
 .spacefast/.space-link-*.tmp
+
+# local-only cover tests (never published)
+site/covers/
