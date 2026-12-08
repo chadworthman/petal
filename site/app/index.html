@@ -318,6 +318,7 @@
   .lprow button{font-size:15px;padding:6px 12px}
   .lpbig{flex:1;font-weight:700;font-size:13px!important} .lpbig small{font-weight:400;opacity:.72;margin-left:5px;font-size:11.5px}
   button.rec{background:linear-gradient(#e2473a,#bb2d22);color:#fff3ea;border-color:#8c1f17;animation:blink 1s steps(2) infinite}
+  button.arm{border-color:var(--accent);color:var(--accent)}
   @keyframes blink{50%{filter:brightness(1.25)}}
   .lptrack{height:10px;border-radius:5px;background:var(--glass);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
   #lpbar{height:100%;width:0;background:linear-gradient(90deg,var(--ext),var(--vfd));box-shadow:0 0 8px var(--vfd)}
@@ -747,7 +748,7 @@
   html.nomidi #midiout, html.nomidi #learnbtn, html.nomidi #lastmsg{display:none}
   /* iPad (touch, no Web MIDI): drop the controller-only bits: MPK map, controller profile, knob mode, joystick, computer-key hints */
   html.touch.nomidi #mapbtn, html.touch.nomidi #helpmap, html.touch.nomidi #helptak, html.touch.nomidi #ctrlpick, html.touch.nomidi #knobmode, html.touch.nomidi #stickbtn,
-  html.touch #kbhelp, html.norec #recfile{display:none}
+  html.touch #kbhelp, html.norec #recfile, html.nostems #recstems{display:none}
   html.touch header button, html.touch header select, html.touch main button:not(.pad), html.touch main select{min-height:36px}
   html.touch .kbtools button, html.touch .kbtools select, html.touch #padmode{min-height:0}
   @media (max-width:1180px){ #smpnag{margin:6px 16px 0} }
@@ -999,6 +1000,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
   if (touch) h.classList.add("touch"); if (!navigator.requestMIDIAccess) h.classList.add("nomidi");
   if (localStorage.getItem("petal.full") === "1") h.classList.add("phoneok");
   if (!window.MediaRecorder) h.classList.add("norec");
+  if (!window.showDirectoryPicker) h.classList.add("nostems");
   // phones: pocket petal (same test as before: small and coarse-pointer); "full version" sets petal.full (v8's petal.phoneok is ignored)
   self.LITEQ = matchMedia("(max-width:600px) and (pointer:coarse), (max-height:500px) and (pointer:coarse)");
   if (EMBED || LITEQ.matches && !h.classList.contains("phoneok")) h.classList.add("lite"); }
@@ -1135,7 +1137,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
   <section class="box" id="loop"><h2>loop · record</h2>
     <div class="lprow"><button id="lprec" class="lpbig" title="record · press again to close the loop · then overdub (C)">● rec</button><button id="lpplay" title="play / stop the loop">▶</button><button id="lpundo" title="undo the last layer (shift+C)">↶</button><button id="lpclear" title="clear the loop">✕</button></div>
     <div class="lptrack"><div id="lpbar"></div></div>
-    <div class="lpfoot"><span id="lpinfo">empty</span><select id="lpslot" title="loop slots: save this loop, or load a saved one (kept in this browser)" aria-label="loop slots"></select><button id="recfile" title="record everything you hear to an audio file">● rec file</button></div>
+    <div class="lpfoot"><span id="lpinfo">empty</span><select id="lpslot" title="loop slots: save this loop, or load a saved one (kept in this browser)" aria-label="loop slots"></select><button id="recfile" title="record everything you hear to an audio file">● rec file</button><button id="recstems" title="stems: each part (drums, bass, chords, lead, loop, fx) to its own WAV in a folder you pick, from bar 1, for LUNA, Logic or any DAW">● stems</button></div>
     <div class="arr" id="arr">
       <div class="arhead"><span class="banklabel">song</span><span id="arpos"></span><span class="sp"></span><button id="arplay" title="play the song: the drums follow it bar by bar (9)">▶</button><button id="arpop" class="popbtn" title="open the song arranger: add, size and move blocks, presets, saved songs, midi tracks">arranger</button></div>
       <div id="arstrip" title="click a section to jump there · it starts on the next bar"></div>
@@ -1442,7 +1444,7 @@ function initAudio() {
     return x;
   };
   // lead has its own channel and its own copy of the fx, then joins the chords for chorus, leslie and the rest
-  const cOut = G(), leadBus = G(); chordFx(chordBus, "chords").connect(cOut); chordFx(leadBus, "lead").connect(cOut);
+  const cOut = G(), leadBus = G(), cfxC = chordFx(chordBus, "chords"), cfxL = chordFx(leadBus, "lead"); cfxC.connect(cOut); cfxL.connect(cOut);
   // stereo chorus: two modulated delay lines, panned hard L/R
   const merge = ctx.createChannelMerger(2);
   [[0, .31, .017], [1, .43, .023]].forEach(([ch, rate, base]) => {
@@ -1466,7 +1468,7 @@ function initAudio() {
   // gentle tape-style saturation (unity gain for quiet signals)
   const satIn = G(.7), satOut = G(.82), mix = G();
   pre.connect(satIn); satIn.connect(shaper(ctx, 1.6, satOut)); satOut.connect(mix);
-  const cleanBus = G(); chordFx(cleanBus, "chords").connect(mix);   // sampled instruments: no chorus, no saturation (but the chord fx)
+  const cleanBus = G(), cfxS = chordFx(cleanBus, "chords"); cfxS.connect(mix);   // sampled instruments: no chorus, no saturation (but the chord fx)
   // reverb (high-passed send so the bass stays dry)
   const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.ratio.value = 3; comp.attack.value = .012; comp.release.value = .2;
   const master = G(.8), dry = G(), wet = G(0);
@@ -1527,7 +1529,11 @@ function initAudio() {
   chordBus.gain.value = cleanBus.gain.value = S.chordLvl; leadBus.gain.value = S.leadLvl; loopOut.gain.value = S.loopLvl;
   const tapSrc = {clvl: [chordBus, cleanBus], ldlvl: [leadBus], bvol: [bassBus], dlvl: [drumBus, cymBus, dNP, dNR, dDryB, cDry], llvl: [loopOut], fxvinyl: [vinylG], vol2: [master]};
   const taps = Object.fromEntries(Object.keys(tapSrc).map(k => { const a = ctx.createAnalyser(); a.fftSize = 512; return [k, a]; }));   // post-fader meters, wired only while the mixer is open
-  A = {dRoutes:{np:dNP, nr:dNR, dry:dDryB, cdry:cDry}, safe, cfx, tapSrc, nd:{merge, choWet, lesWet, pre, dOut, comp, capBus, wet, rev, vShelf, vinylG, phWet, roomSend, rsG, rhG, gate}, lk:{}, cymBus, eq, mkup, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, leadBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
+  // stems: each part tapped before the master (its level, chord fx and the dry share of chorus / leslie / space), plus the fx returns; wired only while recording stems
+  const sg = {}, sgOf = (k, src) => { const g = sg[k] = G(); src.connect(g); return g; };
+  const stemSrc = {drums:[dLo, dDry, phWet, rsG, rhG, cymBus, dNP, dNR, dDryB, cDry, gate], bass:[sgOf("b", bassBus)], chords:[sgOf("c", cfxC), sgOf("s", cfxS)], lead:[sgOf("l", cfxL)],
+    loop:[loopOut], fx:[sgOf("cho", choWet), sgOf("les", lesWet), wet, dOut], vinyl:[vinylG], mix:[safe]};
+  A = {stemSrc, sg, sgF:{cd:1, ld:1, dry:1}, dRoutes:{np:dNP, nr:dNR, dry:dDryB, cdry:cDry}, safe, cfx, tapSrc, nd:{merge, choWet, lesWet, pre, dOut, comp, capBus, wet, rev, vShelf, vinylG, phWet, roomSend, rsG, rhG, gate}, lk:{}, cymBus, eq, mkup, les:{dry:lesDry, wet:lesWet, horn, drum}, taps, dDry, phWet, roomSend, roomMix, roomOut:[rsG, rhG], vinylG, vLayers, master, ctx, dL, dR, chordBus, leadBus, bassBus, cleanBus, chordDry, choWet, dry, wet, dSend, vib, meter, drumBus, gateIn, gate, capBus, loopOut, rec, trem};
   fm6Ready(ctx);                                           // load the FM worklet now, so the first FM chord doesn't fall back
   drawMeter();
   applyFx(); applyTempo(); sleepFx(); link("gate", [[A.nd.gate, A.nd.comp]], false);
@@ -1663,7 +1669,7 @@ function applyFx() {
   A.choBase = cho; A.choWet.gain.setTargetAtTime(Math.min(1, cho + (A.choPush || 0)) * .9, t, .08);
   A.chordDry.gain.setTargetAtTime(1 - cho * .3, t, .08);
   A.wet.gain.setTargetAtTime(sp * .75, t, .05);
-  A.dry.gain.setTargetAtTime(1 - sp * .3, t, .05);
+  A.dry.gain.setTargetAtTime(1 - sp * .3, t, .05); stemMir({cd: 1 - cho * .3, dry: 1 - sp * .3}, t, .06);
   A.dSend.gain.setTargetAtTime(sp * dly * 1.2, t, .05);
   applyCfx();
 }
@@ -2263,7 +2269,7 @@ function osc(ctx, type, f, detune, dst, gain = 1) {
   const g = ctx.createGain(); g.gain.value = gain; o.connect(g); g.connect(dst); o.g = g; return o;
 }
 let SEQ_ATK = 0;                                          // while set: the longest attack an arp / pattern note may have (s)
-function startVoice(note, when, vel = .8, presetName = currentSound(), cents = 0) {
+function startVoice(note, when, vel = .8, presetName = currentSound(), cents = 0, gain = 1) {
   const ctx = A.ctx, P = PRESETS[presetName];
   const isBass = presetName.startsWith("b:");
   const mout = midiOn(isBass ? 1 : 0, note, vel, when);
@@ -2278,7 +2284,7 @@ function startVoice(note, when, vel = .8, presetName = currentSound(), cents = 0
   const dl = ctx.createOscillator(); dl.frequency.value = .07 + Math.random() * .25;
   const dg = ctx.createGain(); dg.gain.value = amt * (.6 + Math.random() * .6); dl.connect(dg); dl.start(when); v.extra.push(dl);
   if (v.filter && !v.sample) v.filter.frequency.value *= .92 + Math.random() * .16;
-  const E = v.P, lvl = P.lvl * (.35 + .65 * vel), atk = SEQ_ATK ? Math.min(E.a, SEQ_ATK) : E.a;   // arp + pattern notes: a pad's slow swell is clipped to fit the step
+  const E = v.P, lvl = P.lvl * (.35 + .65 * vel) * gain, atk = SEQ_ATK ? Math.min(E.a, SEQ_ATK) : E.a;   // arp + pattern notes: a pad's slow swell is clipped to fit the step
   out.gain.setValueAtTime(0, when);
   out.gain.linearRampToValueAtTime(lvl, when + atk);
   out.gain.setTargetAtTime(lvl * E.s, when + atk, E.d / 3);
@@ -2740,7 +2746,8 @@ setInterval(() => {
       // human stays inside the kit: the downbeats (and so the bass and chords on the grid) never move; snares sit back a hair, hats ride ahead
       const lay = /snare|clap|rim/.test(name) ? hu * .006 : light ? -hu * .002 : 0;
       const late = c === "X" ? 0 : lay + hu * (Math.random() - .5) * .012;   // up to ±6 ms of hand on top
-      drumHit(name, Math.max(now + .002, at + late), v); if (c === "r") drumHit(name, at + sd / 2, v * .8);
+      const kv = IMP.on && IMP.cnt <= 0 ? IMP.t.kitVol ?? 1 : 1;          // a MIDI track's kit at the file's channel volume
+      drumHit(name, Math.max(now + .002, at + late), v * kv); if (c === "r") drumHit(name, at + sd / 2, v * kv * .8);
     }
     D.ui.push([at, i]);
     if (OUT && S.midiSend?.clock !== false) clockOut(D.next, sd, i === 0);
@@ -2772,6 +2779,7 @@ async function toggleDrums(on = !D.on) {
   D.wait = false; $("dplay").classList.remove("wait");
   if (!D.on) return;
   D.i = 0; D.ui = []; D.next = A.ctx.currentTime + .05; D.vbar = -1; D.secAt = 0; D.lastEff = null;
+  if (ST.state === "armed") stemsBegin(D.next);                          // armed stems: bar 1 is the files' first sample
   if (S.active && isSeq(perf())) { S.seq.i = 0; S.seq.next = D.next; }     // patterns + arps lock to the downbeat
   if (IMP.on) impFrom(); else flash("drums · " + BEATS[S.beat].name);
   render(); requestAnimationFrame(drumUi);
@@ -3081,6 +3089,8 @@ function renderLoop() {
   $("lpinfo").textContent = !LP.layers.length ? (st === "rec" ? "recording…" : "audio · chords, bass, lead · no drums") :
     `${LP.layers.length} layer${LP.layers.length > 1 ? "s" : ""} · ` + (LP.bars ? `${Math.round(LP.len / barSec())} bar` + (Math.round(LP.len / barSec()) > 1 ? "s" : "") : LP.len.toFixed(1) + "s");
   $("recfile").textContent = LP.mediaRec ? "■ save file" : "● rec file"; $("recfile").classList.toggle("rec", !!LP.mediaRec);
+  $("recstems").textContent = ST.state === "armed" ? "● armed" : ST.state === "rec" ? (ST.stopAt ? "…" : "■ stems") : ST.state === "saving" ? "saving…" : "● stems";
+  $("recstems").classList.toggle("rec", ST.state === "rec"); $("recstems").classList.toggle("arm", ST.state === "armed");
   if (st === "play" || st === "dub") requestAnimationFrame(loopUi);
   renderSlots();
 }
@@ -3143,6 +3153,91 @@ function recFile() {
     a.click(); LP.mediaRec = null; try { A.safe.disconnect(A.rec); } catch {} flash("recording saved to your downloads"); renderLoop();
   };
   A.safe.connect(A.rec); mr.start(); flash("recording to a file · press again to save"); renderLoop();
+}
+
+// stems: every part to its own 32-bit float WAV, sample-locked and starting on a bar line, written straight into a folder (for LUNA, Logic or any DAW).
+// Armed with the drums off, it starts on their first downbeat, so a song's bar 1 is the files' first sample. It stops a few seconds after the drums do.
+const STEMS = ["drums", "bass", "chords", "lead", "loop", "fx", "vinyl", "mix"];
+const STEM_WORKLET = `registerProcessor("stems", class extends AudioWorkletProcessor {
+  constructor(o) { super(); this.n = o.numberOfInputs; this.from = -1; this.to = Infinity; this.k = 0; this.buf = null;
+    this.port.onmessage = e => { const m = e.data; if (m.from !== undefined) { this.from = m.from; this.to = Infinity; } if (m.to !== undefined) this.to = m.to; }; }
+  flush() { if (!this.k) return; const d = this.buf.map(o => o.slice(0, this.k * 2)); this.port.postMessage({d}, d.map(o => o.buffer)); this.k = 0; }
+  process(inp) {
+    if (this.from < 0) return true;
+    const f0 = currentFrame, n = 128; if (f0 + n <= this.from) return true;
+    const a = Math.max(0, this.from - f0), b = Math.min(n, this.to - f0);
+    if (!this.buf) this.buf = Array.from({length:this.n}, () => new Float32Array(8192));
+    for (let s = 0; s < this.n; s++) { const L = inp[s][0], R = inp[s][1] || L, o = this.buf[s];
+      for (let i = a, j = this.k * 2; i < b; i++, j += 2) { o[j] = L ? L[i] : 0; o[j + 1] = R ? R[i] : 0; } }
+    if (b > a) this.k += b - a;
+    if (this.k > 4096 - 128) this.flush();
+    if (f0 + n >= this.to) { this.flush(); this.port.postMessage({done:true}); this.from = -1; }
+    return true;
+  }
+});`;
+const stemFile = k => k === "mix" ? "petal mix.wav" : `${STEMS.indexOf(k) + 1} ${k}.wav`;   // the mix sits in its own folder, so dragging the stems into a DAW doesn't double everything
+const ST = {state:null, node:null, dir:null, sub:"", w:[], q:[], peak:[], frames:0, at:0, stopAt:0};   // state: armed · rec · saving
+function stemMir(f, t, tc) {   // the stem taps follow the dry gains they sit behind (chorus dry, leslie dry, space dry)
+  if (!A?.sg) return; Object.assign(A.sgF, f); const {cd, ld, dry} = A.sgF, g = A.sg, set = (n, v) => n.gain.setTargetAtTime(v, t, tc);
+  set(g.c, cd * ld * dry); set(g.l, cd * ld * dry); set(g.s, dry); set(g.b, dry); set(g.cho, ld * dry); set(g.les, dry);
+}
+function stemTaps(on) { STEMS.forEach((k, i) => A.stemSrc[k].forEach(n => { try { on ? n.connect(ST.node, 0, i) : n.disconnect(ST.node); } catch {} })); }
+function wavHead(frames, sr) {   // stereo IEEE float: RIFF · fmt (18) · fact · data
+  const v = new DataView(new ArrayBuffer(58)), n = frames * 8; let o = 0;
+  const s = t => { for (const c of t) v.setUint8(o++, c.charCodeAt(0)); }, u32 = x => { v.setUint32(o, x, true); o += 4; }, u16 = x => { v.setUint16(o, x, true); o += 2; };
+  s("RIFF"); u32(50 + n); s("WAVE"); s("fmt "); u32(18); u16(3); u16(2); u32(sr); u32(sr * 8); u16(8); u16(32); u16(0); s("fact"); u32(4); u32(frames); s("data"); u32(n);
+  return v.buffer;
+}
+async function recStems() {
+  ensureStart();
+  if (ST.state === "saving") return;
+  if (ST.state === "rec") return stemsStop(A.ctx.currentTime);
+  if (ST.state === "armed") return stemsCancel();
+  if (!window.showDirectoryPicker) return flash("stems need Chrome or Edge (they write straight into a folder)");
+  let dir; try { dir = await window.showDirectoryPicker({id:"petal-stems", mode:"readwrite", startIn:"music"}); } catch { return; }
+  const d = new Date(), pad = x => String(x).padStart(2, "0");
+  ST.sub = `${(demoName || "petal").replace(/[\\/:*?"<>|]+/g, "")} ${Math.round(S.bpm)}bpm ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  try {
+    ST.parent = dir; ST.dir = await dir.getDirectoryHandle(ST.sub, {create:true}); const mixDir = await ST.dir.getDirectoryHandle("mix", {create:true});
+    ST.w = await Promise.all(STEMS.map(async k => { const w = await (await (k === "mix" ? mixDir : ST.dir).getFileHandle(stemFile(k), {create:true})).createWritable(); await w.write(wavHead(0, A.ctx.sampleRate)); return w; }));
+  } catch (e) { return flash("stems: couldn't write there (" + (e?.name || e) + ")"); }
+  ST.q = STEMS.map(() => Promise.resolve()); ST.peak = STEMS.map(() => 0); ST.frames = 0; ST.stopAt = 0;
+  if (!ST.node) {
+    await A.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([STEM_WORKLET], {type:"text/javascript"})));
+    ST.node = new AudioWorkletNode(A.ctx, "stems", {numberOfInputs:STEMS.length, numberOfOutputs:0, channelCount:2, channelCountMode:"explicit"});
+    ST.node.port.onmessage = e => stemsGot(e.data);
+  }
+  stemTaps(true); ST.state = "armed";
+  if (D.on) stemsBegin(gridBar(A.ctx.currentTime)); else flash(`stems armed · they start with the drums (▶ a song or the drums) · ${A.ctx.sampleRate / 1000} kHz`);
+  renderLoop();
+}
+function stemsBegin(t) {   // t: a bar line, in audio time
+  if (ST.state !== "armed") return;
+  ST.state = "rec"; ST.at = t; ST.node.port.postMessage({from: frames(t)});
+  flash(`stems · recording from bar 1 · ${Math.round(S.bpm)} bpm · press again to stop`); renderLoop();
+}
+function stemsStop(t) { if (ST.state !== "rec" || ST.stopAt) return; ST.stopAt = Math.max(t, ST.at + .1); ST.node.port.postMessage({to: frames(ST.stopAt)}); renderLoop(); }
+async function stemsCancel() {
+  stemTaps(false); ST.state = null; renderLoop();
+  await Promise.all(ST.w.map(w => w.abort().catch(() => {}))); await ST.parent.removeEntry(ST.sub, {recursive:true}).catch(() => {}); flash("stems cancelled");
+}
+function stemsGot(m) {
+  if (m.d) {
+    ST.frames += m.d[0].length / 2;
+    m.d.forEach((b, i) => { let p = ST.peak[i]; for (let j = 0; j < b.length; j++) { const x = b[j] < 0 ? -b[j] : b[j]; if (x > p) p = x; } ST.peak[i] = p; ST.q[i] = ST.q[i].then(() => ST.w[i].write(b)); });
+    if (ST.state === "rec" && !D.on && !ST.stopAt) stemsStop(Math.min(A.ctx.currentTime + 8, Math.max(A.ctx.currentTime, D.next || 0)) + 4);   // the drums stopped: let the last hit and the reverb ring out
+  }
+  if (m.done) stemsSave();
+}
+async function stemsSave() {
+  ST.state = "saving"; stemTaps(false); renderLoop();
+  const head = wavHead(ST.frames, A.ctx.sampleRate), kept = [];
+  try {
+    await Promise.all(ST.w.map(async (w, i) => { await ST.q[i]; await w.write({type:"write", position:0, data:head}); await w.close(); }));
+    for (let i = 0; i < STEMS.length; i++) if (ST.peak[i] < 1e-4) await ST.dir.removeEntry(stemFile(STEMS[i])).catch(() => {}); else kept.push(STEMS[i]);   // silent parts: no file
+    flash(`stems saved · ${(ST.frames / A.ctx.sampleRate).toFixed(0)} s · ${kept.join(", ")} · in "${ST.sub}"`);
+  } catch (e) { flash("stems: saving failed (" + (e?.name || e) + ")"); }
+  ST.state = null; renderLoop();
 }
 
 /* ───────────── song arranger ───────────── */
@@ -3444,7 +3539,7 @@ const gmSound = gm => GM_SND[gm] === "-" ? "" : GM_SND[gm] || "grand";
 const percLane = (P, k) => { const L = PERC_SETS[P.snd.slice(2)] || PERC_SETS.toms; return L[Math.min(L.length - 1, Math.floor((k - P.lo) / (P.hi - P.lo + 1) * L.length))]; };
 function midiToTrack(m, name) {
   const txt = d => new TextDecoder().decode(d).replace(/[\x00-\x1f]/g, "").trim();
-  const tempos = [], sigs = [], marks = [], texts = [], groups = {}, warn = [], tnames = {}, progs = {}, open = {};
+  const tempos = [], sigs = [], marks = [], texts = [], groups = {}, warn = [], tnames = {}, progs = {}, open = {}, ccs = {};
   m.tracks.forEach((ev, ti) => { for (const e of ev) {
     const g = ti + ":" + e.ch;
     if (e.meta === 0x51 && e.d.length >= 3) tempos.push({t: e.t, us: e.d[0] << 16 | e.d[1] << 8 | e.d[2]});
@@ -3453,6 +3548,7 @@ function midiToTrack(m, name) {
     else if (e.meta === 1) texts.push({t: e.t, s: txt(e.d)});
     else if (e.meta === 3 && !tnames[ti]) tnames[ti] = txt(e.d);
     else if (e.st === 0xc0) progs[g] ??= e.d1;
+    else if (e.st === 0xb0 && (e.d1 === 7 || e.d1 === 11)) (ccs[g] ||= []).push({t: e.t, c: e.d1, v: e.d2});
     else if (e.st === 0x90 && e.d2 > 0) { const x = {t: e.t, k: e.d1, v: e.d2, ch: e.ch, g}; (groups[g] ||= []).push(x); (open[g + ":" + e.d1] ||= []).push(x); }
     else if (e.st === 0x80 || e.st === 0x90) { const x = open[g + ":" + e.d1]?.shift(); if (x) x.end = e.t; }
   } });
@@ -3487,13 +3583,24 @@ function midiToTrack(m, name) {
   }
   if (skip.size) warn.push(`${skip.size} unmapped note${skip.size > 1 ? "s" : ""} skipped`);
   // every other part: notes in 1/24 steps [start, length, key, velocity], a petal sound picked from its GM instrument (yours to change)
-  const U = 24, seen = {}, parts = others.map(g => {
+  // vol: the part's channel volume × expression (CC7 · CC11, GM's squared curve) as [step, gain] change points, the loudest part at 1
+  const U = 24, seen = {}, volOf = g0 => {
+    const ch = g0.split(":")[1], ev = (ccs[g0] || Object.entries(ccs).filter(([k]) => k.split(":")[1] === ch).flatMap(([, a]) => a)).sort((a, b) => a.t - b.t), o = [];
+    let c7 = 100, c11 = 127;
+    const push = t => { const g = (c7 / 127) ** 2 * (c11 / 127) ** 2, u = Math.round(t / stepT * U);
+      if (o.length && o.at(-1)[0] === u) o.at(-1)[1] = g; else if (!o.length || Math.abs(o.at(-1)[1] - g) > .004) o.push([u, g]); };
+    push(0); for (const x of ev) { if (x.c === 7) c7 = x.v; else c11 = x.v; push(x.t); }
+    return o;
+  }, parts = others.map(g => {
     const [ti] = g[0].g.split(":"), gm = progs[g[0].g] ?? 0, keys = g.map(x => x.k), lo = Math.min(...keys), hi = Math.max(...keys);
     const solo = m.fmt === 1 && others.filter(o => o[0].g.split(":")[0] === ti).length === 1;
     let nm = (solo && tnames[ti] || GM_NAMES[gm]).toLowerCase().slice(0, 18); seen[nm] = (seen[nm] || 0) + 1; if (seen[nm] > 1) nm += " " + seen[nm];
-    return {name: nm, gm, lo, hi, snd: gmSound(gm), mute: gm >= 120,
+    return {name: nm, gm, lo, hi, snd: gmSound(gm), mute: gm >= 120, vol: volOf(g[0].g),
       n: g.flatMap(x => [Math.round(x.t / stepT * U), Math.max(1, Math.round(((x.end ?? x.t + stepT) - x.t) / stepT * U)), x.k, x.v])};
   }).sort((a, b) => a.lo - b.lo);
+  const vmax = Math.max(1e-3, ...parts.flatMap(P => P.vol.map(x => x[1])));
+  for (const P of parts) P.vol = P.vol.map(([u, g]) => [u, Math.round(g / vmax * 1000) / 1000]);
+  const kv = notes.length ? volOf(notes[0].g) : [[0, 1]], kitVol = Math.round(Math.min(1, kv[0][1] / vmax) * 1000) / 1000;   // the kit: its opening volume
   const pbars = Math.max(0, ...parts.map(P => { let e = 0; for (let i = 0; i < P.n.length; i += 4) e = Math.max(e, P.n[i]); return Math.floor(e / (n * U)) + 1; }));
   const total = Math.min(999, Math.max(grid.length, pbars)), used = new Set();
   const bars = Array.from({length: total}, (_, k) => Object.fromEntries(Object.entries(grid[k] || {}).filter(([, a]) => a.some(c => c !== ".")).map(([l, a]) => (used.add(l), [l, a.join("")]))));
@@ -3506,7 +3613,7 @@ function midiToTrack(m, name) {
   if (starts.length < 2) { starts.length = 0; for (let b = 0, k = 1; b < total; b += 8) starts.push([b, "part " + k++]); }   // one lone text (often the title) isn't a section map
   else if (starts[0][0] > 0) starts.unshift([0, "start"]);
   const blocks = starts.map(([b, lbl], k) => ({lbl, at: b, n: (starts[k + 1]?.[0] ?? total) - b, s: impSec(lbl, k)}));
-  return {name, meter: mn, len: n, bpm: Math.round(bpm * 10) / 10, bars, blocks, lanes, warn, parts};
+  return {name, meter: mn, len: n, bpm: Math.round(bpm * 10) / 10, bars, blocks, lanes, warn, parts, kitVol};
 }
 // the library of imported tracks (small: a bar is a few short strings), kept apart from presets and demos
 const impLib = () => IMP.lib ||= (() => { try { return JSON.parse(localStorage.getItem("petal.midi")) || {}; } catch { return {}; } })();
@@ -3532,7 +3639,7 @@ function impEnter(name, quiet) {
   D.shown = null; AR.shown = null; AR.pgk = null; AR.bb = -1;
   localStorage.setItem("petal.midicur", name);
   setBpm(t.bpm * IMP.speed);
-  if (!quiet) flash(`midi · ${name} · ▶ to play`);
+  if (!quiet) flash(`midi · ${name} · ` + (t.kitVol === undefined ? "import it again for the file's own part volumes" : "▶ to play"));
 }
 function impExit() {
   if (!IMP.on) return;
@@ -3577,14 +3684,16 @@ function impNotes(k) {
   const t = IMP.t; if (!t.parts?.length || !A) return;
   if (IMP.pbT !== t) {                                   // notes indexed by bar, once per track
     IMP.pbT = t; IMP.pb = [];
-    t.parts.forEach((P, pi) => { for (let i = 0; i < P.n.length; i += 4) (IMP.pb[Math.floor(P.n[i] / (t.len * 24))] ||= []).push([pi, P.n[i], P.n[i + 1], P.n[i + 2], P.n[i + 3]]); });
+    t.parts.forEach((P, pi) => { const vol = P.vol || [[0, 1]]; let j = 0;   // tracks imported before vol: full level
+      for (let i = 0; i < P.n.length; i += 4) { while (j + 1 < vol.length && vol[j + 1][0] <= P.n[i]) j++;
+        (IMP.pb[Math.floor(P.n[i] / (t.len * 24))] ||= []).push([pi, P.n[i], P.n[i + 1], P.n[i + 2], P.n[i + 3], vol[j][1]]); } });
   }
   const u = stepDur(beat()) / 24, t0 = D.next - k * t.len * 24 * u;
-  for (const [pi, s, d, key, v] of IMP.pb[k] || []) {
+  for (const [pi, s, d, key, v, g] of IMP.pb[k] || []) {
     const P = t.parts[pi]; if (P.mute || !P.snd) continue;
     const at = t0 + s * u, bass = P.snd.startsWith("b:"), perc = P.snd.startsWith("p:");
-    if (perc) { drumHit(percLane(P, key), at, Math.min(1, v / 127)); continue; }
-    IMP.q.push({at, off: at + d * u, bass, key, vo: startVoice(key, at, Math.min(1, v / 127 * (bass ? 1 : .75)), P.snd)});
+    if (perc) { drumHit(percLane(P, key), at, Math.min(1, v / 127 * g)); continue; }
+    IMP.q.push({at, off: at + d * u, bass, key, vo: startVoice(key, at, Math.min(1, v / 127 * (bass ? 1 : .75)), P.snd, 0, g)});
   }
   if (!IMP.pump) IMP.pump = setInterval(impPump, 25);
 }
@@ -3998,14 +4107,14 @@ function tapTempo() {
 const VCURVES = [["light", .45], ["normal", .7], ["linear", 1], ["full", 0]];
 const velIn = d2 => { const [, g] = VCURVES[S.velCurve] || VCURVES[1]; return g ? Math.pow(d2 / 127, g) : 1; };
 // leslie: on with 'stick: leslie'; stick sideways = rotor speed (centre = slow), up / down = chorus
-function applyLeslie() { if (!A) return; const t = A.ctx.currentTime; sleepFx(); A.les.dry.gain.setTargetAtTime(S.leslie ? 0 : 1, t, .05); A.les.wet.gain.setTargetAtTime(S.leslie ? 1.15 : 0, t, .05); }
+function applyLeslie() { if (!A) return; const t = A.ctx.currentTime; sleepFx(); A.les.dry.gain.setTargetAtTime(S.leslie ? 0 : 1, t, .05); A.les.wet.gain.setTargetAtTime(S.leslie ? 1.15 : 0, t, .05); stemMir({ld: S.leslie ? 0 : 1}, t, .05); }
 // continuous rotor speed 0 (chorale) … 1 (tremolo); the rotors still take a moment to get there
 function setLesSpeed(v, quiet) { S.lesSpeed = Math.max(0, Math.min(1, v)); S.lesFast = S.lesSpeed > .5; if (!A) return; const t = A.ctx.currentTime;
   A.les.horn.frequency.setTargetAtTime(.8 + S.lesSpeed * 6, t, .1); A.les.drum.frequency.setTargetAtTime(.67 + S.lesSpeed * 5.23, t, .3);
   if (!quiet) flash("leslie: " + Math.round(S.lesSpeed * 100) + "%" + (S.lesSpeed < .05 ? " · slow" : S.lesSpeed > .95 ? " · fast" : "")); }
 let lesX = 0, lesTimer = null;
 function lesChorus(v) { if (!A) return; A.choPush = v; const t = A.ctx.currentTime; sleepFx();
-  A.choWet.gain.setTargetAtTime(Math.min(1, (A.choBase || 0) + v) * .9, t, .06); A.chordDry.gain.setTargetAtTime(1 - Math.min(1, (A.choBase || 0) + v) * .3, t, .06); }
+  A.choWet.gain.setTargetAtTime(Math.min(1, (A.choBase || 0) + v) * .9, t, .06); A.chordDry.gain.setTargetAtTime(1 - Math.min(1, (A.choBase || 0) + v) * .3, t, .06); stemMir({cd: 1 - Math.min(1, (A.choBase || 0) + v) * .3}, t, .06); }
 // the stick is the speed: centre = slow (chorale), pushed all the way (either side) = fast; let go and it spins back down
 function lesStick(x) { const v = Math.abs(x) < .06 ? 0 : Math.min(1, (Math.abs(x) - .06) / .9); setLesSpeed(v, true);
   clearTimeout(lesTimer); lesTimer = setTimeout(render, 120); }
@@ -5780,7 +5889,7 @@ function drawDrumMeters() {   // like the mixer's: peak in dB (−48…0), fast 
   requestAnimationFrame(drawDrumMeters);
 }
 $("lpplay").onclick = () => ["play","dub"].includes(LP.state) ? loopStop() : loopPlay();
-$("lpundo").onclick = loopUndo; $("lpclear").onclick = loopClear; $("recfile").onclick = recFile;
+$("lpundo").onclick = loopUndo; $("lpclear").onclick = loopClear; $("recfile").onclick = recFile; $("recstems").onclick = recStems;
 /* MPK mini diagram, drawn from the live mappings */
 let mapBank = "A";
 function drawMap() {

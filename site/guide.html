@@ -361,6 +361,7 @@
   <h3>the other way</h3>
   <p>petal listens to every MIDI input, so a DAW track sent to the IAC bus plays petal like a controller.</p>
   <h3>audio instead of MIDI</h3>
+  <p><b>Stems into LUNA (or any DAW):</b> press <b>● stems</b>, pick a folder, then ▶ a song. Set the session to petal's bpm and drag the WAVs to bar 1: they line up on the grid. Stems are 32-bit float, taken before the master (no master compressor, EQ or volume); <b>fx</b> holds the chorus, leslie, reverb and delay of the chords, lead and bass.</p>
   <p><b>rec file</b> on the loop card saves a recording you can drop into any DAW. To stream petal's audio live, route the browser through a virtual audio device (e.g. BlackHole or Loopback) and pick it as an input in Logic.</p>
 </section>
 
@@ -434,6 +435,7 @@
     <tr><td>↶ · ✕</td><td>undo the last layer · clear</td></tr>
     <tr><td>slots</td><td>10 loop slots, kept in this browser: <b>save to</b> a slot, <b>load</b> one back (it plays in time with the drums), or <b>delete</b> it. Layers are kept, so ↶ still works after loading</td></tr>
     <tr><td>● rec file</td><td>record everything you hear and download it as an audio file</td></tr>
+    <tr><td>● stems</td><td>record each part (drums, bass, chords, lead, loop, fx, vinyl) to its own WAV in a folder you pick, for a DAW. Armed with the drums off, it starts on their first downbeat, so bar 1 is the first sample; it stops a few seconds after the drums. Silent parts are skipped; the full mix goes in a <b>mix</b> folder beside them. Chrome or Edge.</td></tr>
   </table>
   <p>The loop records audio: chords, bass and lead, not drums, which keep running live. <kbd>C</kbd> records / overdubs, <kbd>⇧C</kbd> undoes.</p>
   <div class="tip">Try it: record a 4-bar verse, switch to <b>keys: lead</b> and play a melody over it. That's what the bristol rain demo does.</div>
