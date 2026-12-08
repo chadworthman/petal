@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 const DIR = fileURLToPath(new URL('.', import.meta.url));
 const GROUPS = {
   smoke: ['smoke'],
-  full: ['t5', 't6', 't8', 't10', 't11', 't12', 't14', 't20', 't21', 't23', 't25', 'off', 'lite', 'docchk', 'keys', 'landing', 'theory', 'arpalign'],
+  full: ['t5', 't6', 't8', 't10', 't11', 't12', 't14', 't20', 't21', 't23', 't25', 'off', 'lite', 'docchk', 'keys', 'landing', 'theory', 'arpalign', 'stems'],
 };
 const TIMEOUT = +(process.env.PETAL_TEST_TIMEOUT || 300) * 1000;
 const JOBS = Math.max(1, +(process.env.PETAL_TEST_JOBS || 3));

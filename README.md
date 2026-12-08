@@ -41,13 +41,14 @@ Two themes, switched with **I**: graphite (above) and retro.
   - A meter menu: ‹ › stay in the current meter, and the bar length follows it everywhere (arps, bass movements, fills, arranger, looper, MIDI clock). bpm counts quarter notes, or the dotted quarter in 6/8 and 12/8.
   - Sections: intro, verse, verse B, chorus, break, fill (rock fills down the toms on rock beats), build and end. Intro and verse B are generated from every beat.
   - Song arranger: blocks of sections and bars that the drums follow bar by bar, with a pop-out timeline, a preset per block and saved songs.
-  - MIDI practice: import a .mid drum track into the arranger. It plays bar for bar, with its markers as sections, a speed setting (50–100%), a loop per section and a count-in.
+  - MIDI practice: import a .mid into the arranger. The drums play bar for bar and every other part plays through petal's sounds at the file's own volumes (CC7/CC11), with its markers as sections, a speed setting (50–100%), a loop per section and a count-in.
   - Vary: natural variation in dynamics, ghost notes and the odd kick, never moving the snare or hats.
   - Groove controls: swing, human, room and phase.
   - Kits for the 16 pads.
   - Recorded cymbals.
   - A beat editor with add lane, clear, save as and delete.
 - **Looper:** record and overdub, 10 save slots (kept in the browser's IndexedDB), and export to file.
+- **Stems:** record drums, bass, chords, lead, loop, fx and vinyl as separate 32-bit WAVs, sample-locked from bar 1, straight into a folder for a DAW (Chrome or Edge).
 - **Mixer:** chords, lead (a little louder than chords by default), bass, drums, loop and vinyl, with mute and solo per channel and a 7-band master EQ graph. The mixer can be dragged around. A soft clipper on the output keeps it from ever hard-clipping.
 - **Effects:** chorus, delay, drift, vinyl dust and crackle, and a Leslie rotating speaker controlled by the joystick. Chord effects: phaser, flanger, drive and a resonant low-pass filter, plus a "human" feel (loose timing and velocity), on the chords, the lead or both. The joystick's drive mode adds drive pushing up and brightness pushing sideways. All off by default, and unplugged at 0 so they cost no CPU.
 - **Demos:** 21 songs in many genres, from trip hop and amapiano to clav funk and disco, each playing its own arrangement in the song arranger (copy one to your songs as a starting point). Each has a "show me" tutorial; "do it for me" plays a step and moves on. Transport (back to start, pause, stop) stays in the header, dimmed until a demo plays. There's also a feature tour and a first-song walkthrough.
