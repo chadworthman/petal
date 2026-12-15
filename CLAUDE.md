@@ -22,6 +22,7 @@ A browser chord machine (Web MIDI + Web Audio), built around the AKAI MPK mini 3
   - `./publish.sh quick "message"`: demo songs, copy, small tweaks (smoke test, ~1 min).
   - `./publish.sh full "message"`: anything touching the audio engine, scheduler, layout or saved state (smoke + full set, ~3 min).
   - Add `--dry-run` to do everything except publish, commit and push.
+- The GitHub repo is connected to the Spacefast space with production auto-deploy **off** and root directory `site`. A plain push doesn't go live; `publish.sh` is the only way to publish. Don't turn auto-deploy on without a root directory: with none set, a push once published the whole repo (CLAUDE.md, tests, drafts) as the live site. Check with `sf git inspect --space petal -T chad-team`.
 - Commit and push only when asked.
 
 ## Things that are easy to get wrong
