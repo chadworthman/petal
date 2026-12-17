@@ -9,3 +9,4 @@ tests/out/
 
 # local-only cover tests (never published)
 site/covers/
+.superpowers/

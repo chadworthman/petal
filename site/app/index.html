@@ -178,6 +178,24 @@
   /* key */
   #key{grid-area:key;display:flex;flex-direction:column;gap:9px;justify-content:center}
   .keyrow{display:flex;gap:6px;align-items:center}
+  #knobs.pinned h2{cursor:pointer} #knobs.pinned h2::after{content:" ×";color:var(--dim)}
+  /* side rails: every knob page beside the app on wide screens */
+  .rail{--rw:clamp(260px,calc((100vw - 1840px)/2 - 36px),400px);display:none;position:absolute;top:14px;bottom:24px;width:var(--rw);z-index:2} body.rails .rail{display:block}
+  #railL{left:calc(-12px - var(--rw))} #railR{right:calc(-12px - var(--rw))}
+  .rail .rin{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
+  .rp{background:linear-gradient(180deg,var(--plate),var(--plate2));border:1px solid var(--rule2);border-radius:var(--r);padding:10px 12px 8px;transition:border-color .3s,box-shadow .3s}
+  .rp h5{margin:0 0 6px;font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.2em;text-transform:uppercase}
+  .rp.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)} .rp.on h5{color:var(--accent)}
+  .rp.flash{animation:rpflash .6s ease-out} @keyframes rpflash{from{box-shadow:0 0 0 3px var(--accent)}}
+  @media (prefers-reduced-motion:reduce){.rp.flash{animation:none}.rp{transition:none}}
+  .rkg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px}
+  .rk{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;user-select:none}
+  .rk svg{width:48px;height:48px;margin-bottom:2px;overflow:visible;cursor:ns-resize;touch-action:none}
+  .rk .trk{fill:none;stroke:var(--trk,#d6c6a4);stroke-width:5;stroke-linecap:round} .rk .val{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+  .rk .cap{fill:var(--cap,url(#capg));stroke:var(--capb,#120d0a)} .rk .ptr{stroke:var(--ptr,#f6ead1);stroke-width:2.5;stroke-linecap:round}
+  .rk b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rk span{font-size:11px;color:var(--dim);white-space:nowrap}
+  .rk.off b{color:var(--faint)} .rk.none{visibility:hidden}
+  .rk select{position:absolute;left:0;right:0;bottom:0;height:34px;width:100%;opacity:0;cursor:pointer;font-size:16px;max-width:none}
   .bassline{gap:12px} .mk{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
   .mk svg{width:36px;height:36px;flex:none;cursor:ns-resize;touch-action:none} .mk .mt{position:relative;min-width:0;line-height:1.25}
   .mk b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .mk b::after{content:" ▾";color:var(--dim);font-weight:400;font-size:10px} .mk span{font-size:10px;color:var(--dim)}
@@ -1066,7 +1084,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
       <span id="midimenu" hidden></span></span><button id="localbtn" class="on" title="petal's own sound on/off while sending MIDI" hidden>local</button></span>
     <span class="hgrp"><button id="presetbtn" title="save, load, export and import setups">presets</button><button id="mapbtn" title="how the MPK mini maps to petal">map</button><button id="learnbtn">learn</button><span class="helpwrap"><button id="helpbtn" aria-expanded="false">? help</button>
       <span id="helpmenu" hidden><button id="tutbtn">tutorial · try it on your controller</button><button id="songtut">first song · build bristol rain by hand</button><a href="../guide.html" target="_blank" rel="noopener">guide · every feature ↗</a><button id="helpmap">MPK map · print / PDF</button><button id="helptak">TRITON taktile map · print / PDF</button><button id="helpkeys">cheat sheet · one page, print / PDF</button></span></span>
-      <span class="helpwrap"><button id="morebtn" title="more: save offline · starting point · theme · knobs · controller">⋯</button><span id="moremenu" hidden><button id="offbtn" title="download every sound so petal works with no connection">save offline</button><button id="startbtn" title="save the current settings as your starting point">set start</button><button id="resetbtn" title="tap: back to your starting point · double-tap: factory default">reset</button><button id="themebtn" title="look: retro · mpk · studio (I)">theme: retro</button><button id="knobmode" title="knobs: absolute = the knob's position · relative = each turn nudges the value (no jumps, no dead ends) · set the MPK to match in Akai's editor">knobs: absolute</button><select id="ctrlpick" title="controller: picks the pad notes and knob CCs · auto = by device name · learn fixes anything that doesn't match"></select></span></span></span>
+      <span class="helpwrap"><button id="morebtn" title="more: save offline · starting point · theme · knobs · controller">⋯</button><span id="moremenu" hidden><button id="offbtn" title="download every sound so petal works with no connection">save offline</button><button id="startbtn" title="save the current settings as your starting point">set start</button><button id="resetbtn" title="tap: back to your starting point · double-tap: factory default">reset</button><button id="themebtn" title="look: retro · mpk · studio (I)">theme: retro</button><button id="railbtn" title="knob rails: on wide screens every knob page sits beside the app">knob rails: on</button><button id="knobmode" title="knobs: absolute = the knob's position · relative = each turn nudges the value (no jumps, no dead ends) · set the MPK to match in Akai's editor">knobs: absolute</button><select id="ctrlpick" title="controller: picks the pad notes and knob CCs · auto = by device name · learn fixes anything that doesn't match"></select></span></span></span>
   </div>
 </header>
 <div id="msg"></div>
@@ -1158,6 +1176,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
       <span class="helplinks"><a href="../guide.html#keys" target="_blank">all keys ↗</a> · <a href="#" id="keysprint">cheat sheet · print / PDF</a></span>
     </div>
   </section>
+  <aside class="rail" id="railL" aria-label="knob pages"><div class="rin"></div></aside><aside class="rail" id="railR" aria-label="knob pages"><div class="rin"></div></aside>
 </main>
 <footer>samples: FluidR3 GM Rhodes (CC BY 3.0, via gleitz/midi-js-soundfonts) · Salamander Grand Piano (CC BY 3.0, Alexander Holm) · vibes, percussion: Versilian Community Sample Library (CC0) · pizz, flute: VSCO 2 CE (CC0)</footer>
 
@@ -1722,11 +1741,11 @@ const pSel = (name, id, tip, lab) => { const opts = () => [...$(id).options].fil
   return {name, tip, list:true, get:() => { const o = opts(), k = o.findIndex(x => x.selected); return o.length > 1 ? Math.max(0, k) / (o.length - 1) : 0; },
     set:v => { const o = opts(), x = o[Math.min(o.length - 1, Math.floor(v * o.length))]; if (x && !x.selected) { $(id).value = x.value; fire($(id), "change"); } },
     fmt:() => { const o = opts().find(x => x.selected); return lab ? lab(o) : (o?.textContent || "—").replace(/^\d+\s*·\s*/, "").replace(/^[a-z ]+:\s*/, "").split(/ — | · /)[0].trim(); }, pick:id}; };
-const pTog = (name, get, flip, tip, on = "on", off = "off") => ({name, tip, get:() => get() ? 1 : 0, set:v => { if ((v >= .5) !== !!get()) flip(); }, fmt:v => v ? on : off});
+const pTog = (name, get, flip, tip, on = "on", off = "off") => ({name, tip, get:() => get() ? 1 : 0, set:v => { if ((v >= .5) !== !!get()) flip(); }, fmt:v => v ? on : off, tog:true});
 const pSteps = (name, n0, get, put, lab, tip) => { const N = () => typeof n0 === "function" ? n0() : n0; return {name, tip, get:() => N() > 1 ? get() / (N() - 1) : 0, set:v => { const n = N(), z = Math.min(n - 1, Math.floor(v * n)); if (z !== get()) put(z); }, fmt:() => lab(get())}; };
 const pNone = {name:"", tip:"", get:() => 0, set:() => {}, fmt:() => "", none:true};
 const PAGES = {
-  key:  {label:"key", tip:"hold + turn a knob · tap: on/off", slots:[
+  key:  {label:"key", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:[
     pTog("key lock", () => S.lock, toggleLock, "every key plays the chord that fits"),
     pSteps("tonic", 12, () => S.tonic, z => setTonic(z), z => NN[z]),
     pSel("scale", "modepick", "major, minor, the modes and some exotic ones"),
@@ -1734,34 +1753,40 @@ const PAGES = {
     pSteps("voicing", 2 * VSTEPS + 1, () => vSteps(K("voicing")) + VSTEPS, z => setKnob(KI("voicing"), vValue(z - VSTEPS)), z => z === VSTEPS ? "auto" : (z > VSTEPS ? "+" : "−") + Math.abs(z - VSTEPS)),
     pTog("latch", () => S.latch, () => setLatch(!S.latch), "chords keep sounding after you let go"),
     pTog("maj/min", () => S.mode === "min", toggleMode, "flip major ↔ minor", "minor", "major"), pNone]},
-  bass: {label:"bass", tip:"hold + turn a knob · tap: on/off", slots:[
+  bass: {label:"bass", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:[
     pSteps("bass", 3, () => !S.bass ? 0 : S.bassManual ? 2 : 1, z => { let n = 3; while ((!S.bass ? 0 : S.bassManual ? 2 : 1) !== z && n--) toggleBass(); }, z => ["off","auto","✋ manual"][z], "auto follows the chords · manual: play it with the keys below middle C"),
     pSel("tone", "basspick", "the bass sound"), pSel("movement", "bassmove", "how the auto bass plays each chord"), pRng("level", "bvol", v => Math.round(v * 300) + "%"),
     pNone, pNone, pNone, pNone]},
-  drums:{label:"drums", tip:"hold + turn a knob · tap: on/off", slots:[
+  drums:{label:"drums", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:[
     pTog("play", () => D.on, () => toggleDrums(), "drums start / stop", "▶ playing", "stopped"), pSel("beat", "dpick", "the beat"), pRng("level", "dlvl", v => Math.round(v * 150) + "%"),
     pSteps("bpm", 181, () => S.bpm - 40, z => setBpm(z + 40), z => z + 40 + ""), pRng("swing", "dswing"), pRng("human", "dhuman"), pRng("room", "droom"),
     pSel("kit", "kitpick", "the drum kit")]},
-  fx:   {label:"fx", tip:"hold + turn a knob · tap: on/off", slots:FXK},
-  mix:  {label:"mix", tip:"hold + turn a knob · tap: on/off", slots:[
+  fx:   {label:"fx", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:FXK},
+  mix:  {label:"mix", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:[
     pRng("chords", "clvl", v => Math.round(v * 150) + "%"), pRng("bass", "bvol", v => Math.round(v * 300) + "%"), pRng("drums", "dlvl", v => Math.round(v * 150) + "%"),
     pRng("lead", "ldlvl", v => Math.round(v * 150) + "%"), pRng("loop", "llvl", v => Math.round(v * 150) + "%"), pRng("comp", "comp"), pRng("vinyl", "fxvinyl"), pRng("master", "vol", v => Math.round(v * 125) + "%")]},
-  lead: {label:"lead", tip:"hold + turn a knob · tap: on/off", slots:[
+  lead: {label:"lead", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:[
     pSel("lead sound", "leadsnd", "the lead voice"), pRng("level", "ldlvl", v => Math.round(v * 150) + "%"),
     pSteps("keys", 3, () => S.split ? 2 : S.lead ? 1 : 0, z => { let n = 3; while ((S.split ? 2 : S.lead ? 1 : 0) !== z && n--) $("leadbtn").click(); }, z => ["chords","lead","split"][z]),
     pSteps("velocity", () => VCURVES.length, () => S.velCurve, z => { while (S.velCurve !== z) $("velbtn").click(); }, z => VCURVES[z][0]), pNone, pNone, pNone, pNone]},
-  loop: {label:"loop", tip:"hold + turn a knob · tap: on/off", slots:[
+  loop: {label:"loop", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:[
     pTog("play", () => ["play", "dub"].includes(LP.state), () => $("lpplay").click(), "play / stop the loop", "▶ playing", "stopped"),
     pTog("rec", () => ["armed", "rec", "dub"].includes(LP.state), loopRec, "record · turn down to close the loop · up again to overdub", "● rec", "off"), pRng("level", "llvl", v => Math.round(v * 150) + "%"),
     pSteps("layers", () => LP.layers.length + 1, () => LP.layers.length, z => { while (LP.layers.length > z) loopUndo(); }, z => z ? z + (z > 1 ? " layers" : " layer") : "empty", "turn down to undo layers"),
     pTog("rec file", () => !!LP.mediaRec, recFile, "record everything you hear to an audio file", "● rec", "off"), pNone, pNone, pNone]},
-  song: {label:"song", tip:"hold + turn a knob · tap: on/off", slots:[pTog("play", () => !!AR.on, arrToggle, "play the song arrangement", "▶ playing", "stopped"), pTog("vary", () => S.vary, () => $("arvary")?.click(), "small changes each time round"),
+  song: {label:"song", tip:"MPK: hold + turn a knob · tap: on/off · screen: click to open · shift-click: on/off", slots:[pTog("play", () => !!AR.on, arrToggle, "play the song arrangement", "▶ playing", "stopped"), pTog("vary", () => S.vary, () => $("arvary")?.click(), "small changes each time round"),
     pSteps("section", () => SECS.length, () => Math.max(0, SECS.indexOf(D.secNext || D.sec)), z => secPress(SECS[z]), z => SECNAME[SECS[z]], "the drums' section, from the next bar"),
     pSteps("next", 4, () => D.endQ ? 3 : D.buildQ ? 2 : D.fillQ ? 1 : 0, z => z && drumCmd(["", "fill", "build", "end"][z]), z => ["—", "fill", "build ↑", "end"][z], "queue a fill, a build into the chorus, or the ending"),
     pNone, pNone, pNone, pNone]},
 };
-let pageHeld = null;
-const curPage = () => pageHeld?.id || null;   // pages last only while a bank B pad is held
+let pageHeld = null, pagePin = null;
+// an MPK pad shows its page while held; a click on screen pins one until Esc, the tile again or the knobs title
+const curPage = () => pageHeld?.id || pagePin || null;
+function pinPage(id) {
+  pagePin = id && id !== pagePin ? id : null;
+  renderKnobLayer(); $("knobs").classList.toggle("pinned", !!pagePin);
+  if (pagePin) { const r = $("knobs").getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) $("knobs").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"nearest"}); }
+}
 const fxOn = () => curPage() === "fx";
 const slotOf = i => { const p = curPage(); return p ? PAGES[p].slots[i] : null; };
 const knobVal = i => { const sl = slotOf(i); return sl ? sl.get() * 127 : KNOBS[i].v; };
@@ -1769,12 +1794,12 @@ function turnKnob(i, v) {   // a turn by hand, mouse or MPK: the page's setting,
   const sl = slotOf(i); if (!sl) return setKnob(i, v);
   if (pageHeld) pageHeld.used = true;
   if (!sl.none) sl.set(Math.max(0, Math.min(127, Math.round(v))) / 127);
-  renderKnob(i); mapHit("knob", i, v);
+  renderKnob(i); mapHit("knob", i, v); railsSoon();
 }
 function renderKnobLayer() {
   const p = curPage(); $("knobs").classList.toggle("fxl", !!p); $("knobs").dataset.page = p || "sound";
   $("knobs").querySelector("h2").textContent = "knobs · " + (p ? PAGES[p].label : "sound");
-  KNOBS.forEach((_, i) => renderKnob(i)); if ($("fn0")) renderFns();
+  KNOBS.forEach((_, i) => renderKnob(i)); if ($("fn0")) renderFns(); renderRails();
 }
 // key: a pop-out in the wide layout, anchored under the chip on the chord display; stays open until × or Esc
 const keyOpen = () => $("key").classList.contains("kpop");
@@ -3302,7 +3327,7 @@ function arrPlay(from = 0) {
   render();
 }
 // presets per block: tempo stays the song's (a preset's bpm is ignored); library things (your beats, mappings, saved songs) are never touched
-const SONG_KEEP = new Set(["arr","arrs","arrKey","arrsKey","vary","bpm","beatEdits","myBeats","favBeats","favOnly","kbPos","padOver","knobMode","midiSend","midiCh","lowDrums","padDrums","outName","local","keys"]);
+const SONG_KEEP = new Set(["rails","arr","arrs","arrKey","arrsKey","vary","bpm","beatEdits","myBeats","favBeats","favOnly","kbPos","padOver","knobMode","midiSend","midiCh","lowDrums","padDrums","outName","local","keys"]);
 const presetByName = n => !!n && (userPresets()[n] || STARTERS[n]) || null;
 function songPreset(d) {
   d.knobs?.forEach((v, i) => { if (KNOBS[i] && typeof v === "number") setKnob(i, Math.max(0, Math.min(127, v))); });
@@ -3804,7 +3829,7 @@ const S = {
   history: [],
   beat: 0, drumLvl: .8, beatEdits: {}, myBeats: [], lowDrums: false,   // drums
   stick: false, stickDrv: false, jarp: null, jwide: false,                 // joystick: bend (false) or arp (true)
-  cheat: false, eq: null, kit: "standard", padOver: {}, knobMode: "absolute", bassMove: "motown", swing: 0, human: .2, leadSound: 0, midiSend: {chords:true, bass:true, lead:true, drums:true}, midiCh: {}, leslie: false, lesFast: false,
+  cheat: false, eq: null, kit: "standard", padOver: {}, knobMode: "absolute", rails: true, bassMove: "motown", swing: 0, human: .2, leadSound: 0, midiSend: {chords:true, bass:true, lead:true, drums:true}, midiCh: {}, leslie: false, lesFast: false,
   velCurve: 1,                                            // 0 light · 1 normal · 2 linear · 3 full (every note at 127)                                           // chord numbers (I ii iii…) on the keys
   split: false,                                           // keys split: below C4 = chords (key lock), C4 up = lead
   lead: false,                                            // keys play a gliding mono lead instead of chords
@@ -4255,6 +4280,51 @@ const FNS = ["mix", "lead", "loop", "song", "key", "bass", "fx", "drums"].map(id
 const fnHeld = new Set();
 const showBank = b => $("main").classList.toggle("bankb", b);   // the last pad bank played is outlined
 function fnDown(i) { showBank(true); if (S.padDrums) return drumPad(8 + i); mapHit("pad", 8 + i, true); fnHeld.add(i); FNS[i].down(); renderFns(); }
+// ── side rails: on a wide screen every knob page sits beside the app, each knob driving its page slot directly
+const RAILW = matchMedia("(min-width:2440px)"), RAIL_PAGES = [["railL", ["key", "bass", "lead", "drums"]], ["railR", ["fx", "mix", "loop", "song"]]];
+const railsOn = () => RAILW.matches && S.rails !== false;
+function railStep(sl, dir) {   // the smallest turn that changes the value (lists and steps move one notch)
+  const g0 = sl.get(); let v = g0 * 127;
+  while (v >= 0 && v <= 127 && sl.get() === g0) { v += dir * 2; sl.set(Math.max(0, Math.min(127, v)) / 127); if (v <= 0 || v >= 127) break; }
+}
+function buildRails() {
+  for (const [rid, ids] of RAIL_PAGES) $(rid).firstChild.innerHTML = ids.map(id => `<div class="rp" id="rp-${id}" title="${id} · shift-click its pad: on/off"><h5>${PAGES[id].label}</h5><div class="rkg">${PAGES[id].slots.map((sl, j) =>
+    `<div class="rk${sl.none ? " none" : ""}" id="rk-${id}-${j}"${sl.tip ? ` title="${sl.name}: ${sl.tip}"` : ""}><svg viewBox="0 0 48 48"><path class="trk" d="${arc(-135, 135)}"/><path class="val"/><circle class="cap" cx="24" cy="24" r="13"/><line class="ptr" x1="24" y1="24" x2="24" y2="14"/></svg><b></b><span>${sl.none ? "" : sl.name}</span></div>`).join("")}</div></div>`).join("");
+  for (const [, ids] of RAIL_PAGES) for (const id of ids) PAGES[id].slots.forEach((sl, j) => {
+    if (sl.none) return;
+    const el = $(`rk-${id}-${j}`), svg = el.querySelector("svg"), done = () => { save(); renderRails(); };
+    svg.onwheel = e => { e.preventDefault(); ensureStart(); railStep(sl, -Math.sign(e.deltaY)); done(); };
+    svg.onpointerdown = e => { ensureStart(); svg.setPointerCapture(e.pointerId); const y0 = e.clientY, v0 = sl.get() * 127; let moved = false;
+      svg.onpointermove = m => { if (Math.abs(y0 - m.clientY) < 3 && !moved) return; moved = true; sl.set(Math.max(0, Math.min(127, v0 + (y0 - m.clientY) * .8)) / 127); done(); };
+      svg.onpointerup = () => { svg.onpointermove = null; if (!moved && sl.tog) { sl.set(sl.get() ? 0 : 1); done(); } }; };
+    if (sl.pick) { const s2 = document.createElement("select"); s2.setAttribute("aria-label", sl.name); el.appendChild(s2);
+      const fill = () => { s2.innerHTML = $(sl.pick).innerHTML; s2.value = $(sl.pick).value; };
+      s2.onpointerdown = s2.onfocus = fill; s2.onchange = () => { $(sl.pick).value = s2.value; fire($(sl.pick), "change"); s2.blur(); done(); }; }
+  });
+}
+function renderRails() {
+  document.body.classList.toggle("rails", railsOn());
+  const b = $("railbtn"); if (b) { b.textContent = "knob rails: " + (S.rails !== false ? "on" : "off"); b.classList.toggle("on", S.rails !== false); }
+  if (!railsOn() || !$("rp-key")) return;
+  for (const [, ids] of RAIL_PAGES) for (const id of ids) {
+    $("rp-" + id).classList.toggle("on", pageHeld?.id === id);
+    PAGES[id].slots.forEach((sl, j) => { if (sl.none) return;
+      const el = $(`rk-${id}-${j}`), v = sl.get(), a = -135 + v * 270;
+      el.querySelector(".val").setAttribute("d", arc(-135, a)); el.querySelector(".ptr").setAttribute("transform", `rotate(${a} 24 24)`);
+      el.querySelector("b").textContent = (sl.fmt ? sl.fmt(v) : v ? Math.round(v * 100) + "%" : "off") + (sl.list ? " ▾" : "");
+      el.classList.toggle("off", !sl.list && !v); });
+  }
+}
+let railsT = 0;
+const railsSoon = () => { if (!railsT) railsT = requestAnimationFrame(() => { railsT = 0; renderRails(); }); };
+function applyRails() { if (railsOn() && pagePin) pinPage(null); renderRails(); }
+function railFlash(id) { const el = $("rp-" + id); if (!el) return; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); clearTimeout(el._ft); el._ft = setTimeout(() => el.classList.remove("flash"), 600); }
+function fnClick(i, shift) {   // a bank B tile clicked on screen: pin its page (rails: point at it) · shift: the old tap (on/off)
+  showBank(true); if (S.padDrums) return drumPad(8 + i);
+  mapHit("pad", 8 + i, true); setTimeout(() => mapHit("pad", 8 + i, false), 120);
+  if (shift) pageTap(FNS[i].id); else if (railsOn()) railFlash(FNS[i].id); else pinPage(FNS[i].id);
+  renderFns();
+}
 function fnUp(i) { mapHit("pad", 8 + i, false); if (S.padDrums) return; if (!fnHeld.delete(i)) return; FNS[i].up?.(); renderFns(); }
 
 /* ───────────── MIDI ───────────── */
@@ -4388,7 +4458,7 @@ function drumPad(i) {
   ensureStart(); loadDrums().then(() => drumHit(name, A.ctx.currentTime + .003, Math.max(.2, v)));
 }
 function togglePadDrums() {
-  S.padDrums = !S.padDrums; S.pads.clear(); S.qOrder = []; fnHeld.clear();
+  S.padDrums = !S.padDrums; S.pads.clear(); S.qOrder = []; fnHeld.clear(); if (S.padDrums && pagePin) pinPage(null);
   if (S.active) refresh(false);
   flash(S.padDrums ? "pads play drums" + (S.lock ? "" : " · tip: key lock on, and keys pick the chords") : "pads play chords");
   render();
@@ -4397,7 +4467,7 @@ function togglePadDrums() {
 // the MPK's CC / PROG CHANGE buttons send nothing themselves, so the layer shows up with the first pad hit
 let padLayer = "note";
 const LAYER_NAMES = {cc:"pads · CC: drums + loop", prog:"pads · PROG: drum kit", note:"pads"};
-function setPadLayer(l) { if (padLayer === l) return; padLayer = l; $("pads").classList.toggle("cclayer", l !== "note"); $("pads").classList.toggle("proglayer", l === "prog");
+function setPadLayer(l) { if (padLayer === l) return; padLayer = l; if (l !== "note" && pagePin) pinPage(null); $("pads").classList.toggle("cclayer", l !== "note"); $("pads").classList.toggle("proglayer", l === "prog");
   $("pads").querySelector("h2").textContent = LAYER_NAMES[l];
   flash({cc:"pads in CC mode: drum sections + looper · click the PADS title (or play a note pad) to go back", prog:"pads in PROG CHANGE mode: they play the drum kit (pick it in the kit menu) · no velocity in this mode", note:"pads back to " + (S.padDrums ? "drums" : "chords")}[l]); render(); renderFns(); }
 // label the 16 pads for the CC / PROG layers
@@ -4520,7 +4590,7 @@ async function initMidi() {
 }
 
 /* ───────────── saved settings ───────────── */
-const SAVE_KEYS = ["arrKey","arrsKey","lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","stickDrv","kbPos","padDrums","favBeats","favOnly","vol","comp","bassLvl","vinyl","chordLvl","leadLvl","cfxTo","loopLvl","drumRoom","drumPhase","drumMix","drumMute","drumNoRoom","drumNoPhase","kbFollow","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode","bassMove","arr","vary","cfx","cfxPick","panel","sweepCurve","sweepLen","arrs","midiCh"];
+const SAVE_KEYS = ["rails","arrKey","arrsKey","lock","tonic","mode","bass","bassManual","bassSound","spread","bpm","drift","fx","local","outName","beat","drumLvl","beatEdits","myBeats","lowDrums","stick","stickDrv","kbPos","padDrums","favBeats","favOnly","vol","comp","bassLvl","vinyl","chordLvl","leadLvl","cfxTo","loopLvl","drumRoom","drumPhase","drumMix","drumMute","drumNoRoom","drumNoPhase","kbFollow","lead","cheat","split","velCurve","swing","human","leadSound","leslie","midiSend","eq","kit","padOver","knobMode","bassMove","arr","vary","cfx","cfxPick","panel","sweepCurve","sweepLen","arrs","midiCh"];
 let saveT;
 function save() {
   if (demo) return;
@@ -4543,7 +4613,7 @@ const KB_LO = 36, KB_HI = 84, keyEls = {};
 const PHONE = matchMedia("(max-width:600px)"), TAB = matchMedia("(max-width:1000px) and (pointer:coarse)");   // tablets in portrait: two octaves, wide enough for fingers
 let kbLo = 60;                                   // phones show one octave, like the hardware
 function holdable(el, down, up) {
-  el.onpointerdown = e => { e.preventDefault(); ensureStart(); el.setPointerCapture(e.pointerId); down(); };
+  el.onpointerdown = e => { e.preventDefault(); ensureStart(); el.setPointerCapture(e.pointerId); down(e); };
   el.onpointerup = el.onpointercancel = () => up();
 }
 function buildUI() {
@@ -4554,8 +4624,8 @@ function buildUI() {
   }
   for (const i of DISPLAY_ORDER) {
     const d = document.createElement("div"); d.className = "fn"; d.id = "fn" + i;
-    d.title = `${FNS[i].id}: ${PAGES[FNS[i].id].tip} · hold + turn a knob: its settings`;
-    holdable(d, () => padLayer === "cc" ? padTarget(24 + i, true) : padLayer === "prog" ? drumPad(8 + i) : fnDown(i), () => padLayer !== "note" ? null : fnUp(i));
+    d.title = `${FNS[i].id}: click: settings · shift-click: on/off · MPK: hold + turn a knob`;
+    holdable(d, e => padLayer === "cc" ? padTarget(24 + i, true) : padLayer === "prog" ? drumPad(8 + i) : fnClick(i, e.shiftKey), () => {});
     $("fngrid").appendChild(d);
   }
   KNOBS.forEach((k, i) => {
@@ -4581,6 +4651,10 @@ function buildUI() {
     sw.onpointerdown = e => e.stopPropagation();
     sw.onchange = () => { const [c, l] = sw.value.split("|"); S.sweepCurve = c; S.sweepLen = l; sw.blur(); save(); applyCfx(); renderKnob(7); flash(SWEEP_CURVES[c] + " · " + l); };
     $("knob7").appendChild(sw); renderKnobLayer();
+  $("knobs").querySelector("h2").onclick = () => pagePin && pinPage(null);
+  buildRails(); RAILW.addEventListener("change", applyRails);
+  $("railbtn").onclick = () => { S.rails = S.rails === false; save(); applyRails(); };
+  applyRails();
   }
   NN.forEach((n, pc) => {
     const b = document.createElement("button"); b.textContent = n; b.onclick = () => { setTonic(pc); tutEvent("tonic"); };
@@ -4727,7 +4801,7 @@ const MODE_HELP = {
   keys:{chords:"keys: chords · each key plays a chord built on that note, shaped by the pads you hold",
         lead:"keys: lead · full · one note at a time, no chords. The lead: menu picks the sound",
         split:"keys: lead · split · below C4 picks chords (key lock on), C4 and up plays the lead. Two hands"},
-  pads:{chords:"pads: chords · bank A picks the chord type + extensions · bank B: hold a pad and the knobs turn its settings",
+  pads:{chords:"pads: chords · bank A picks the chord type + extensions · bank B: hold a pad (or click it) and the knobs turn its settings",
         drums:"pads: drums · pick a kit in the pads card, right-click a pad to change its drum. Hit harder for louder"},
   lock:{true:"key lock on · every key plays the chord that fits the key, so nothing sounds wrong", false:"key lock off · keys play exactly the chord type you hold"},
   latch:{true:"latch on · chords keep sounding after you let go, until the next one", false:"latch off · chords stop when you let go"},
@@ -4771,7 +4845,7 @@ function bassKnobDrag(id, kind) {
     svg.onpointermove = m => { const st = Math.trunc((y0 - m.clientY) / 14); if (st) { y0 -= st * 14; stepBass(kind, st); } };
     svg.onpointerup = () => { svg.onpointermove = null; }; };
 }
-function render() { queueMicrotask(explainModes); renderBassKnobs();
+function render() { queueMicrotask(explainModes); renderBassKnobs(); railsSoon();
   const hq = heldQuality();
   const kit = S.padDrums ? padKit() : null;
   $("padmode").textContent = S.padDrums ? "pads: drums" : "pads: chords"; $("padmode").classList.toggle("on", S.padDrums);
@@ -4876,6 +4950,7 @@ addEventListener("keydown", e => {
   if (e.key === "Escape" && keyOpen()) { keyPop(false); return; }
   if (e.key === "Escape" && !$("demos").hidden) { $("demos").hidden = true; return; }
   if (e.key === "Escape" && !$("mixpop").hidden && !$("mixpop").classList.contains("docked")) { $("mixbtn").click(); return; }
+  if (e.key === "Escape" && pagePin) { pinPage(null); return; }
   if (e.key === "Escape") { if (learn) learnEnd("mapping saved"); else if (tut) tutEnd(); else if (demo) stopDemo(); else hush(); return; }
   if (e.repeat) { if (e.key === " ") e.preventDefault(); return; }
   const k = e.key.toLowerCase();
@@ -5416,6 +5491,7 @@ function segFx(sg) {                                    // mixtape sections: own
   const [c, b, d] = sg.mix || [0, 0, 0]; setChordLvl(demo.lv.c * dbg(c)); setBassLvl(demo.lv.b * dbg(b)); setDrumLvl(demo.lv.d * dbg(d));
 }
 function demoBegin(bpm) {
+  if (pagePin) pinPage(null);
   ensureStart();
   if (tut) tutEnd();
   impExit();                                            // a demo leaves the midi track (your tempo comes back first, so the demo saves the right one)
@@ -5539,7 +5615,7 @@ const TUT = [
    ok:"Same keys, a new colour.", done:e => e === "mode" && !["maj", "min"].includes(S.mode)},
   {t:"Hold a chord and turn knob 1.", x:"41 chord sounds in 7 families. Tap the name under it for the menu.", hl:["knob0"],
    ok:"Each sound has its own chorus + delay.", done:(e, i) => e === "knob" && i === 0 && S.active},
-  {t:"Hold the bass pad (bank B) and turn knob 2.", x:"While a bank B pad is held, the 8 knobs are its settings. Knob 1 is on/off.", hl:["fn5","knob1"],
+  {t:"Hold the bass pad (bank B) and turn knob 2.", x:"While a bank B pad is held, the 8 knobs are its settings. Knob 1 is on/off. On screen: click the pad to open its page, Esc to close.", hl:["fn5","knob1"],
    ok:"18 bass tones, chord sound untouched. Knob 3 (still holding bass) sets how it moves.", done:e => e === "basssound"},
   {t:"Turn knob 2 past halfway, then play a chord.", hl:["knob1"],
    ok:"Strummed.", done:e => e === "key" && K("strum") > 64},
@@ -5686,7 +5762,7 @@ function songTut(sg) {
   return steps;
 }
 const K_ = n => KNOBS[KI(n)].v;
-function tutStart(steps, name) { if (demo) stopDemo(); ensureStart(); TUT.seen = TUT.lk = null; tut = {i:0, steps, name}; tutShow(); }
+function tutStart(steps, name) { if (demo) stopDemo(); if (pagePin) pinPage(null); ensureStart(); TUT.seen = TUT.lk = null; tut = {i:0, steps, name}; tutShow(); }
 $("tutbtn").onclick = () => tut ? tutEnd() : tutStart(TUT, "tutorial");
 $("songtut").onclick = () => tutStart(SONG_TUT, "first song");
 $("start")?.addEventListener("click", () => { if (location.hash === "#firstsong") setTimeout(() => tutStart(SONG_TUT, "first song"), 60); });
@@ -6121,7 +6197,7 @@ $("mapx").onclick = () => { $("map").hidden = true; };
 $("map").onclick = e => { if (e.target.id === "map") $("map").hidden = true; };
 
 /* presets: named snapshots of the setup, kept in this browser; export/import as JSON */
-const PRESET_KEYS = SAVE_KEYS.filter(k => !["outName","local","arrs"].includes(k));   // saved songs are a library, not part of a preset
+const PRESET_KEYS = SAVE_KEYS.filter(k => !["outName","local","arrs","rails"].includes(k));   // saved songs are a library, not part of a preset
 const presetOf = () => ({knobs:KNOBS.map(k => k.v), snd:currentSound(), ...Object.fromEntries(PRESET_KEYS.map(k => [k, structuredClone(S[k])]))});
 const STARTERS = {
   "lagos night": {snd:"vintage", knobs:[soundValue("vintage"), 14, 0, 70, 64, 78, 55, 50], bpm:104, beat:6, bass:true, bassSound:1, lock:true, tonic:9, mode:"min", spread:1},
