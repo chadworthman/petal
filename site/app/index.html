@@ -555,6 +555,13 @@
   .mknob i{transform:rotate(var(--a,0deg));transition:transform .06s}
   .mknob.lit i{box-shadow:0 0 0 2px #f08a4c,0 0 12px rgba(240,138,76,.6)}
   .mball{transition:transform .05s}
+  .mwheels{display:flex;gap:14px} .mwheels div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#a6a6aa}
+  .mwheels i{width:22px;height:60px;border-radius:7px;background:linear-gradient(90deg,#1b1b1d,#55555a,#1b1b1d);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+  .mwheels i::after{content:"";width:18px;height:5px;border-radius:2px;background:#d8d8d8;transform:translateY(var(--y,0px));transition:transform .05s}
+  .mtr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px;margin-top:14px}
+  .mtr div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:9px;letter-spacing:.04em;color:#a6a6aa}
+  .mtr i{width:30px;height:12px;border-radius:3px;background:#4a4a50;box-shadow:0 1px 0 #151517;transition:background .08s}
+  .mtr span{font-size:10px;letter-spacing:0;color:#e9e1d2;line-height:1.25} .mtr .lit i{background:#f08a4c}
   .mkeylabels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);padding:8px 4px 0}
 
   /* printable taktile map: same graphite drawing as the MPK pages */
@@ -662,6 +669,15 @@
     .pkn b{font-size:9px;color:#eceef1}
     .pkn span{font-size:7px;color:#8fc9ff;line-height:1.25}
     .dk{grid-column:1/-1;display:flex;flex-direction:column}
+    .dev.d4{grid-template-columns:15% 1fr 13% 31%}
+    .pwh{display:flex;gap:12px;margin-top:4px} .pwh div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+    .pwh i{width:22px;height:74px;border-radius:7px;border:1.5px solid #000;background:linear-gradient(90deg,#16181b,#4b515a,#16181b);display:flex;align-items:center;justify-content:center}
+    .pwh i::after{content:"";width:18px;height:5px;border-radius:2px;background:#eceef1} .pwh div+div i{align-items:flex-end;padding-bottom:6px}
+    .pwh b{font-size:7px;letter-spacing:.06em;color:#a9b0ba} .pwh span{font-size:8px;font-weight:700;color:#a9b0ba;line-height:1.2} .pwh em{font-style:normal;color:#ff9f43;display:block}
+    .d4 .pbrow{grid-template-columns:repeat(5,1fr)} .d4 .dr{display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+    .dc{display:flex;flex-direction:column;align-items:center;gap:7px} .dc .doled{margin-top:0;width:100%;height:38px}
+    .penc{width:36px;height:36px;border-radius:50%;border:2px solid #000;background:radial-gradient(circle at 40% 35%,#5c636d,#16181b)}
+    .dc>span{font-size:7.5px;font-weight:700;color:#ff9f43;text-align:center;line-height:1.25} .dc .pbtns{gap:5px 4px} .dc .pb span{font-size:7.5px} .dc .pb i{width:24px}
     .pkb{position:relative;flex:1}
     .pw{position:absolute;top:0;bottom:0;border:1.5px solid #17191c;border-radius:0 0 5px 5px;background:#eceef1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:4px;gap:3px}
     .pw.low{background:#e1d6ff}
@@ -1060,7 +1076,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
   <div class="keyhint" style="margin:-4px 0 8px">load a preset here · or give each song block its own (arranger ↗)</div>
   <div class="prfoot"><button id="prexport">⤓ export all</button><label class="primp"><input type="file" id="primport" accept=".json,application/json" hidden><span>⤒ import</span></label><span class="keyhint">loading a preset keeps your MIDI device</span></div>
 </div></div>
-<div id="map" hidden><div class="mapcard"><div class="maphead"><b>MPK mini → petal</b><span class="maptabs" id="maptabs"></span><button id="mapprint" title="every layer, a page each: print it or save as PDF">print / PDF</button><button id="mapx">✕</button></div><div id="mapbody"></div></div></div>
+<div id="map" hidden><div class="mapcard"><div class="maphead"><b id="maptitle">MPK mini → petal</b><span class="maptabs" id="maptabs"></span><button id="mapprint" title="every layer, a page each: print it or save as PDF">print / PDF</button><button id="mapx">✕</button></div><div id="mapbody"></div></div></div>
 <div id="printmap"></div>
 <div id="songpop" hidden role="dialog" aria-label="song arranger">
   <div class="sghead" id="sghead"><b>song</b><small>drag to move</small><span class="sp"></span><span id="sginfo"></span><button id="sgplay" title="play / stop the song (9)">▶</button><button id="sgkey" title="the song's key: saved with the song, set when it plays or loads · click to use the key you're in now"></button><button id="sgclr" title="clear the song">clear</button><button id="sgvary" title="natural variation: dynamics drift, ghost notes and accents breathe, now and then a kick moves (0)">vary</button><button id="sgx" title="close (Esc) · the song keeps playing">×</button></div>
@@ -1079,7 +1095,7 @@ if (EMBED) { const mem = () => { const m = new Map(); return {getItem:k => m.has
   <div id="mixpop" hidden><b id="mixhead">mixer <small>drag to move</small><button id="mixclose" title="close (Esc)">×</button></b><label title="chords"><span>chords</span><input type="range" id="clvl" min="0" max="150" aria-label="chords level"><output id="clvlo"></output></label><label title="lead (keys: lead or split)"><span>lead</span><input type="range" id="ldlvl" min="0" max="150" aria-label="lead level"><output id="ldlvlo"></output></label><label title="hold the bass pad + knob 2"><span>bass</span><input type="range" id="bvol" min="0" max="300" aria-label="bass level"><output id="bvolo"></output></label><label title="hold tap + knob 2"><span>drums</span><input type="range" id="dlvl" min="0" max="150" aria-label="drums level"><output id="dlvlo"></output></label><label title="looper playback"><span>loop</span><input type="range" id="llvl" min="0" max="150" aria-label="loop level"><output id="llvlo"></output></label><label title="vinyl crackle and pops"><span>vinyl</span><input type="range" id="fxvinyl" min="0" max="100" aria-label="vinyl level"><output id="fxvinylo"></output></label><label title="master compressor · glues the mix and evens out peaks. Higher = louder and denser, 0 = nearly off"><span>comp</span><input type="range" id="comp" min="0" max="100" aria-label="master compression"><output id="compo"></output></label><label title="master"><span>master</span><input type="range" id="vol2" min="0" max="125" aria-label="master level"><output id="vol2o"></output></label><canvas id="eqcv" title="master EQ · drag a dot (left/right = frequency, up/down = boost/cut) · double-click = flat"></canvas><small>double-click a fader or EQ dot to reset</small></div></div>
   <div class="hbtns">
     <span class="hgrp"><button id="hushbtn" title="hush · stop everything now (Esc)">■ hush</button><button id="demobtn">▶ demo</button><span id="dtrans"><button id="drew" title="back to the start">⏮</button><button id="dpause" title="pause (space)">❚❚</button><button id="dstopb" title="stop the demo (Esc)">■</button></span></span>
-    <span class="hgrp"><button id="stickbtn" title="joystick: pitch bend, or arp (up/right = arp up, down/left = arp down, further = faster)">stick: bend</button><button id="smpbtn" title="sampled Rhodes + grand piano (~2 MB, loaded once)">samples</button></span>
+    <span class="hgrp"><button id="stickbtn" title="pitch wheel or joystick: pitch bend, or arp (up/right = arp up, down/left = arp down, further = faster)">stick: bend</button><button id="smpbtn" title="sampled Rhodes + grand piano (~2 MB, loaded once)">samples</button></span>
     <span class="hgrp"><select id="midiout" title="send petal's parts to a DAW or synth: chords ch 1, bass ch 2, lead ch 3, drums ch 10 (change them in send ▾)"><option value="">midi out: none</option></select><span class="helpwrap"><button id="midiopt" title="which parts go out over MIDI, on which channels · MIDI clock" hidden>send ▾</button>
       <span id="midimenu" hidden></span></span><button id="localbtn" class="on" title="petal's own sound on/off while sending MIDI" hidden>local</button></span>
     <span class="hgrp"><button id="presetbtn" title="save, load, export and import setups">presets</button><button id="mapbtn" title="how the MPK mini maps to petal">map</button><button id="learnbtn">learn</button><span class="helpwrap"><button id="helpbtn" aria-expanded="false">? help</button>
@@ -4084,6 +4100,18 @@ function setLatch(on) {
 // knobs: absolute (0–127) or relative (each tick sends +n as 1…63, −n as 127…65)
 // relative is detected by itself: the same 1/127 (or 63/65) value repeated means an endless encoder
 const relSeen = {};
+// the mini IV's endless knobs keep their own 0–127, which knows nothing of pages or presets. Move from petal's value instead of
+// jumping to the knob's: each turn covers the same share of what's left, so both reach the ends together
+const m4Knob = {};
+function turnScaled(i, d2) {
+  const s = m4Knob[i] = m4Knob[i] || {}, last = s.last, held = i <= 1 && (tapHeld || bassHeld) || i === 2 && bassHeld;
+  const at = (tapHeld ? "tap" : bassHeld ? "bass" : "") + "/" + curPage(), cur = held ? (s.v ?? 64) : knobVal(i);
+  s.last = d2;
+  if (last === undefined && d2 > 0 && d2 < 127) return;   // first touch: only now do we know where the knob is
+  const v = s.at === at && s.seen === cur ? s.v : cur;    // keep the fraction, unless something else moved it
+  s.v = d2 === 127 || d2 === 0 ? d2 : d2 > last ? v + (127 - v) * (d2 - last) / (127 - last) : v * d2 / last;
+  turnKnob(i, s.v); s.at = at; s.seen = held ? s.v : knobVal(i);
+}
 function knobIn(i, d2) {
   const r = relSeen[i] = relSeen[i] || {last:-1, n:0};
   if (S.knobMode !== "relative") {
@@ -4092,7 +4120,7 @@ function knobIn(i, d2) {
     r.n = cand && (d2 === r.last || r.n === 0) ? r.n + 1 : 0; r.last = d2;
     if (r.n >= 4) { S.knobMode = "relative"; save(); renderKnobMode(); flash("knobs look relative · switched (⋯ menu to change)");
       KNOBS[i].v = r.before ?? KNOBS[i].v; r.n = 0; }                        // undo the jumps the detection let through
-    else return turnKnob(i, d2);
+    else return mini4() ? turnScaled(i, d2) : turnKnob(i, d2);
   }
   const step = d2 === 64 ? 0 : d2 < 64 ? d2 : d2 - 128;            // two's complement, the MPK's relative mode
   const base = i <= 1 && (tapHeld || bassHeld) ? (relSeen[i].v ?? 64) : knobVal(i);
@@ -4364,12 +4392,14 @@ const DEFAULT_MAP = () => {
     m.pads["9:n" + (36 + i)] = i;   // note mode
     m.pads["9:c" + (16 + i)] = 16 + i;   // CC mode (CC 16–31 on ch10, bottom row first like notes) = second layer: drum + loop controls
   }
-  for (let c = 0; c < 8; c++) m.knobs["*:" + (70 + c)] = c; // knobs CC70-77
+  for (let c = 0; c < 8; c++) m.knobs["*:" + (24 + c)] = m.knobs["*:" + (70 + c)] = c;   // no profile yet: knobs CC 24–31 (MPK mini IV) or 70–77 (mini 3)
   return m;
 };
 // controller profiles: factory pad notes (ch10) and knob CCs · anything else: learn
 const CONTROLLERS = {
-  "MPK mini 3 / IV / Plus": {match:/mpk|akai/i, knobs:[70,71,72,73,74,75,76,77]},
+  // mini IV: read off the hardware in its Plugin preset. CC / PROG pads need a User preset: assumed to match the mini 3 until captured
+  "MPK mini IV": {match:/mpk mini (iv|4)\b/i, mini4:true, knobs:[24,25,26,27,28,29,30,31]},
+  "MPK mini 3 / Plus": {match:/mpk(?! mini (iv|4)\b)|akai/i, knobs:[70,71,72,73,74,75,76,77]},
   "Launchkey Mini MK3 / MK4": {match:/launchkey mini/i, knobs:[21,22,23,24,25,26,27,28]},
   "Launchkey 25 / 37 / 49 / 61": {match:/launchkey(?! mini)/i, knobs:[21,22,23,24,25,26,27,28]},
   "MiniLab 3": {match:/minilab ?3/i, knobs:[74,71,76,77,93,18,19,16]},
@@ -4390,7 +4420,12 @@ const profileMap = name => { const m = DEFAULT_MAP(), P = CONTROLLERS[name]; if 
   if (P.btns) { m.btns = {}; P.btns.forEach((c, i) => m.btns["*:" + c] = i); }
   return m; };
 const taktile = () => CONTROLLERS[MAP.profile]?.taktile || 0;
+const mini4 = () => !!CONTROLLERS[MAP.profile]?.mini4;
+const mini3 = () => MAP.profile === "MPK mini 3 / Plus";      // the maps draw the mini IV unless a mini 3 is in use
 let MAP = JSON.parse(localStorage.getItem("petal.map2") || "null") || DEFAULT_MAP();
+{ const old = "MPK mini 3 / IV / Plus";      // the IV used to share the mini 3's profile: back to auto, which tells them apart
+  if (localStorage.getItem("petal.ctrl") === old) localStorage.removeItem("petal.ctrl");
+  if (MAP.profile === old) MAP.profile = "MPK mini 3 / Plus"; }
 function setController(name, auto) {
   if (name === "auto") { localStorage.removeItem("petal.ctrl"); } else localStorage.setItem("petal.ctrl", name);
   if (CONTROLLERS[name]) { MAP = profileMap(name); localStorage.setItem("petal.map2", JSON.stringify(MAP)); if (!auto) flash(CONTROLLERS[name].taktile ? `controller: ${name} · set its pads to ch10, notes 36–51 (? help → taktile map) or press learn` : `controller: ${name} · pads on ch10 from C1 (36), knobs CC ${CONTROLLERS[name].knobs.join(" ")}`); }
@@ -4419,8 +4454,8 @@ const LEARN_MPK = () => [
   ...PADS.map((p, i) => ({kind:"pad", i, label:`bank A pad ${i + 1} → ${p.label}`})),
   ...KNOBS.map((k, i) => ({kind:"knob", i, label:`knob ${i + 1} → ${k.name}`})),
   ...FNS.map((f, i) => ({kind:"pad", i: 8 + i, label:`bank B pad ${i + 1} → ${f.label} ${f.id.startsWith("v") ? f.state() : ""}`})),
-  {kind:"stick", dir:"up", label:"push the joystick UP and let go → arp up"},
-  {kind:"stick", dir:"down", label:"push the joystick DOWN and let go → arp down"},
+  ...(mini4() ? [] : [{kind:"stick", dir:"up", label:"push the joystick UP and let go → arp up"},
+  {kind:"stick", dir:"down", label:"push the joystick DOWN and let go → arp down"}]),
 ];
 // taktile: the pads first (their notes aren't printed anywhere), then whatever else doesn't answer
 const LEARN_TAKTILE = t => [
@@ -4497,7 +4532,40 @@ function dawIn(type, d1, d2) {
   const t = TRANSPORT[d1]; if (!t) return;
   ensureStart(); t[1](); flash(t[0]);
 }
+// the MPK mini IV has four USB ports. MIDI: everything you play. Plugin: a copy of that, plus the encoder and − / +. DAW: the transport.
+// Only the MIDI port plays notes and knobs, or each hit would land twice (and a toggle would undo itself).
+// Windows names them "MPK mini IV", "MIDIIN2 (MPK mini IV)"…, taken to be in the same order
+function m4Port(name) {
+  if (!name || !CONTROLLERS["MPK mini IV"].match.test(name)) return null;
+  const n = /^MIDIIN(\d)/i.exec(name)?.[1];
+  return n ? ["midi","daw","plugin","control"][n - 1] || "control" : /daw/i.test(name) ? "daw" : /plugin/i.test(name) ? "plugin" : /control/i.test(name) ? "control" : "midi";
+}
+function loopDub() {         // overdub only: never starts a first take
+  if (!LP.layers.length && LP.state !== "rec") return flash("nothing to overdub yet · ● records a loop");
+  if (LP.state === "stopped") loopPlay();
+  if (LP.state === "play" || LP.state === "rec") return loopRec();
+}
+let encN = 0, encT;
+function encSound(d) {       // step when the encoder settles, so spinning past a sound doesn't load it
+  encN += d; clearTimeout(encT);
+  const L = SOUNDS.length, j = SOUNDS.indexOf(currentSound());
+  flash("sound: " + SOUNDS[(((j + encN) % L) + L) % L]);
+  encT = setTimeout(() => { const n = encN % L; encN = 0; if (n) stepSound(n); }, 140);
+}
+const M4_BTNS = {
+  daw: {73:["↶ loop undo", () => loopUndo()], 74:["▶ / ■ loop", () => LAYER2[9].run()], 76:["▶ / ■ drums", () => LAYER2[0].run()],
+    77:["● loop", () => loopRec()], 78:["overdub", () => loopDub()]},
+  plugin: {13:["▶ / ■ drums", () => LAYER2[0].run()], 80:["◀ beat", () => stepBeat(-1)], 81:["▶ beat", () => stepBeat(1)]}};
+function m4Aux(port, type, d1, d2) {
+  if (type !== 0xB0 || !d2) return;                       // presses only
+  if (port === "plugin" && d1 === 14) { ensureStart(); mapHit("btn4", "plugin13"); return encSound(d2 < 64 ? 1 : -1); }
+  const t = M4_BTNS[port]?.[d1]; if (!t) return;
+  mapHit("btn4", port + d1);
+  ensureStart(); flash(t[0]); t[1]();
+}
 function onMidi(e) {
+  const port = m4Port(e.currentTarget?.name);
+  if (port && port !== "midi") return learn || e.data[0] >= 0xF0 ? undefined : m4Aux(port, e.data[0] & 0xF0, e.data[1], e.data[2]);
   if (OUT && e.currentTarget?.name === OUT.name) return;   // ignore our own output looping back (IAC)
   const [st, d1, d2] = e.data, type = st & 0xF0, ch = st & 0x0F;
   if (DAWIN.has(e.currentTarget) && st < 0xF0) return learn ? undefined : dawIn(type, d1, d2);
@@ -4538,7 +4606,7 @@ function onMidi(e) {
       lesChorus(d2 / 127); return;           // up / down adds chorus (the organ's scanner vibrato), back to centre = none
     }
     if (S.stickDrv && !S.stick && (d1 === sc.up || d1 === sc.down)) { stickDrive(d2 / 127); return; }   // drive stick: up = drive
-    if (S.stick && (d1 === sc.up || d1 === sc.down)) {           // arp stick, Y axis: up = arp up, down = arp down
+    if (S.stick && !mini4() && (d1 === sc.up || d1 === sc.down)) {   // arp stick, Y axis: up = arp up, down = arp down (the mini IV's mod wheel doesn't spring back: it stays vibrato)
       stickY = (d1 === sc.down && sc.down !== sc.up ? -1 : 1) * d2 / 127; return applyStick();
     }
     const pad = MAP.pads[ch + ":c" + d1];
@@ -4581,7 +4649,7 @@ async function initMidi() {
       DAWIN.clear(); let tk = 0;
       for (const inp of acc.inputs.values()) { inp.onmidimessage = onMidi; names.push(inp.name); if (/taktile/i.test(inp.name) && tk++) DAWIN.add(inp); }   // taktile: port 1 = keys + controls, port 2 = DAW
       autoController(names);
-      const mpk = names.filter(n => /mpk|akai|taktile/i.test(n));
+      const mpk = names.filter(n => /mpk|akai|taktile/i.test(n) && !["daw","plugin","control"].includes(m4Port(n)));
       $("midiname").textContent = (mpk.length ? mpk : names).join(", ") || "no device — plug in the MPK";
       $("mididot").classList.toggle("live", names.length > 0);
     };
@@ -4676,7 +4744,7 @@ function buildUI() {
     learnTargets = taktile() ? LEARN_TAKTILE(taktile()) : LEARN_MPK();
     learn = {step:-1}; $("learnbtn").classList.add("on"); learnNext();
   };
-  $("learnbtn").oncontextmenu = e => { e.preventDefault(); localStorage.removeItem("petal.map2"); MAP = DEFAULT_MAP(); flash("mapping reset to MPK mini 3 defaults"); };
+  $("learnbtn").oncontextmenu = e => { e.preventDefault(); localStorage.removeItem("petal.map2"); const n = MAP.profile; MAP = n ? profileMap(n) : DEFAULT_MAP(); flash(`mapping reset to ${n || "MPK mini IV"} defaults`); };
   $("learnbtn").title = "walk through pads & knobs · right-click to reset";
 }
 /* keyboard card: drag the title to move it between rows */
@@ -5625,9 +5693,9 @@ const TUT = [
    ok:"Tempo set.", done:e => e === "tap" && taps.length >= 3},
   {t:"Hold bass, turn knob 1 all the way up to ✋ manual, then play the low keys.", x:"Keys below middle C play the bass; the rest play chords.", hl:["fn5"],
    ok:"Manual bass. Tap bass again to turn it off, again for auto.", done:e => e === "bassnote"},
-  {t:"Hold a chord and push the joystick sideways.", x:"Up or down adds vibrato.", hl:[],
+  {t:"Hold a chord and move the pitch wheel.", x:"The mod wheel adds vibrato. On a joystick: sideways bends, up or down is vibrato.", hl:[],
    ok:"Pitch bend.", done:e => e === "bend"},
-  {t:"Click 'stick: bend' (top) to make it 'stick: arp', then hold a chord and push the joystick.", x:"Up = arp up, down = arp down (left/right too); further = faster. Arrow keys work too.", hl:["stickbtn"],
+  {t:"Click 'stick: bend' (top) to make it 'stick: arp', then hold a chord and move the pitch wheel (or joystick).", x:"Up = arp up, down = arp down; further = faster. Arrow keys work too.", hl:["stickbtn"],
    ok:"Let go and the arp stops.", done:e => e === "stick"},
   {t:"Tap the drums pad (bank B).", x:"Hold drums + knob 2 picks the beat, knob 3 the level. Or Enter / M.", hl:["fn7","drums"],
    ok:"40 beats in 7 meters. Click the grid to edit one, or clear it and save your own.", done:e => e === "drums"},
@@ -5969,6 +6037,9 @@ $("lpplay").onclick = () => ["play","dub"].includes(LP.state) ? loopStop() : loo
 $("lpundo").onclick = loopUndo; $("lpclear").onclick = loopClear; $("recfile").onclick = recFile; $("recstems").onclick = recStems;
 /* MPK mini diagram, drawn from the live mappings */
 let mapBank = "A";
+// the mini IV's buttons: name, what petal does, the message (port + CC) that lights it on the map
+const M4_MAP = [["UNDO","undo loop","daw73"],["LOOP","▶ ■ loop","daw74"],["PLAY","▶ ■ drums","daw76"],["REC","● loop","daw77"],
+  ["OVERDUB","add a layer","daw78"],["ENCODER","sound · press ▶ ■ drums","plugin13"],["−","◀ beat","plugin80"],["+","beat ▶","plugin81"]];
 function drawMap() {
   const pad = (top, bottom, cls) => `<div class="mpads">${[...top, ...bottom].map((x, k) => `<div class="mpad ${cls}" id="mp${DISPLAY_ORDER[k]}">${x}</div>`).join("")}</div>`;
   const fl = i => FNS[i].label.replace(" · hold = drums", "<small>hold = drums</small>") + ("");
@@ -5982,12 +6053,18 @@ function drawMap() {
   const sc = MAP.stick ?? STICK_DEFAULT;
   const stick = S.stick ? `↑ arp up · ↓ arp down<br>(→ / ← too) · further = faster<br><small>up = CC${sc.up}, down = CC${sc.down}: the factory MPK sends CC1 both ways, so set Y− to CC${sc.down} in Akai's editor (or use learn)</small>` : S.stickDrv ? "← → bright<br>↑ drive<br><small>back to centre = your settings</small>" : "← → pitch bend<br>↑↓ vibrato<br><small>arp mode: 'stick' button</small>";
   const lowLabel = S.split ? "chords (split · key lock)" : S.lead ? "lead" : S.bass && S.bassManual ? "manual bass" : S.lowDrums ? "drum controls" : "chord roots";
+  const m3 = mini3(); $("maptitle").textContent = `MPK mini ${m3 ? 3 : "IV"} → petal`;
+  const oct = S.lowDrums && !(S.bass && S.bassManual) ? "<br>one octave down: C2–B2 = single drums" : "";
+  const left4 = `<div class="mleft"><div class="mwheels"><div><i id="mwp"></i>pitch</div><div><i id="mwm" style="--y:22px"></i>mod</div></div>
+        <div class="mnote">${S.stick ? "pitch ↑ arp up · ↓ arp down<br>further = faster · mod: vibrato" : S.stickDrv ? "pitch: bright · mod: drive" : "pitch: bend · mod: vibrato<br><small>arp mode: 'stick' button</small>"}</div>
+        <div class="mnote dim">OCT − + shift the keys${oct}<br><b>BANK A/B</b> switches the pads<br><b>SHIFT + pad 3</b> CC = drums + loop pads<br><b>SHIFT + pad 2</b> PROG = drum kit<br><b>SHIFT + pad 4</b> back to notes<br><small>CC and PROG need a User preset (SHIFT + PLUGIN/DAW)</small></div></div>`;
+  const tr4 = `<div class="mtr">${M4_MAP.map(([n, f, id]) => `<div id="m4${id}"><i></i>${n}<span>${f}</span></div>`).join("")}</div>`;
   $("mapbody").innerHTML = `
     <div class="mpk">
-      <div class="mleft"><div class="mstick"><div class="mball" id="mball"></div></div><div class="mnote">${stick}</div>
-        <div class="mnote dim">octave ◀ ▶ shift the keys${S.lowDrums && !(S.bass && S.bassManual) ? "<br>one octave down: C2–B2 = single drums" : ""}<br><b>PAD BANK</b> A/B · <b>CC</b> = drums + loop pads<br><b>PROG CHANGE</b> = drum kit<br><small>those buttons send nothing themselves, so the map follows the pads you hit</small></div></div>
+      ${!m3 ? left4 : `<div class="mleft"><div class="mstick"><div class="mball" id="mball"></div></div><div class="mnote">${stick}</div>
+        <div class="mnote dim">octave ◀ ▶ shift the keys${S.lowDrums && !(S.bass && S.bassManual) ? "<br>one octave down: C2–B2 = single drums" : ""}<br><b>PAD BANK</b> A/B · <b>CC</b> = drums + loop pads<br><b>PROG CHANGE</b> = drum kit<br><small>those buttons send nothing themselves, so the map follows the pads you hit</small></div></div>`}
       <div class="mmid">${padsHtml}<div class="mnote">${notes}</div></div>
-      <div class="mright">${knobs}</div>
+      <div class="mright">${knobs}${m3 ? "" : tr4}</div>
     </div>
     <div class="mkeys"><div class="mkin">${mapKeys()}</div></div>
     <div class="mkeylabels"><span>below C4: ${lowLabel}${S.lowDrums && !(S.bass && S.bassManual) ? " (labels on the screen keys) · C2–B2: single drums" : ""}</span><span>C4 and up: ${S.lead || S.split ? "lead" : "chord roots" + (S.lock ? " (key locked)" : "")}</span></div>`;
@@ -6003,10 +6080,11 @@ function mapPads(tab, ids) {
 }
 function mapNote(tab) {
   if (S.padDrums && (tab === "A" || tab === "B")) return tab === "A" ? `drum pads · bank A · kit: ${S.kit} · NOTE REPEAT rolls the hats` : `drum pads · bank B · kit: ${S.kit}`;
+  const cc = mini3() ? "press <b>CC</b> on the MPK" : "<b>SHIFT + pad 3</b> on the MPK", pc = mini3() ? "press <b>PROG CHANGE</b> on the MPK" : "<b>SHIFT + pad 2</b> on the MPK";
   return {A:"note mode (normal) · top row: chord type · bottom: add extensions (stack them)",
     B:"note mode · bank B: hold a pad and the knobs turn its settings · tap = on/off (knob 1) · hold <b>key</b> + a key = set key",
-    CA:"press <b>CC</b> on the MPK · drums: sections change on the next bar", CB:"press <b>CC</b> on the MPK, bank B · loop, record, pad mode",
-    PC:"press <b>PROG CHANGE</b> on the MPK · the pads play the drum kit (no velocity in this mode)", PCB:"PROG CHANGE · bank B drums"}[tab];
+    CA:`${cc} · drums: sections change on the next bar`, CB:`${cc}, bank B · loop, record, pad mode`,
+    PC:`${pc} · the pads play the drum kit (no velocity in this mode)`, PCB:"PROG CHANGE · bank B drums"}[tab];
 }
 function mapKeys() {
   const whites = [], blacks = [];
@@ -6033,7 +6111,10 @@ function mapHit(kind, i, on) {
   } else if (kind === "key") {
     if (on && (i < mapLo || i > mapLo + 24)) { mapLo = Math.max(24, Math.min(84, Math.floor(i / 12) * 12 - (i > mapLo + 24 ? 12 : 0))); drawMap(); }
     document.querySelector(`#mapbody [data-n="${i}"]`)?.classList.toggle("lit", on);
+  } else if (kind === "btn4") {
+    const el = $("m4" + i); if (el) { el.classList.add("lit"); clearTimeout(el.t); el.t = setTimeout(() => el.classList.remove("lit"), 300); }
   } else if (kind === "stick") {
+    $(i ? "mwm" : "mwp")?.style.setProperty("--y", (i ? 22 - on * 44 : -on * 22) + "px");
     mapJ[i] = on; const b = $("mball"); if (b) b.style.transform = `translate(${mapJ[0] * 16}px, ${-mapJ[1] * 16}px)`;
   }
 }
@@ -6051,7 +6132,26 @@ function mapPages() {
   const keys = `<div class="pkb">${whites.map((n, k) => `<div class="pw${n < 60 ? " low" : ""}" style="left:${k * w}%;width:${w}%">${lowLab(n)}<b>${noteName(n)}</b></div>`).join("")}
     ${blacks.map(([n, k]) => `<div class="pbk" style="left:${k * w - w * .3}%;width:${w * .6}%">${lowLab(n)}</div>`).join("")}</div>
     <div class="pbr"><div style="width:${7 * w}%"><span>C3–B3 · chord roots · drum controls (low keys → drums) · manual bass (bass ✋) · split: chords with key lock</span></div><div style="width:${8 * w}%"><span>C4–C5 · chord roots · or the lead (keys: lead · full / split)</span></div></div>`;
-  const page = (title, sub, mode, ta, tb) => `<section class="ppage">
+  const m3 = mini3(), page4 = (title, sub, mode, ta, tb) => `<section class="ppage">
+    <h1>petal <i>·</i> MPK mini IV <i>·</i> ${title}</h1><p class="psub">${sub}</p>
+    <div class="dev d4">
+      <div class="dl">
+        <div class="pwh"><div><i></i><b>PITCH</b><span>bend<em>arp ↑ ↓</em></span></div><div><i></i><b>MOD</b><span>vibrato</span></div></div>
+        <div class="pstk"><b>bend</b> ⇄ <em>arp</em>: 'stick' button<br>arp: further = faster</div>
+        <div class="pbtns">${btn("OCT −", "keys down")}${btn("OCT +", "keys up")}</div>
+      </div>
+      <div class="dm">
+        ${pads(ta, tb)}
+        <div class="pbrow">${btn("ARP", "—")}${btn("LATCH", "⇧ full level")}${btn("NOTE REPEAT", "drum rolls")}${btn("TAP TEMPO", "—")}${btn("BANK A/B", "A ⇄ B")}</div>
+      </div>
+      <div class="dc">
+        <div class="doled"><b>${title}</b></div><div class="penc"></div><span>turn: sound<br>press: ▶ ■ drums</span>
+        <div class="pbtns">${btn("−", "◀ beat")}${btn("+", "beat ▶")}${btn("SHIFT", "pad mode", mode !== "note")}${btn("PLUGIN/DAW", "⇧ presets")}</div><span>⇧ + pad: 2 PROG<br>3 CC · 4 notes</span>
+      </div>
+      <div class="dr">${knobs}<div class="pbrow">${M4_MAP.slice(0, 5).map(([n, f]) => btn(n, f)).join("")}</div></div>
+      <div class="dk">${keys}</div>
+    </div></section>`;
+  const page = !m3 ? page4 : (title, sub, mode, ta, tb) => `<section class="ppage">
     <h1>petal <i>·</i> MPK mini 3 <i>·</i> ${title}</h1><p class="psub">${sub}</p>
     <div class="dev">
       <div class="dl">
@@ -6073,8 +6173,8 @@ function mapPages() {
   const pDrums = page("note mode · drum pads", `'pads: drums' (pads card, / or CC bank B) · kit: ${S.kit} (kit menu; right-click a pad to change it) · velocity-sensitive · NOTE REPEAT rolls the hats`, "note", "A", "B");
   S.padDrums = pd;
   return [pChords, pDrums,
-    page("CC mode", "press CC on the MPK · drum sections switch on the next bar", "cc", "CA", "CB"),
-    page("prog change mode", "press PROG CHANGE on the MPK · the pads play the drum kit (pick the kit in the pads card) · no velocity in this mode", "pc", "PC", "PCB")];
+    page("CC mode", `${m3 ? "press CC on the MPK" : "SHIFT + pad 3, in a User preset (SHIFT + PLUGIN/DAW)"} · drum sections switch on the next bar`, "cc", "CA", "CB"),
+    page("prog change mode", `${m3 ? "press PROG CHANGE on the MPK" : "SHIFT + pad 2, in a User preset (SHIFT + PLUGIN/DAW)"} · the pads play the drum kit (pick the kit in the pads card) · no velocity in this mode`, "pc", "PC", "PCB")];
 }
 function printOut(html, cls) {
   $("printmap").innerHTML = html; $("printmap").className = cls || "";
@@ -6303,7 +6403,7 @@ $("themebtn").onclick = cycleTheme;
 setTheme(curTheme());
 function renderKnobMode() { $("knobmode").textContent = "knobs: " + S.knobMode; $("knobmode").classList.toggle("on", S.knobMode === "relative"); }
 $("knobmode").onclick = () => { S.knobMode = S.knobMode === "relative" ? "absolute" : "relative"; save(); renderKnobMode();
-  flash(S.knobMode === "relative" ? "knobs: relative · in Akai's MPK mini 3 editor set each knob's type to Relative and send it to the MPK" : "knobs: absolute"); };
+  flash(S.knobMode === "relative" ? "knobs: relative · " + (mini3() ? "in Akai's MPK mini 3 editor set each knob's type to Relative and send it to the MPK" : "set your controller's knobs to relative too (MPK mini IV: a User preset, SHIFT + LOOP, KnobM = Rel)") : "knobs: absolute"); };
 renderKnobMode();
 $("ctrlpick").innerHTML = `<option value="auto">controller: auto</option>` + Object.keys(CONTROLLERS).map(k => `<option>${k}</option>`).join("");
 $("ctrlpick").value = localStorage.getItem("petal.ctrl") || "auto";
