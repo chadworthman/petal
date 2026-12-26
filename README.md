@@ -1,6 +1,6 @@
 # petal
 
-A chord machine in the browser, played from an AKAI MPK mini 3 (or any MIDI keyboard). Hold a chord shape on the pads, press any key, and petal plays a voice-led chord with bass, drums and effects.
+A chord machine in the browser, played from an AKAI MPK mini IV (or any MIDI keyboard). Hold a chord shape on the pads, press any key, and petal plays a voice-led chord with bass, drums and effects.
 
 **Live:** https://petal.space.fast · **Guide:** https://petal.space.fast/guide.html
 
@@ -59,6 +59,7 @@ Two themes, switched with **I**: graphite (above) and retro.
   - MIDI clock out (24 ppqn, start/stop with the drums), and an optional follow-clock-in for tempo and start/stop.
   - A "local" switch turns petal's own sound on and off.
 - **Controller support:**
+  - **MPK mini IV (default):** pads, knobs, wheels, transport buttons and encoder, found by name.
   - **MPK mini 3:** factory map, plus its CC and PROG CHANGE pad layers.
   - **Other controllers:** profiles for Launchkey, MiniLab, KeyStep, Komplete Kontrol, Oxygen Pro Mini and nanoKEY Studio, and the Korg TRITON taktile 25 / 49 (sliders, F1–F8, touchpad and transport too; printable map: `site/petal-taktile-map.pdf`).
   - **Knobs and learn:** absolute or relative knobs, and a learn mode for anything else.
@@ -71,7 +72,7 @@ petal is plain static files: no build step, no packages to install, no account.
 **You need**
 - Chrome or Edge (Web MIDI). Safari and Firefox play from the on-screen and computer keys, but can't see a MIDI keyboard.
 - Python 3 to serve the files (macOS and most Linux have it; on Windows get it from python.org or the Microsoft Store). Any static file server works instead.
-- Optional: a USB MIDI keyboard. It's laid out for the AKAI MPK mini 3, but any keyboard plays.
+- Optional: a USB MIDI keyboard. It's laid out for the AKAI MPK mini IV, but any keyboard plays.
 
 **Steps**
 
@@ -119,7 +120,7 @@ A service worker (`site/sw.js`) caches the page and every file it uses. On iPad 
 | `site/fonts/` | Space Mono and Shrikhand (woff2), plus Inter for the mpk and studio themes |
 | `tests/` | Playwright checks (`node tests/run.mjs smoke` or `full`) |
 | `publish.sh` | deploy script: tests a frozen copy of `site/`, then publishes to Spacefast (reads the space from the local, untracked `.spacefast/space.json`). Pushing to GitHub doesn't deploy: auto-deploy is off |
-| `petal-mpk-map.pdf` | printable map of the MPK mini 3 controls (`node tests/mappdf.mjs` regenerates it, plus the one-page cheat sheet `site/petal-sheet.pdf` and the taktile map `site/petal-taktile-map.pdf`) |
+| `petal-mpk-map.pdf` | printable map of the MPK mini IV controls (`node tests/mappdf.mjs` regenerates it, plus the one-page cheat sheet `site/petal-sheet.pdf` and the taktile map `site/petal-taktile-map.pdf`) |
 | `drafts/landing/` | unpublished landing-page drafts, kept for reference |
 
 ## Credits

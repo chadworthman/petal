@@ -1,6 +1,6 @@
 # petal: notes for Claude
 
-A browser chord machine (Web MIDI + Web Audio), built around the AKAI MPK mini 3. Plain HTML/CSS/JS, with no build step and no dependencies.
+A browser chord machine (Web MIDI + Web Audio), built around the AKAI MPK mini IV (and the mini 3 before it). Plain HTML/CSS/JS, with no build step and no dependencies.
 
 ## Layout
 
@@ -27,6 +27,11 @@ A browser chord machine (Web MIDI + Web Audio), built around the AKAI MPK mini 3
 
 ## Things that are easy to get wrong
 
+- **MPK mini IV MIDI** (captured from the hardware, Plugin preset; details in `docs/superpowers/specs/2026-12-25-mpk-mini-iv-design.md`):
+  - It has four USB ports. The Plugin port copies the keys, pads and knobs, so only the MIDI port may play them (`m4Port`), or every hit lands twice.
+  - Pads ch 10, notes 36–51. Knobs CC 24–31. Mod wheel CC1 (doesn't spring back). Transport on the DAW port, encoder and − / + on the Plugin port (`M4_BTNS`).
+  - CC / PROG pads only work in a User preset. Their numbers are assumed to match the mini 3, not captured.
+  - The maps draw the mini IV unless the profile is the mini 3 (`mini3()`).
 - **MPK mini 3 factory MIDI:**
   - Pads in note mode send ch 10, notes 36–51. In CC mode they send CC 16–31, bottom row first, like the notes.
   - PROG CHANGE sends program 0–15. In petal it plays the drum kit.

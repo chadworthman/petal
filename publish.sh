@@ -16,7 +16,7 @@ BRANCH=main
 SPACE="${SPACE:-$(python3 -c 'import json;print(json.load(open(".spacefast/space.json"))["space"])' 2>/dev/null || true)}"
 TEAM="${TEAM:-$(python3 -c 'import json;print(json.load(open(".spacefast/space.json"))["team"])' 2>/dev/null || true)}"
 [ -n "$SPACE" ] && [ -n "$TEAM" ] || { echo "publish: set SPACE and TEAM, or link the folder with sf first" >&2; exit 1; }
-COAUTHOR="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+COAUTHOR="Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 
 MODE="" MSG="" DRY=0
 for a in "$@"; do
